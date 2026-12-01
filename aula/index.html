@@ -2,40 +2,63 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Tu aula · Método Holístico Integral</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#3A1868;--verde:#6B35B0;--verde2:#5A2A9A;--claro:#F1EAFB;--oro:#F2C14E}
+:root{--azul:#2b1d5c;--verde:#6a4bb8;--verde2:#2b1d5c;--claro:#efe8fb;--oro:#d8b46a;--noche:#130e29;--noche2:#1f1645;--lila:#b9a2f2;--oro2:#f3dfa8;--perg:#f8f2e7;--tinta:#2a2140;--gris:#5d5470}
 *{box-sizing:border-box}
-body{margin:0;font-family:Nunito,sans-serif;background:#F7F3FC;color:var(--azul)}
-header{background:var(--azul);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-family:'Baloo 2';font-size:21px;margin:0}
+body{margin:0;font-family:Montserrat,sans-serif;background:var(--perg);color:var(--tinta);font-size:15px}
+header{background:linear-gradient(135deg,var(--noche),var(--azul));color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-family:'Cormorant Garamond',serif;font-size:23px;margin:0;color:var(--oro2);line-height:1.1}
 header button{background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 .wrap{max-width:620px;margin:0 auto;padding:18px}
 .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(58,24,104,.08);margin-bottom:16px}
-h2{font-family:'Baloo 2';font-size:22px;margin:0 0 10px}
+h2{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 10px}
 input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px}
 .btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
 .err{color:#c0392b;margin-top:10px;font-size:14px}
-.sec{font-family:'Baloo 2';font-size:19px;margin:22px 0 8px;color:var(--verde2)}
+.sec{scroll-margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;line-height:1.15;margin:24px 0 8px;color:var(--verde2)}
 .it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:14px;margin:8px 0;box-shadow:0 1px 6px rgba(58,24,104,.07);cursor:pointer;text-decoration:none;color:inherit}
 .it .ic{font-size:24px;width:34px;text-align:center}
 .it .t{flex:1;font-weight:700}
-.it .s{font-size:13px;color:#6b7280;font-weight:400}
+.it .s{font-size:13px;color:var(--gris);font-weight:400}
 .media{margin:6px 0 12px}
 .media video,.media audio{width:100%;border-radius:12px}
 #app{position:fixed;inset:0;background:#fff;z-index:9;display:none;flex-direction:column}
 #app .bar{background:var(--azul);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
 #app iframe{flex:1;border:0;width:100%}
 .hola{background:var(--claro);border-radius:12px;padding:14px;margin-bottom:6px}
-.ses{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 6px rgba(58,24,104,.09);border-top:4px solid var(--oro)}.ses h3{margin:0 0 4px;font-family:"Baloo 2";color:var(--azul)}.ses .d{font-size:14px;color:#4b5563;margin:6px 0 10px;line-height:1.45}.ses .pr{font-weight:700;color:var(--verde2);margin:4px 0 10px}.ses a{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:7px}.ses a.mp{background:#009ee3}.sesint{background:var(--claro);border-radius:12px;padding:14px;font-size:15px;line-height:1.5}
+.ses{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 6px rgba(58,24,104,.09);border-top:4px solid var(--oro)}.ses h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;color:var(--azul)}.ses .d{font-size:14px;color:var(--gris);margin:6px 0 10px;line-height:1.45}.ses .pr{font-weight:700;color:var(--verde2);margin:4px 0 10px}.ses a{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:7px}.ses a.mp{background:#009ee3}.sesint{background:var(--claro);border-radius:12px;padding:14px;font-size:15px;line-height:1.5}
 .lock{background:#fff;border:2px dashed #d9cdee;border-radius:14px;padding:16px;margin:10px 0;position:relative}
 .lock .t{font-weight:700;opacity:.75;padding-right:78px}
-.lock .s{font-size:14px;color:#6b7280;margin:4px 0 10px}
+.lock .s{font-size:14px;color:var(--gris);margin:4px 0 10px}
 .lock .p{position:absolute;top:14px;right:14px;background:var(--oro);color:var(--azul);font-weight:700;font-size:13px;border-radius:20px;padding:3px 10px}
 .lock a{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 16px}
+.vista{display:none}.vista.on{display:block}
+body.dentro .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{display:flex;flex-direction:column;gap:3px;min-height:112px;background:#fff;border-radius:16px;padding:15px;text-decoration:none;color:var(--tinta);box-shadow:0 2px 10px rgba(43,29,92,.1);border:1px solid #e6dbf6}
+.tile .ic{font-size:27px;line-height:1.2}.tile b{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1;color:var(--azul)}.tile small{color:var(--gris);font-size:12.5px;line-height:1.35}
+.tile.tienda{grid-column:1/-1;background:linear-gradient(135deg,var(--noche),var(--azul));border:1.5px solid var(--oro)}
+.tile.ancho{grid-column:1/-1;min-height:0}
+.tile.tienda b{color:var(--oro2);font-size:25px}.tile.tienda small{color:#fff;font-size:14px}
+.tile:active,.prod:active{transform:scale(.985)}
+a:focus-visible,button:focus-visible,.it:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.volver{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:700;text-decoration:none}
+.vt{font-family:'Cormorant Garamond',serif;font-size:31px;line-height:1.1;margin:2px 0 6px;color:var(--azul)}
+.prod{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--oro);border-radius:14px;padding:13px;margin:9px 0;text-decoration:none;color:var(--tinta)}
+.prod .ic{font-size:25px;width:32px;text-align:center;flex:none}.prod .t{flex:1;min-width:0;font-weight:700;line-height:1.3}.prod .s{font-size:13px;font-weight:500;color:var(--gris);margin-top:2px}
+.prod .pp{flex:none;text-align:right;font-weight:700;font-size:14px;color:var(--azul);white-space:nowrap}.prod .pp span{display:inline-block;background:var(--oro);color:var(--noche);border-radius:20px;padding:4px 12px;margin-top:5px;font-size:13px}
+.ficha{background:#fff;border-radius:16px;padding:18px;border-top:4px solid var(--oro);box-shadow:0 2px 10px rgba(43,29,92,.1)}
+.ficha .precio{font-size:20px;font-weight:700;color:var(--azul);margin:8px 0 12px}.ficha img{width:100%;border-radius:12px;margin:14px 0 0;display:block}.ficha p{line-height:1.6;margin:16px 0 0}
+.ficha .pagar{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin-top:9px}.ficha .pagar.mp{background:#0072ad}
+.ficha .nota{font-size:13px;color:var(--gris);line-height:1.45;margin-top:10px}
+#nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--noche);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+body.dentro #nav{display:flex}
+#nav a{flex:1;max-width:124px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e6dbf6;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
+#nav a i{font-style:normal;font-size:20px;line-height:1.1}#nav a.on{background:var(--azul);color:#fff}#nav a.nt{background:var(--oro);color:var(--noche);font-weight:700}
 </style>
 </head>
 <body>
@@ -50,12 +73,13 @@ input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font
  </div>
  <div id="aula"></div>
 </div>
+<nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i>🏠</i>Menú</a><a href="#clases" data-v="clases"><i>▶️</i>Clases</a><a href="#apps" data-v="apps"><i>📱</i>Apps</a><a href="#tienda" data-v="tienda" class="nt"><i>🛍️</i>Tienda</a><a href="#sesiones" data-v="sesiones"><i>💜</i>Sesiones</a></nav>
 <div id="app"><div class="bar"><b id="appTit"></b><button onclick="cerrarApp()" style="background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px">Volver al aula</button></div><iframe id="appFrame"></iframe></div>
 <script>
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 const enc=new TextEncoder();
-let DATOS=null;
+let DATOS=null,FALLO=false;
 async function aes(keyHex,ivHex,buf){const k=await crypto.subtle.importKey("raw",hex(keyHex),"AES-CBC",false,["decrypt"]);return crypto.subtle.decrypt({name:"AES-CBC",iv:hex(ivHex)},k,buf)}
 async function bajar(ruta){const r=await fetch(ruta,{cache:"no-store"});if(!r.ok)throw new Error(ruta);return r.arrayBuffer()}
 const REG="https://script.google.com/macros/s/AKfycbxTUhFcG8-E1N6R5CV5rZnP1bVrb6BoUUhqZgcH_2t9axYM0H7soJaRiqfqFTcLU6Wfug/exec";let MAIL="";const ITEMS=[];
@@ -67,26 +91,82 @@ async function entrar(guardado){
     DATOS=DATOS||JSON.parse(new TextDecoder().decode(await bajar("datos.json")));
     const id=toHex(await crypto.subtle.digest("SHA-256",enc.encode(DATOS.sal+m)));
     const env=DATOS.a[id];
-    if(!env){e.textContent="No encontramos ese mail entre las compradoras. Revisá que sea el mismo de la compra o escribinos al grupo.";localStorage.removeItem("aula_mail");return}
+    if(!env){e.textContent="No encontramos ese mail entre los mails de compra. Revisá que sea el mismo de la compra o escribinos al grupo.";localStorage.removeItem("aula_mail");return}
     const base=await crypto.subtle.importKey("raw",enc.encode(m),"PBKDF2",false,["deriveBits"]);
     const niveles=[];const tengo=new Set();
     for(const n of ["base",...Object.keys(env).filter(x=>x!=="base")]){ // 1/12: abre TODO lo comprado (antes solo base, nivel2 y kit)
       if(!env[n])continue;
       const der=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(DATOS.sal+n),iterations:DATOS.iter},base,256));
       const w=hex(env[n].w);const k=toHex(w.map((x,i)=>x^der[i]));
-      tengo.add(n);niveles.push(JSON.parse(new TextDecoder().decode(await aes(k,env[n].iv,await bajar("n-"+n+".bin")))));
+      try{const niv=JSON.parse(new TextDecoder().decode(await aes(k,env[n].iv,await bajar("n-"+n+".bin"))));niv.id=n;niveles.push(niv);tengo.add(n)}catch(x){if(n==="base")throw x;tengo.add(n);FALLO=true;console.error(n,x)}
     }
     localStorage.setItem("aula_mail",m);MAIL=m;reg("entro al aula");mostrar(niveles,tengo);
   }catch(x){e.textContent="No pudimos abrir el aula. Probá de nuevo en un rato.";console.error(x)}
 }
 const ICON={pdf:"📘",video:"🎬",audio:"🎧",app:"📱",link:"🔗",clases:"▶️"};
+// 1/12: menu + vistas. Cada seccion de la base cae en UNA vista; lo que no coincide va a "mas" (nada se pierde).
+const VISTAS=[
+ ["empeza","🌙","Empezá acá","Bienvenida y grupo",/^Empez/],
+ ["formacion","📘","La formación","Tu curso, bonus y certificado",/formaci[oó]n|bonus/i],
+ ["clases","▶️","Clases","Lenormand y radiestesia",/Clases de/i],
+ ["apps","📱","Apps","Tus apps para atender",/Tu app|Dise[nñ]o Humano|N[uú]mero de Vida|Desaf[ií]o/i],
+ ["audios","🎧","Audios y prácticas","Consejos y prácticas de Mari",/Audios|Pr[aá]cticas/i],
+ ["gratis","🎁","Material gratis","Para imprimir y usar",/gratuito|Regalito/i],
+ ["sesiones","💜","Sesiones con Mari","Reservá la tuya",/Reserv[aá]/i],
+ ["mas","✨","Más material","Más contenido para vos",/./]];
+const CATS=[["apps","📱 Apps"],["formacion","🎓 Para seguir formándote"],["consultantes","🗝️ Para conseguir consultantes"],["pendulo","🔮 Protocolos y biómetros de péndulo"],["otros","✨ Más opciones"]];
+const CRUCE={apps:"apps",formacion:"formacion",audios:"consultantes",gratis:"pendulo"};
+const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
 function mostrar(niveles,tengo){
-  document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";
-  const A=document.getElementById("aula");A.innerHTML=`<div class="hola">Bienvenida a tu aula 💚 Todo lo que compraste está acá. Guardá esta página en tu celular para volver cuando quieras.<div style="font-size:.78em;opacity:.7;margin-top:6px">Registramos qué material abrís para acompañarte mejor en tu formación.</div></div>`;
-  const porSec={};niveles.forEach(n=>n.items.forEach(it=>{(porSec[it.sec]=porSec[it.sec]||[]).push(it)}));
-  for(const [sec,items] of Object.entries(porSec)){
+  document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";document.body.classList.add("dentro");
+  const R=document.getElementById("aula");R.innerHTML="";
+  const bloq=Object.entries(DATOS.vitrina||{}).filter(([n])=>!tengo.has(n));
+  const fila=([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${v.ic||"✨"}</span><span class="t">${v.titulo.split(" · ")[0]}<div class="s">${v.corto||""}</div></span><span class="pp">${v.precio}<br><span>Ver</span></span></a>`;
+  const nueva=(id,tit,volver="inicio",vt="Menú")=>{const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;R.appendChild(s);return s};
+  const grupos={};const mias=[];
+  niveles.forEach(n=>{
+    if(n.id!=="base"){mias.push([n.titulo,n.items]);return}
+    const porSec={};n.items.forEach(it=>{(porSec[it.sec]=porSec[it.sec]||[]).push(it)});
+    for(const [sec,items] of Object.entries(porSec)){const v=VISTAS.find(v=>v[4].test(sec))[0];(grupos[v]=grupos[v]||[]).push([sec,items])}
+  });
+  const ini=nueva("inicio");
+  const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${ic}</span><b>${tit}</b><small>${sub}</small></a>`;
+  const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(VISTAS.filter(v=>grupos[v[0]]).map(v=>mosaico(v[0],v[1],v[2],v[3])));
+  const resto=cuadros.slice(4);
+  const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
+  ini.innerHTML=`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
+    cuadros.slice(0,4).join("")+tienda+resto.map((x,i)=>i===resto.length-1&&resto.length%2?x.replace('class="tile ','class="tile ancho'):x).join("")+
+    `</div><div style="font-size:13px;color:var(--gris);line-height:1.45">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
+  if(mias.length){const s=nueva("compras","💎 Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
+  VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],v[1]+" "+v[2]);
+    if(v[0]==="apps"){const ap=[];niveles.forEach(n=>{if(n.id!=="base")n.items.filter(it=>it.tipo==="app"||it.tipo==="link").forEach(it=>ap.push(it))});if(ap.length)pintar(s,"💎 Tus apps sumadas",ap)}
+    grupos[v[0]].forEach(([sec,items])=>pintar(s,sec,items));
+    const x=bloq.filter(([,p])=>CRUCE[v[0]]&&catDe(p)===CRUCE[v[0]]);
+    if(x.length)s.insertAdjacentHTML("beforeend",`<div class="sec">🛍️ Para sumar</div>`+x.map(fila).join(""));
+  });
+  const ti=nueva("tienda","🛍️ Tienda");
+  if(!bloq.length)ti.insertAdjacentHTML("beforeend",`<div class="hola">¡Ya tenés todo! Lo encontrás en Tus compras 💜</div>`);
+  CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${tit}</div>`+x.map(fila).join(""))});
+  bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}<p>${v.desc}</p></div>`)});
+  TENGO=tengo;ir();
+}
+let TENGO=new Set(),ULT="";
+function ir(){
+  if(!document.body.classList.contains("dentro"))return;
+  cerrarApp();
+  let id=location.hash.slice(1)||"inicio";
+  if(!document.getElementById("v-"+id))id=TENGO.has(id)&&document.getElementById("v-compras")?"compras":"inicio";
+  document.querySelectorAll(".vista").forEach(s=>s.classList.toggle("on",s.id==="v-"+id));
+  const v=(DATOS.vitrina||{})[id],enT=id==="tienda"||v;
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  scrollTo(0,0);
+  if(id!==ULT&&enT)reg("miro en la tienda",{sec:"Tienda",titulo:v?v.titulo:"Tienda",tipo:"extra"});
+  ULT=id;
+}
+addEventListener("hashchange",ir);
+function pintar(A,sec,lista){
     A.insertAdjacentHTML("beforeend",`<div class="sec">${sec}</div>`);
-    items.forEach(it=>{
+    lista.forEach(it=>{
       if(it.tipo==="clases"){
         it.videos.forEach(v=>A.insertAdjacentHTML("beforeend",`<a class="it" data-i="${ITEMS.push({sec,titulo:v.titulo,tipo:'clase'})-1}" target="_blank" href="https://www.youtube.com/watch?v=${v.id}"><span class="ic">▶️</span><span class="t">${v.titulo}<div class="s">Abre en YouTube con la cuenta de Google de tu mail de compra</div></span></a>`));
         return}
@@ -97,12 +177,6 @@ function mostrar(niveles,tengo){
       const zona=document.createElement("div");zona.className="media";
       d.onclick=()=>abrir(it,d,zona);A.appendChild(d);A.appendChild(zona);
     });
-  }
-  const bloq=Object.entries(DATOS.vitrina||{}).filter(([n])=>!tengo.has(n));
-  if(bloq.length){
-    A.insertAdjacentHTML("beforeend",`<div class="sec">🔒 Para sumar a tu formación</div>`);
-    bloq.forEach(([n,v])=>A.insertAdjacentHTML("beforeend",`<div class="lock"><span class="p">${v.precio}</span><div class="t">🔒 ${v.titulo}</div><div class="s">${v.desc}</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}" style="width:100%;border-radius:10px;margin:0 0 10px">`:""}<a data-l="${n}" href="${v.link}" target="_blank">Desbloquear${v.link2?" con tarjeta (USD)":""}</a>${v.link2?` <a data-l="${n}" href="${v.link2}" target="_blank" style="background:#009ee3;margin-top:6px">Mercado Pago (${v.precio2})</a>`:""}<div class="s" style="margin-top:6px;font-size:.8em;opacity:.75">Pagás con el mismo mail de tu aula. Se habilita en tu aula dentro de las 24 h (casi siempre en minutos).</div></div>`));
-  }
 }
 const TIPOS={".pdf":"application/pdf",".mp3":"audio/mpeg",".mp4":"video/mp4",".m4a":"audio/mp4",".html":"text/html"};
 async function abrir(it,d,zona){
