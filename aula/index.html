@@ -88,10 +88,46 @@ body.dentro #nav{display:flex}
 @keyframes fugaz{0%,72%{transform:translateX(0) rotate(14deg);opacity:0}76%{opacity:1}100%{transform:translate(820px,200px) rotate(14deg);opacity:0}}
 @keyframes onda{0%{box-shadow:0 0 0 0 rgba(243,223,168,.75)}80%,100%{box-shadow:0 0 0 15px rgba(243,223,168,0)}}
 @media(prefers-reduced-motion:reduce){#cartel,#cartel *,#cartel:before,#cinta{animation:none!important}.est i{opacity:.8}.fugaz{display:none}}
+/* 1/12 (Mari): aula magica. Cielo suave de fondo, lo que se lee va en perla, y los destellos solo al tocar. */
+html{background:#130e29}body{background:transparent;color:var(--tinta);min-height:100vh}
+#cielo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#171033 0,#2a1d5f 48%,#4a3390 100%)}
+#cielo .aurora{position:absolute;width:150vmax;height:95vmax;left:-35vmax;top:-32vmax;background:radial-gradient(closest-side,rgba(150,112,236,.5),transparent);animation:aurora 34s ease-in-out infinite alternate}
+#cielo .aurora.b{left:auto;right:-65vmax;top:auto;bottom:-42vmax;background:radial-gradient(closest-side,rgba(216,180,106,.26),transparent);animation-duration:46s}
+#cielo .lej,#cielo .cer{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 118px 92px,#dccff5,transparent),radial-gradient(1.4px 1.4px at 176px 22px,#f3dfa8,transparent),radial-gradient(1px 1px at 64px 168px,#fff,transparent),radial-gradient(1px 1px at 208px 196px,#dccff5,transparent);background-size:240px 230px;opacity:.75}
+#cielo .cer{background-image:radial-gradient(1.8px 1.8px at 70px 60px,#fff6d8,transparent),radial-gradient(1.6px 1.6px at 290px 210px,#fff,transparent),radial-gradient(2px 2px at 180px 350px,#f3dfa8,transparent);background-size:380px 410px;animation:respira 7s ease-in-out infinite}
+header{background:linear-gradient(180deg,rgba(19,14,41,.96),rgba(43,29,92,.55));border-bottom:1px solid rgba(216,180,106,.5);padding:13px 16px;gap:12px}
+header .luna{flex:none;width:58px;height:58px;border-radius:50%;box-shadow:0 0 24px rgba(243,223,168,.5)}header .luna svg{display:block;width:100%;height:100%}
+header .tt{flex:1;min-width:0}header h1{font-size:25px}header .mh{display:block;font:600 10.5px Montserrat,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#dccff5;margin-bottom:3px}
+header .fase{font-size:12.5px;line-height:1.35;color:#eee6fb;margin-top:4px}header .fase b{color:var(--oro2);font-weight:600}
+header button{flex:none;border-color:rgba(243,223,168,.55)}
+.wrap{position:relative}
+.sv{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em;flex:none}.sv .ll{fill:currentColor;stroke:none}
+.sec,.vt{color:var(--oro2)}.vt .sv{margin-right:10px}.sec .sv{margin-right:8px}.volver{color:#e6dbf6}
+.vt:after{content:"✦  ☾  ✦";display:block;font:400 12px Montserrat,sans-serif;letter-spacing:.3em;color:var(--oro);margin-top:9px}
+.hola,.sesint{background:rgba(255,255,255,.09)!important;border:1px solid rgba(185,162,242,.45);color:#f6f1ff!important;border-radius:14px;line-height:1.45}.hola b{color:var(--oro2)}
+.pie{font-size:13px;color:#dccff5;line-height:1.5;text-align:center;margin-top:18px}#aula .err{color:#ffc9c0}
+.card,.it,.ses,.ficha,.prod{background:linear-gradient(160deg,#fffdf8,#f8f2e7)}
+.it{border:1px solid rgba(216,180,106,.65)}.it .ic{font-size:28px;color:#6a4bb8;display:grid;place-items:center;width:36px}
+.prod .ic{font-size:30px;color:#6a4bb8;display:grid;place-items:center;width:34px}
+.tile{position:relative;overflow:hidden;color:#f6f1ff;background:linear-gradient(155deg,rgba(116,83,196,.5),rgba(43,29,92,.72));border:1px solid rgba(216,180,106,.62);box-shadow:0 6px 18px rgba(10,6,28,.35);transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile:before{content:"";position:absolute;right:-70px;top:-70px;width:170px;height:170px;pointer-events:none;color:rgba(243,223,168,.42);background:radial-gradient(circle,transparent 47px,currentColor 48px,transparent 49.2px,transparent 61px,currentColor 62px,transparent 63.2px,transparent 79px,currentColor 80px,transparent 81px);opacity:.75}
+.tile .ic{font-size:36px;color:var(--oro2);filter:drop-shadow(0 0 7px rgba(243,223,168,.5))}.tile b{color:var(--oro2)}.tile small{color:#eee6fb}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);border-color:var(--oro2);box-shadow:0 8px 26px rgba(216,180,106,.3)}}
+.tile.gratis{background:linear-gradient(135deg,#fffaf0,#f3dfa8);border:1.5px solid #fff3cf}.tile.gratis .ic{color:#4b2c93;filter:none}.tile.gratis b{color:var(--azul)}.tile.gratis small{color:var(--tinta)}.tile.gratis:before{color:rgba(75,44,147,.3)}
+.tile.tienda{background:linear-gradient(135deg,#6a4bb8,#2b1d5c);border:1.5px solid var(--oro2)}
+.tile.tienda:after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(100deg,transparent,rgba(255,246,216,.34),transparent);transform:translateX(-130px) skewX(-18deg);animation:pasa 8s ease-in-out infinite}
+.vista.on{animation:aparece .5s ease-out}
+#nav{background:#130e29;border-top:1px solid rgba(216,180,106,.55)}#nav a i{font-size:23px;color:var(--oro2)}#nav a.nt i{color:var(--noche)}#nav a.on{background:#4b2c93}
+#login{border:1px solid var(--oro);box-shadow:0 0 34px rgba(185,162,242,.4);margin-top:26px}#login h2{color:var(--azul);font-size:28px}#login .btn{background:linear-gradient(100deg,#6a4bb8,#2b1d5c)}
+.chispa{position:fixed;z-index:20;pointer-events:none;color:#f3dfa8;text-shadow:0 0 8px #fff3cf,0 0 2px #a67c1e;line-height:1}
+@keyframes aurora{to{transform:translate(9vmax,6vmax) scale(1.08)}}@keyframes respira{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes pasa{0%,65%{transform:translateX(-130px) skewX(-18deg)}100%{transform:translateX(760px) skewX(-18deg)}}@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cielo *,.tile:after,.vista.on{animation:none!important}.tile:after{display:none}}
 </style>
 </head>
 <body>
-<header><h1>Tu aula · Método Holístico Integral</h1><button id="salir" style="display:none" onclick="salir()">Salir</button></header>
+<div id="cielo" aria-hidden="true"><div class="aurora"></div><div class="aurora b"></div><div class="lej"></div><div class="cer"></div></div>
+<header><span class="luna" id="luna" aria-hidden="true"></span><div class="tt"><span class="mh">Método Holístico Integral</span><h1>Tu aula</h1><div class="fase" id="fase"></div></div><button id="salir" style="display:none" onclick="salir()">Salir</button></header>
 <div class="wrap">
  <div class="card" id="login">
   <h2>Entrá con tu mail</h2>
@@ -103,7 +139,7 @@ body.dentro #nav{display:flex}
  <a id="cinta" href="#inicio"></a>
  <div id="aula"></div>
 </div>
-<nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i>🏠</i>Menú</a><a href="#clases" data-v="clases"><i>▶️</i>Clases</a><a href="#apps" data-v="apps"><i>📱</i>Apps</a><a href="#gratis" data-v="gratis"><i>🎁</i>Gratis</a><a href="#tienda" data-v="tienda" class="nt"><i>🛍️</i>Tienda</a><a href="#sesiones" data-v="sesiones"><i>💜</i>Sesiones</a></nav>
+<nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i data-sv="inicio"></i>Menú</a><a href="#clases" data-v="clases"><i data-sv="clases"></i>Clases</a><a href="#apps" data-v="apps"><i data-sv="apps"></i>Apps</a><a href="#gratis" data-v="gratis"><i data-sv="gratis"></i>Gratis</a><a href="#tienda" data-v="tienda" class="nt"><i data-sv="tienda"></i>Tienda</a><a href="#sesiones" data-v="sesiones"><i data-sv="sesiones"></i>Sesiones</a></nav>
 <div id="app"><div class="bar"><b id="appTit"></b><button onclick="cerrarApp()" style="background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px">Volver al aula</button></div><iframe id="appFrame"></iframe></div>
 <script>
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
@@ -133,7 +169,50 @@ async function entrar(guardado){
     localStorage.setItem("aula_mail",m);MAIL=m;reg("entro al aula");mostrar(niveles,tengo);
   }catch(x){e.textContent="No pudimos abrir el aula. Probá de nuevo en un rato.";console.error(x)}
 }
-const ICON={pdf:"📘",video:"🎬",audio:"🎧",app:"📱",link:"🔗",clases:"▶️"};
+// Iconos dorados propios (trazo fino)
+const E4=(x,y,r)=>`<path class="ll" d="M${x} ${y-r}q${r*.18} ${r*.82} ${r} ${r}q${-r*.82} ${r*.18} ${-r} ${r}q${-r*.18} ${-r*.82} ${-r} ${-r}q${r*.82} ${-r*.18} ${r} ${-r}z"/>`;
+const TRAZO={
+ inicio:'<path d="M4 20V11a8 8 0 0 1 16 0v9M2.5 20h19M9 20v-5a3 3 0 0 1 6 0v5"/>'+E4(12,8,2.4),
+ empeza:'<path d="M15.5 3.5a8.8 8.8 0 1 0 5 12.6A7.6 7.6 0 0 1 15.5 3.5z"/>'+E4(18.5,7.5,2.4),
+ formacion:'<path d="M12 20c-2.4-1.8-5.600-2.300-9-2V7c3.400-.3 6.600.2 9 2 2.400-1.800 5.600-2.300 9-2v11c-3.400-.3-6.600.2-9 2zM12 9v11"/>'+E4(12,4.2,2.6),
+ clases:'<circle cx="12" cy="10" r="7.200"/><path d="M7.500 16.500 6 20.500h12l-1.500-4"/>'+E4(12,10,3.6),
+ apps:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.600"/><path d="M10.700 18.700h2.600"/>'+E4(12,10,3.4),
+ gratis:'<path d="M4 11.500h16V21H4zM3 7.500h18v4H3zM12 7.500V21M12 7.500C9.500 7.500 7.500 6.500 7.500 4.800 7.500 2.500 11 2.700 12 7.500c1-4.800 4.500-5 4.500-2.700 0 1.700-2 2.700-4.500 2.700z"/>',
+ tienda:'<path d="M5 8.500h14l1 12.500H4zM8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/>'+E4(12,14.8,3.2),
+ sesiones:'<path d="M2 12.500c3-5 6.300-7 10-7s7 2 10 7c-3 4.500-6.300 6.500-10 6.500s-7-2-10-6.500z"/><circle cx="12" cy="12.300" r="3.600"/><path d="M12 2.800V1.300M6.500 4 5.700 2.700M17.500 4l.8-1.300"/>'+E4(12,12.3,2),
+ compras:'<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18M9 9.500 12 21l3-11.500M9 9.500 12 4l3 5.500"/>',
+ mas:E4(10,13,7.5)+E4(18.5,5.5,3.4)+E4(19,18.5,2.4),
+ consultantes:'<circle cx="8" cy="8" r="4.800"/><path d="m11.500 11.500 9 9M17 17l2.500-2.500M14.300 14.300l1.700-1.700"/>'+E4(8,8,2.2),
+ pendulo:'<circle cx="12" cy="3" r="1.200"/><path d="M12 4.200v7.300M9.800 11.500h4.400l.8 4.500-3 5.500-3-5.500zM3.500 17c1 2 2.500 3.300 4.500 4M20.500 17c-1 2-2.500 3.300-4.500 4"/>',
+ audio:'<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5.500A1.500 1.500 0 0 1 4 18.500zM20 14h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z"/>',
+ video:'<circle cx="12" cy="12" r="9"/><path class="ll" d="m10 8 6.200 4-6.200 4z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/>'};
+TRAZO.pdf=TRAZO.formacion;TRAZO.app=TRAZO.apps;TRAZO.otros=TRAZO.mas;
+const sv=k=>TRAZO[k]?`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${TRAZO[k]}</svg>`:"";
+document.querySelectorAll("[data-sv]").forEach(e=>e.innerHTML=sv(e.dataset.sv));
+const ICON={pdf:sv("pdf"),video:sv("video"),audio:sv("audio"),app:sv("app"),link:sv("link"),clases:sv("video")};
+// La luna REAL de hoy (elongacion Luna-Sol, formula de Meeus resumida)
+function elongLuna(t){const r=Math.PI/180,s=x=>Math.sin(x*r),d=t/864e5-10957.5,D=297.8502+12.19074912*d,M=357.5291+.98560028*d,P=134.9634+13.06499295*d;
+  return ((D+6.289*s(P)-2.1*s(M)+1.274*s(2*D-P)+.658*s(2*D)+.214*s(2*P)+.11*s(D))%360+360)%360}
+function faseLuna(e){const F=[["Luna nueva","Sembrá una intención."],["Luna creciente","Dale fuerza a lo que empezaste."],["Cuarto creciente","Elegí y avanzá."],["Gibosa creciente","Ajustá los detalles y confiá."],["Luna llena","Mirá todo lo que floreció."],["Gibosa menguante","Compartí lo que aprendiste."],["Cuarto menguante","Soltá lo que ya no va con vos."],["Luna menguante","Descansá y hacé lugar a lo nuevo."]];
+  const q=Math.round(e/90)%4,dif=Math.abs(((e-q*90+540)%360)-180);return dif<=12?F[q*2]:F[Math.floor(e/90)*2+1]}
+(function(){
+  const e=elongLuna(Date.now()),f=faseLuna(e),cre=e<180,k=Math.cos(e*Math.PI/180),R=27,rx=Math.abs(k)*R;
+  let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(x){}
+  const sur=/Argentina|Buenos_Aires|Cordoba|Mendoza|Santiago|Punta_Arenas|Montevideo|Asuncion|La_Paz|Lima|Sao_Paulo|Australia|Johannesburg|Auckland/.test(z);
+  // borde iluminado (derecha si crece, vista desde el norte) + terminador; en el sur se ve al reves
+  const p=`M30 3A27 27 0 0 1 30 57A${rx} ${R} 0 0 ${k>0?0:1} 30 3z`,giro=(cre?1:-1)*(sur?-1:1);
+  document.getElementById("luna").innerHTML=`<svg viewBox="0 0 60 60"><defs><radialGradient id="lg" cx=".45" cy=".4"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#ecd9a4"/></radialGradient></defs><circle cx="30" cy="30" r="27" fill="#3a2a73" stroke="#d8b46a" stroke-width=".8"/><g transform="translate(30 0) scale(${giro} 1) translate(-30 0)"><path d="${p}" fill="url(#lg)"/></g><g fill="#8d6b2c" opacity=".16"><circle cx="20" cy="20" r="5"/><circle cx="38" cy="17" r="3"/><circle cx="41" cy="32" r="6"/><circle cx="25" cy="41" r="4"/><circle cx="33" cy="47" r="2.5"/><circle cx="14" cy="32" r="2.5"/></g></svg>`;
+  document.getElementById("fase").innerHTML=`<b>${f[0]}</b> · ${f[1]}`;
+})();
+// Destellos: solo donde se toca
+addEventListener("click",ev=>{
+  if(!ev.target.closest||!ev.target.closest("a,button,.it")||matchMedia("(prefers-reduced-motion:reduce)").matches||!Element.prototype.animate)return;
+  if(!ev.clientX&&!ev.clientY)return;
+  for(let i=0;i<9;i++){const c=document.createElement("span"),a=i/9*6.283+Math.random()*.5,d=28+Math.random()*38;c.className="chispa";c.setAttribute("aria-hidden","true");c.textContent="✦";
+    c.style.cssText=`left:${ev.clientX-6}px;top:${ev.clientY-6}px;font-size:${9+Math.random()*9}px`;document.body.appendChild(c);
+    c.animate([{transform:"scale(.3)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.1) rotate(90deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*d*1.25}px,${Math.sin(a)*d*1.25+12}px) scale(0) rotate(160deg)`,opacity:0}],{duration:750,easing:"ease-out"}).onfinish=()=>c.remove()}
+},true);
 // 1/12: menu + vistas. Cada seccion de la base cae en UNA vista; lo que no coincide va a "mas" (nada se pierde).
 const VISTAS=[
  ["empeza","🌙","Empezá acá","Bienvenida y grupo",/^Empez/],
@@ -143,14 +222,14 @@ const VISTAS=[
  ["gratis","🎁","Prácticas y material","Audios de Mari, prácticas y láminas para imprimir",/Audios|Pr[aá]cticas|gratuito|Regalito/i], // 1/12 Mari: sin NADA pago adentro
  ["sesiones","💜","Sesiones con Mari","Reservá la tuya",/Reserv[aá]/i],
  ["mas","✨","Más material","Más contenido para vos",/./]];
-const CATS=[["apps","📱 Apps"],["formacion","🎓 Para seguir formándote"],["consultantes","🗝️ Para conseguir consultantes"],["pendulo","🔮 Protocolos y biómetros de péndulo"],["otros","✨ Más opciones"]];
+const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultantes","Para conseguir consultantes"],["pendulo","Protocolos y biómetros de péndulo"],["otros","Más opciones"]];
 const CRUCE={apps:"apps",formacion:"formacion"}; // nunca en "gratis"
 const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
 function mostrar(niveles,tengo){
   document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";document.body.classList.add("dentro");
   const R=document.getElementById("aula");R.innerHTML="";
   const bloq=Object.entries(DATOS.vitrina||{}).filter(([n])=>!tengo.has(n));
-  const fila=([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${v.ic||"✨"}</span><span class="t">${v.titulo.split(" · ")[0]}<div class="s">${v.corto||""}</div></span><span class="pp">${v.precio}<br><span>Ver</span></span></a>`;
+  const fila=([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${sv(catDe(v))}</span><span class="t">${v.titulo.split(" · ")[0]}<div class="s">${v.corto||""}</div></span><span class="pp">${v.precio}<br><span>Ver</span></span></a>`;
   const nueva=(id,tit,volver="inicio",vt="Menú")=>{const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;R.appendChild(s);return s};
   const grupos={};const mias=[];
   niveles.forEach(n=>{
@@ -159,7 +238,7 @@ function mostrar(niveles,tengo){
     for(const [sec,items] of Object.entries(porSec)){const v=VISTAS.find(v=>v[4].test(sec))[0];(grupos[v]=grupos[v]||[]).push([sec,items])}
   });
   const ini=nueva("inicio");
-  const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${ic}</span><b>${tit}</b><small>${sub}</small></a>`;
+  const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${sv(id)||ic}</span><b>${tit}</b><small>${sub}</small></a>`;
   const cuadro=v=>mosaico(v[0],v[1],v[2],v[3]),hay=VISTAS.filter(v=>grupos[v[0]]);
   const ancho=l=>l.map((x,i)=>i===l.length-1&&l.length%2?x.replace('class="tile ','class="tile ancho'):x).join("");
   const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
@@ -167,18 +246,18 @@ function mostrar(niveles,tengo){
   const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
   ini.innerHTML=cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
     ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+
-    `</div><div style="font-size:13px;color:var(--gris);line-height:1.45">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
-  if(mias.length){const s=nueva("compras","💎 Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
-  VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],v[1]+" "+v[2]+(v[0]==="gratis"?" gratis":""));
-    if(v[0]==="apps"){const ap=[];niveles.forEach(n=>{if(n.id!=="base")n.items.filter(it=>it.tipo==="app"||it.tipo==="link").forEach(it=>ap.push(it))});if(ap.length)pintar(s,"💎 Tus apps sumadas",ap)}
+    `</div><div class="pie">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
+  if(mias.length){const s=nueva("compras",sv("compras")+"Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
+  VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],(sv(v[0])||v[1]+" ")+v[2]+(v[0]==="gratis"?" gratis":""));
+    if(v[0]==="apps"){const ap=[];niveles.forEach(n=>{if(n.id!=="base")n.items.filter(it=>it.tipo==="app"||it.tipo==="link").forEach(it=>ap.push(it))});if(ap.length)pintar(s,sv("compras")+"Tus apps sumadas",ap)}
     if(v[0]==="gratis"){s.insertAdjacentHTML("beforeend",`<div class="hola"><b>Todo lo de esta sección es gratis para vos 💜</b><br>Ya está incluido, no tenés que pagar nada.</div>`);grupos.gratis.sort((a,b)=>/Pr[aá]cticas/.test(b[0])-/Pr[aá]cticas/.test(a[0]))}
     grupos[v[0]].forEach(([sec,items])=>pintar(s,sec,items));
     const x=bloq.filter(([,p])=>CRUCE[v[0]]&&catDe(p)===CRUCE[v[0]]);
-    if(x.length)s.insertAdjacentHTML("beforeend",`<div class="sec">🛍️ Para sumar</div>`+x.map(fila).join(""));
+    if(x.length)s.insertAdjacentHTML("beforeend",`<div class="sec">${sv("tienda")}Para sumar</div>`+x.map(fila).join(""));
   });
-  const ti=nueva("tienda","🛍️ Tienda");
+  const ti=nueva("tienda",sv("tienda")+"Tienda");
   if(!bloq.length)ti.insertAdjacentHTML("beforeend",`<div class="hola">¡Ya tenés todo! Lo encontrás en Tus compras 💜</div>`);
-  CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${tit}</div>`+x.map(fila).join(""))});
+  CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${sv(id)}${tit}</div>`+x.map(fila).join(""))});
   bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha">${v.gancho?`<div class="gancho">${v.gancho}</div>`:""}${v.sub?`<p class="sub">${v.sub}</p>`:""}<div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}${v.puntos?`<ul>${v.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<p>${v.desc}</p></div>`)});
   // 1/12: cada audio con "id" tiene su pagina propia (aula/#oir-ID), para el cartel y el mail
   (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f).forEach(it=>{
@@ -241,7 +320,7 @@ function pintar(A,sec,lista){
     A.insertAdjacentHTML("beforeend",`<div class="sec">${sec}</div>`);
     lista.forEach(it=>{
       if(it.tipo==="clases"){
-        it.videos.forEach(v=>A.insertAdjacentHTML("beforeend",`<a class="it" data-i="${ITEMS.push({sec,titulo:v.titulo,tipo:'clase'})-1}" target="_blank" href="https://www.youtube.com/watch?v=${v.id}"><span class="ic">▶️</span><span class="t">${v.titulo}<div class="s">Abre en YouTube con la cuenta de Google de tu mail de compra</div></span></a>`));
+        it.videos.forEach(v=>A.insertAdjacentHTML("beforeend",`<a class="it" data-i="${ITEMS.push({sec,titulo:v.titulo,tipo:'clase'})-1}" target="_blank" href="https://www.youtube.com/watch?v=${v.id}"><span class="ic">${ICON.clases}</span><span class="t">${v.titulo}<div class="s">Abre en YouTube con la cuenta de Google de tu mail de compra</div></span></a>`));
         return}
       if(it.tipo==="reserva"){A.insertAdjacentHTML("beforeend",`<div class="sesint">${it.intro}</div>`+it.opciones.map(o=>{const n=ITEMS.push({sec,titulo:o.nombre,tipo:'sesion'})-1;return `<div class="ses"><h3>${o.nombre}</h3><div class="d">${o.desc}</div>${o.usd?`<a data-i="${n}" href="${o.usd[1]}" target="_blank">Reservar · ${o.usd[0]} con tarjeta</a>`:""}${o.eur?`<a data-i="${n}" href="${o.eur[1]}" target="_blank" style="background:var(--verde)">Reservar · ${o.eur[0]} (Europa)</a>`:""}${o.ars?`<a class="mp" data-i="${n}" href="${o.ars[1]}" target="_blank">Reservar · ${o.ars[0]} con Mercado Pago</a>`:""}</div>`}).join("")+(it.nota?`<div class="sesint" style="margin-top:10px">${it.nota}</div>`:""));return}
       if(it.tipo==="link"){A.insertAdjacentHTML("beforeend",`<a class="it" data-i="${ITEMS.push(it)-1}" target="_blank" href="${it.url}"><span class="ic">${ICON.link}</span><span class="t">${it.titulo}</span></a>`);return}
