@@ -61,6 +61,33 @@ a:focus-visible,button:focus-visible,.it:focus-visible{outline:3px solid var(--l
 body.dentro #nav{display:flex}
 #nav a{flex:1 1 0;min-width:0;max-width:124px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e6dbf6;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
 #nav a i{font-style:normal;font-size:20px;line-height:1.1}#nav a.on{background:var(--azul);color:#fff}#nav a.nt{background:var(--oro);color:var(--noche);font-weight:700}
+/* 1/12: cartel de novedades */
+#cartel{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:3px;margin:0 0 16px;animation:halo 3.2s ease-in-out infinite}
+#cartel:before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;background:conic-gradient(#d8b46a,#fff6d8,#b9a2f2,#6a4bb8,#d8b46a,#fff6d8,#b9a2f2,#6a4bb8,#d8b46a);animation:gira 9s linear infinite}
+.cie{position:relative;overflow:hidden;border-radius:19px;padding:17px 13px 13px;background:radial-gradient(circle at 88% 0,#7a52cf 0,transparent 42%),radial-gradient(circle at 0 100%,#4b2c93 0,transparent 45%),linear-gradient(160deg,#130e29,#2b1d5c)}
+.cie>*{position:relative}
+.cie .est{position:absolute;inset:0;pointer-events:none}.est i{position:absolute;font-style:normal;color:#fff3cf;text-shadow:0 0 9px #f3dfa8;animation:titila 2.6s ease-in-out infinite}
+.cie .fugaz{position:absolute;top:14px;left:-110px;width:100px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff6d8);transform:rotate(14deg);animation:fugaz 6s ease-in infinite;pointer-events:none}
+.cie h2{font-size:29px;line-height:1.05;text-align:center;margin:0 0 3px;color:#f3dfa8;background:linear-gradient(100deg,#f3dfa8 35%,#fff 50%,#f3dfa8 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:brilla 4.5s linear infinite}
+.cie .ab{text-align:center;color:#e6dbf6;font-size:13.5px;margin:0 0 10px}
+.cie .gr{display:flex;align-items:center;gap:8px;color:#f3dfa8;font-weight:700;font-size:13px;margin:11px 2px 6px}.cie .gr em{font:700 11.5px Montserrat,sans-serif;background:#f3dfa8;color:#130e29;border-radius:20px;padding:3px 10px}
+.nv{display:flex;align-items:center;gap:12px;min-height:86px;background:rgba(255,255,255,.1);border:1px solid rgba(243,223,168,.6);border-radius:15px;padding:9px 11px 9px 9px;margin:7px 0;color:#fff;text-decoration:none}
+.nv:active{transform:scale(.985)}.nv .fo{flex:none;width:68px;height:68px;border-radius:11px;object-fit:cover;box-shadow:0 0 16px rgba(243,223,168,.5)}
+.nv .pl{flex:none;width:52px;height:52px;margin:0 8px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:linear-gradient(135deg,#fff3cf,#d8b46a);color:#2b1d5c;font-size:20px;animation:onda 2.2s ease-out infinite}
+.nv .tx{flex:1;min-width:0}.nv b{display:block;font-size:15px;line-height:1.27}.nv small{display:block;color:#dccff5;font-size:12.5px;line-height:1.35;margin-top:3px}
+.nv .va{display:block;font-size:12.5px;color:#f3dfa8;font-weight:700;margin-top:5px}
+.nv .nu{display:inline-block;background:#f3dfa8;color:#130e29;font-weight:700;font-size:10.5px;letter-spacing:.06em;border-radius:20px;padding:2px 8px;margin-bottom:4px}
+.nv.visto .nu,.nv.visto .pl{animation:none}.nv.visto .nu{background:none;color:#dccff5;padding:0;letter-spacing:0}
+.irt{display:block;text-align:center;background:linear-gradient(100deg,#d8b46a,#fff3cf,#d8b46a);color:#130e29;font-weight:700;font-size:16px;text-decoration:none;border-radius:13px;padding:14px;margin-top:11px}
+#cinta{display:none;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;margin:0 0 10px;border-radius:13px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#f3dfa8;background:linear-gradient(120deg,#130e29,#4b2c93);border:1.5px solid #d8b46a;animation:halo 3.2s ease-in-out infinite}#cinta.on{display:flex}
+.gancho{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;line-height:1.15;color:var(--azul);margin:0 0 8px}.ficha ul{padding:0;margin:14px 0 0;list-style:none}.ficha li{position:relative;padding-left:27px;margin:10px 0;line-height:1.45}.ficha li:before{content:"✨";position:absolute;left:0}
+.ficha p.sub{margin:0 0 4px}.gratisya{display:inline-block;background:var(--azul);color:#fff;font-weight:700;font-size:12px;border-radius:20px;padding:4px 11px;margin-bottom:10px}
+.oir{display:block;width:100%;border:0;border-radius:14px;padding:16px;margin-top:14px;background:linear-gradient(100deg,#d8b46a,#f3dfa8);color:var(--noche);font:700 17px Montserrat,sans-serif;cursor:pointer}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes halo{0%,100%{box-shadow:0 0 14px rgba(185,162,242,.55)}50%{box-shadow:0 0 30px rgba(216,180,106,.95)}}
+@keyframes titila{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}@keyframes brilla{from{background-position:120% 0}to{background-position:-130% 0}}
+@keyframes fugaz{0%,72%{transform:translateX(0) rotate(14deg);opacity:0}76%{opacity:1}100%{transform:translate(820px,200px) rotate(14deg);opacity:0}}
+@keyframes onda{0%{box-shadow:0 0 0 0 rgba(243,223,168,.75)}80%,100%{box-shadow:0 0 0 15px rgba(243,223,168,0)}}
+@media(prefers-reduced-motion:reduce){#cartel,#cartel *,#cartel:before,#cinta{animation:none!important}.est i{opacity:.8}.fugaz{display:none}}
 </style>
 </head>
 <body>
@@ -73,6 +100,7 @@ body.dentro #nav{display:flex}
   <button class="btn" onclick="entrar()">Entrar</button>
   <div class="err" id="err"></div>
  </div>
+ <a id="cinta" href="#inicio"></a>
  <div id="aula"></div>
 </div>
 <nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i>🏠</i>Menú</a><a href="#clases" data-v="clases"><i>▶️</i>Clases</a><a href="#apps" data-v="apps"><i>📱</i>Apps</a><a href="#gratis" data-v="gratis"><i>🎁</i>Gratis</a><a href="#tienda" data-v="tienda" class="nt"><i>🛍️</i>Tienda</a><a href="#sesiones" data-v="sesiones"><i>💜</i>Sesiones</a></nav>
@@ -137,7 +165,7 @@ function mostrar(niveles,tengo){
   const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
   const gratis=hay.filter(v=>v[0]==="gratis").map(v=>mosaico(v[0],v[1],v[2]+' <em>GRATIS</em>',v[3],"gratis")).join("");
   const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
-  ini.innerHTML=`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
+  ini.innerHTML=cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
     ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+
     `</div><div style="font-size:13px;color:var(--gris);line-height:1.45">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
   if(mias.length){const s=nueva("compras","💎 Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
@@ -151,9 +179,41 @@ function mostrar(niveles,tengo){
   const ti=nueva("tienda","🛍️ Tienda");
   if(!bloq.length)ti.insertAdjacentHTML("beforeend",`<div class="hola">¡Ya tenés todo! Lo encontrás en Tus compras 💜</div>`);
   CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${tit}</div>`+x.map(fila).join(""))});
-  bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}<p>${v.desc}</p></div>`)});
+  bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha">${v.gancho?`<div class="gancho">${v.gancho}</div>`:""}${v.sub?`<p class="sub">${v.sub}</p>`:""}<div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}${v.puntos?`<ul>${v.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<p>${v.desc}</p></div>`)});
+  // 1/12: cada audio con "id" tiene su pagina propia (aula/#oir-ID), para el cartel y el mail
+  (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f).forEach(it=>{
+    const s=nueva("oir-"+it.id,it.titulo.replace(/ \(\d+ min\)$/,""),"gratis","Gratis"),f=document.createElement("div");f.className="ficha";
+    f.innerHTML=`<span class="gratisya">GRATIS · ya es tuyo</span><div class="gancho">${it.gancho||""}</div>${it.min?`<div>🎧 ${it.min} minutos con Mari</div>`:""}<button class="oir"><span class="s">▶ Escuchar ahora</span></button><div class="media"></div><div class="nota" hidden>Si no arranca solo, tocá ▶. Podés seguir recorriendo el aula mientras escuchás 💜</div>${it.puntos?`<ul>${it.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}`;
+    const b=f.querySelector(".oir"),z=f.querySelector(".media");
+    b.onclick=async()=>{if(b.disabled)return;b.disabled=true;await abrir(it,b,z);if(z.firstChild){b.hidden=true;b.style.display="none";f.querySelector(".nota").hidden=false}else b.disabled=false};
+    s.appendChild(f);
+  });
   TENGO=tengo;ir();
 }
+// 1/12 (Mari): cartel de novedades, lo primero del aula. Se carga en novedades.json -> "cartel".
+let CARTEL=null,AUTO="";
+const vistos=()=>{try{return JSON.parse(localStorage.getItem("aula_nov")||"{}")}catch(e){return {}}};
+const yaVio=x=>(vistos()[CARTEL.clave]||[]).includes(x);
+function marcar(x){if(yaVio(x))return;try{localStorage.setItem("aula_nov",JSON.stringify({[CARTEL.clave]:[...(vistos()[CARTEL.clave]||[]),x]}))}catch(e){}}
+const hashDe=x=>x.tipo==="audio"?"oir-"+x.id:x.id;
+const tituloCartel=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"})<=CARTEL.hasta?"Novedades de la semana":"Lo último en tu aula";
+function cartel(niveles,tengo){
+  const base=niveles.find(n=>n.id==="base");CARTEL=base&&base.cartel&&(base.cartel.items||[]).length?base.cartel:null;
+  if(!CARTEL)return "";
+  const V=DATOS.vitrina||{},et=x=>`<span class="nu">${yaVio(hashDe(x))?"✓ Ya lo viste":"NUEVO"}</span>`;
+  const tarj=x=>{
+    const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
+    if(x.tipo==="audio"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">▶</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Escuchar ahora · ${it.min} min ›</span></span></a>`:""}
+    const v=V[x.id];if(!v)return "";
+    return `<a ${cl}>${v.img?`<img class="fo" src="${v.img}" alt="">`:`<span class="pl">${v.ic||"✨"}</span>`}<span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">${tengo.has(x.id)?"Ya es tuyo 💜 Abrir ›":`Descubrilo · ${v.precio}${v.precio2?" / "+v.precio2:""}&nbsp;›`}</span></span></a>`};
+  const de=t=>CARTEL.items.filter(x=>x.tipo===t).map(tarj).join(""),p=de("producto"),a=de("audio");
+  const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
+  return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
+}
+// un solo audio o video a la vez: si empieza otro, el anterior se pausa
+document.addEventListener("play",e=>document.querySelectorAll("audio,video").forEach(m=>{if(m!==e.target)m.pause()}),true);
+document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(!a)return;
+  const h=a.dataset.nov,x=CARTEL.items.find(x=>hashDe(x)===h);reg("toco una novedad",{sec:"Cartel",titulo:x.tit,tipo:x.tipo});if(x.tipo==="audio")AUTO=h});
 let TENGO=new Set(),ULT="";
 function ir(){
   if(!document.body.classList.contains("dentro"))return;
@@ -162,7 +222,16 @@ function ir(){
   if(!document.getElementById("v-"+id))id=TENGO.has(id)&&document.getElementById("v-compras")?"compras":"inicio";
   document.querySelectorAll(".vista").forEach(s=>s.classList.toggle("on",s.id==="v-"+id));
   const v=(DATOS.vitrina||{})[id],enT=id==="tienda"||v;
-  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="gratis"&&id.startsWith("oir-"))||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  if(CARTEL){
+    const nov=CARTEL.items.map(hashDe),pedido=location.hash.slice(1);
+    if(nov.includes(pedido)&&(id===pedido||id==="compras"))marcar(pedido);
+    document.querySelectorAll("a[data-nov]").forEach(a=>{if(yaVio(a.dataset.nov)){a.classList.add("visto");a.querySelector(".nu").textContent="✓ Ya lo viste"}});
+    const c=document.getElementById("cinta"),f=nov.filter(x=>!yaVio(x)).length;
+    c.textContent=f?`✨ Tenés ${f} ${f>1?"novedades":"novedad"} para descubrir ›`:`✨ ${tituloCartel()} ›`;
+    c.classList.toggle("on",id!=="inicio"&&!nov.includes(id)&&!(DATOS.vitrina||{})[id]&&!id.startsWith("oir-"));
+  }
+  if(AUTO){const b=AUTO===id&&document.querySelector("#v-"+id+" .oir");AUTO="";if(b&&!b.disabled)b.click()}
   scrollTo(0,0);
   if(id!==ULT&&enT)reg("miro en la tienda",{sec:"Tienda",titulo:v?v.titulo:"Tienda",tipo:"extra"});
   ULT=id;
