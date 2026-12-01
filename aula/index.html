@@ -70,7 +70,7 @@ async function entrar(guardado){
     if(!env){e.textContent="No encontramos ese mail entre las compradoras. Revisá que sea el mismo de la compra o escribinos al grupo.";localStorage.removeItem("aula_mail");return}
     const base=await crypto.subtle.importKey("raw",enc.encode(m),"PBKDF2",false,["deriveBits"]);
     const niveles=[];const tengo=new Set();
-    for(const n of ["base","nivel2","kit","avanzado"]){
+    for(const n of ["base",...Object.keys(env).filter(x=>x!=="base")]){ // 1/12: abre TODO lo comprado (antes solo base, nivel2 y kit)
       if(!env[n])continue;
       const der=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(DATOS.sal+n),iterations:DATOS.iter},base,256));
       const w=hex(env[n].w);const k=toHex(w.map((x,i)=>x^der[i]));
