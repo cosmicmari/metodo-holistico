@@ -39,9 +39,11 @@ input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font
 .vista{display:none}.vista.on{display:block}
 body.dentro .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.tile{display:flex;flex-direction:column;gap:3px;min-height:112px;background:#fff;border-radius:16px;padding:15px;text-decoration:none;color:var(--tinta);box-shadow:0 2px 10px rgba(43,29,92,.1);border:1px solid #e6dbf6}
+.tile{display:flex;flex-direction:column;gap:3px;min-height:100px;background:#fff;border-radius:16px;padding:15px;text-decoration:none;color:var(--tinta);box-shadow:0 2px 10px rgba(43,29,92,.1);border:1px solid #e6dbf6}
 .tile .ic{font-size:27px;line-height:1.2}.tile b{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1;color:var(--azul)}.tile small{color:var(--gris);font-size:12.5px;line-height:1.35}
-.tile.tienda{grid-column:1/-1;background:linear-gradient(135deg,var(--noche),var(--azul));border:1.5px solid var(--oro)}
+.tile.gratis{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#fffaf0,var(--oro2));border:1.5px solid var(--oro)}
+.tile.gratis b{font-size:25px}.tile.gratis small{color:var(--tinta);font-size:14px}.tile.gratis em{font:700 12px Montserrat,sans-serif;background:var(--azul);color:#fff;border-radius:20px;padding:4px 10px;vertical-align:middle;white-space:nowrap}
+.tile.tienda{min-height:0;grid-column:1/-1;background:linear-gradient(135deg,var(--noche),var(--azul));border:1.5px solid var(--oro)}
 .tile.ancho{grid-column:1/-1;min-height:0}
 .tile.tienda b{color:var(--oro2);font-size:25px}.tile.tienda small{color:#fff;font-size:14px}
 .tile:active,.prod:active{transform:scale(.985)}
@@ -57,7 +59,7 @@ a:focus-visible,button:focus-visible,.it:focus-visible{outline:3px solid var(--l
 .ficha .nota{font-size:13px;color:var(--gris);line-height:1.45;margin-top:10px}
 #nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--noche);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:center}
 body.dentro #nav{display:flex}
-#nav a{flex:1;max-width:124px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e6dbf6;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
+#nav a{flex:1 1 0;min-width:0;max-width:124px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e6dbf6;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
 #nav a i{font-style:normal;font-size:20px;line-height:1.1}#nav a.on{background:var(--azul);color:#fff}#nav a.nt{background:var(--oro);color:var(--noche);font-weight:700}
 </style>
 </head>
@@ -73,7 +75,7 @@ body.dentro #nav{display:flex}
  </div>
  <div id="aula"></div>
 </div>
-<nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i>🏠</i>Menú</a><a href="#clases" data-v="clases"><i>▶️</i>Clases</a><a href="#apps" data-v="apps"><i>📱</i>Apps</a><a href="#tienda" data-v="tienda" class="nt"><i>🛍️</i>Tienda</a><a href="#sesiones" data-v="sesiones"><i>💜</i>Sesiones</a></nav>
+<nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i>🏠</i>Menú</a><a href="#clases" data-v="clases"><i>▶️</i>Clases</a><a href="#apps" data-v="apps"><i>📱</i>Apps</a><a href="#gratis" data-v="gratis"><i>🎁</i>Gratis</a><a href="#tienda" data-v="tienda" class="nt"><i>🛍️</i>Tienda</a><a href="#sesiones" data-v="sesiones"><i>💜</i>Sesiones</a></nav>
 <div id="app"><div class="bar"><b id="appTit"></b><button onclick="cerrarApp()" style="background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px">Volver al aula</button></div><iframe id="appFrame"></iframe></div>
 <script>
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
@@ -110,12 +112,11 @@ const VISTAS=[
  ["formacion","📘","La formación","Tu curso, bonus y certificado",/formaci[oó]n|bonus/i],
  ["clases","▶️","Clases","Lenormand y radiestesia",/Clases de/i],
  ["apps","📱","Apps","Tus apps para atender",/Tu app|Dise[nñ]o Humano|N[uú]mero de Vida|Desaf[ií]o/i],
- ["audios","🎧","Audios y prácticas","Consejos y prácticas de Mari",/Audios|Pr[aá]cticas/i],
- ["gratis","🎁","Material gratis","Para imprimir y usar",/gratuito|Regalito/i],
+ ["gratis","🎁","Prácticas y material","Audios de Mari, prácticas y láminas para imprimir",/Audios|Pr[aá]cticas|gratuito|Regalito/i], // 1/12 Mari: sin NADA pago adentro
  ["sesiones","💜","Sesiones con Mari","Reservá la tuya",/Reserv[aá]/i],
  ["mas","✨","Más material","Más contenido para vos",/./]];
 const CATS=[["apps","📱 Apps"],["formacion","🎓 Para seguir formándote"],["consultantes","🗝️ Para conseguir consultantes"],["pendulo","🔮 Protocolos y biómetros de péndulo"],["otros","✨ Más opciones"]];
-const CRUCE={apps:"apps",formacion:"formacion",audios:"consultantes",gratis:"pendulo"};
+const CRUCE={apps:"apps",formacion:"formacion"}; // nunca en "gratis"
 const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
 function mostrar(niveles,tengo){
   document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";document.body.classList.add("dentro");
@@ -131,15 +132,18 @@ function mostrar(niveles,tengo){
   });
   const ini=nueva("inicio");
   const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${ic}</span><b>${tit}</b><small>${sub}</small></a>`;
-  const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(VISTAS.filter(v=>grupos[v[0]]).map(v=>mosaico(v[0],v[1],v[2],v[3])));
-  const resto=cuadros.slice(4);
+  const cuadro=v=>mosaico(v[0],v[1],v[2],v[3]),hay=VISTAS.filter(v=>grupos[v[0]]);
+  const ancho=l=>l.map((x,i)=>i===l.length-1&&l.length%2?x.replace('class="tile ','class="tile ancho'):x).join("");
+  const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
+  const gratis=hay.filter(v=>v[0]==="gratis").map(v=>mosaico(v[0],v[1],v[2]+' <em>GRATIS</em>',v[3],"gratis")).join("");
   const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
   ini.innerHTML=`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
-    cuadros.slice(0,4).join("")+tienda+resto.map((x,i)=>i===resto.length-1&&resto.length%2?x.replace('class="tile ','class="tile ancho'):x).join("")+
+    ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+
     `</div><div style="font-size:13px;color:var(--gris);line-height:1.45">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
   if(mias.length){const s=nueva("compras","💎 Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
-  VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],v[1]+" "+v[2]);
+  VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],v[1]+" "+v[2]+(v[0]==="gratis"?" gratis":""));
     if(v[0]==="apps"){const ap=[];niveles.forEach(n=>{if(n.id!=="base")n.items.filter(it=>it.tipo==="app"||it.tipo==="link").forEach(it=>ap.push(it))});if(ap.length)pintar(s,"💎 Tus apps sumadas",ap)}
+    if(v[0]==="gratis"){s.insertAdjacentHTML("beforeend",`<div class="hola"><b>Todo lo de esta sección es gratis para vos 💜</b><br>Ya está incluido, no tenés que pagar nada.</div>`);grupos.gratis.sort((a,b)=>/Pr[aá]cticas/.test(b[0])-/Pr[aá]cticas/.test(a[0]))}
     grupos[v[0]].forEach(([sec,items])=>pintar(s,sec,items));
     const x=bloq.filter(([,p])=>CRUCE[v[0]]&&catDe(p)===CRUCE[v[0]]);
     if(x.length)s.insertAdjacentHTML("beforeend",`<div class="sec">🛍️ Para sumar</div>`+x.map(fila).join(""));
