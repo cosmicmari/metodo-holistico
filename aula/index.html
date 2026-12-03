@@ -308,7 +308,8 @@ function ir(){
   if(!document.getElementById("v-"+id))id=TENGO.has(id)&&document.getElementById("v-compras")?"compras":"inicio";
   document.querySelectorAll(".vista").forEach(s=>s.classList.toggle("on",s.id==="v-"+id));
   // 3/12: videos "Mirá por dentro" de la Tienda: arranca el de la vista abierta, los demás se pausan
-  document.querySelectorAll("video.vid").forEach(x=>{if(x.closest(".vista.on")){x.muted=true;x.play().catch(()=>{})}else x.pause()});
+  if(!window.OBSV&&"IntersectionObserver"in window){window.OBSV=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.muted=true;x.play().catch(()=>{})}else x.pause()}),{threshold:.25})}
+  document.querySelectorAll("video.vid").forEach(x=>{if(window.OBSV&&!x.dataset.obs){x.dataset.obs=1;OBSV.observe(x)}if(x.closest(".vista.on")){x.muted=true;x.play().catch(()=>{})}else x.pause()});
   const v=(DATOS.vitrina||{})[id],enT=id==="tienda"||v;
   document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="gratis"&&id.startsWith("oir-"))||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
   if(CARTEL){
