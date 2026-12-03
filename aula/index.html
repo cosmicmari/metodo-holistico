@@ -297,7 +297,7 @@ function cartel(niveles,tengo){
   return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${dst}${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
 }
 // un solo audio o video a la vez: si empieza otro, el anterior se pausa
-document.addEventListener("play",e=>document.querySelectorAll("audio,video").forEach(m=>{if(m!==e.target)m.pause()}),true);
+document.addEventListener("play",e=>document.querySelectorAll("audio,video:not(.vid)").forEach(m=>{if(m!==e.target&&!e.target.classList.contains("vid"))m.pause()}),true);
 document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(!a)return;
   const h=a.dataset.nov,x=CARTEL.items.find(x=>hashDe(x)===h);reg("toco una novedad",{sec:"Cartel",titulo:x.tit,tipo:x.tipo});if(x.tipo==="audio")AUTO=h});
 let TENGO=new Set(),ULT="";
