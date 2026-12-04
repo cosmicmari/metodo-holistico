@@ -288,11 +288,18 @@ function mostrar(niveles,tengo){
   CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${sv(id)}${tit}</div>`+x.map(fila).join(""))});
   bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha">${v.gancho?`<div class="gancho">${v.gancho}</div>`:""}${v.sub?`<p class="sub">${v.sub}</p>`:""}${v.video?`<video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto" aria-label="Así es por dentro"></video>`:""}<div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}${v.puntos?`<ul>${v.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<p>${v.desc}</p></div>`)});
   // 1/12: cada audio con "id" tiene su pagina propia (aula/#oir-ID), para el cartel y el mail
-  (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f).forEach(it=>{
+  (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f&&it.tipo!=="pdf").forEach(it=>{
     const s=nueva("oir-"+it.id,it.titulo.replace(/ \(\d+ min\)$/,""),"gratis","Gratis"),f=document.createElement("div");f.className="ficha";
     f.innerHTML=`<span class="gratisya">GRATIS · ya es tuyo</span><div class="gancho">${it.gancho||""}</div>${it.min?`<div>🎧 ${it.min} minutos con Mari</div>`:""}<button class="oir"><span class="s">▶ Escuchar ahora</span></button><div class="media"></div><div class="nota" hidden>Si no arranca solo, tocá ▶. Podés seguir recorriendo el aula mientras escuchás 💜</div>${it.puntos?`<ul>${it.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}`;
     const b=f.querySelector(".oir"),z=f.querySelector(".media");
     b.onclick=async()=>{if(b.disabled)return;b.disabled=true;await abrir(it,b,z);if(z.firstChild){b.hidden=true;b.style.display="none";f.querySelector(".nota").hidden=false}else b.disabled=false};
+    s.appendChild(f);
+  });
+  // 4/12: cada regalo para imprimir con "id" tiene su pagina propia (aula/#regalo-ID), para el cartel, el mail y el grupo
+  (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f&&it.tipo==="pdf").forEach(it=>{
+    const s=nueva("regalo-"+it.id,"🎁 "+it.titulo.split(" · ")[0],"gratis","Gratis"),f=document.createElement("div");f.className="ficha";
+    f.innerHTML=`<span class="gratisya">GRATIS · ya es tuyo</span><div class="gancho">${it.gancho||""}</div><button class="oir"><span class="s">📥 Descargar para imprimir</span></button><div class="media"></div>${it.puntos?`<ul>${it.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<div class="nota">Siempre lo vas a encontrar en el menú del aula → 🎁 Prácticas y material GRATIS → ${it.sec}.</div>`;
+    const b=f.querySelector(".oir");b.onclick=()=>abrir(it,b,f.querySelector(".media"));
     s.appendChild(f);
   });
   TENGO=tengo;ir();
@@ -302,7 +309,7 @@ let CARTEL=null,AUTO="";
 const vistos=()=>{try{return JSON.parse(localStorage.getItem("aula_nov")||"{}")}catch(e){return {}}};
 const yaVio=x=>(vistos()[CARTEL.clave]||[]).includes(x);
 function marcar(x){if(yaVio(x))return;try{localStorage.setItem("aula_nov",JSON.stringify({[CARTEL.clave]:[...(vistos()[CARTEL.clave]||[]),x]}))}catch(e){}}
-const hashDe=x=>x.tipo==="audio"?"oir-"+x.id:x.id;
+const hashDe=x=>x.tipo==="audio"?"oir-"+x.id:x.tipo==="regalo"?"regalo-"+x.id:x.id;
 const tituloCartel=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"})<=CARTEL.hasta?"Novedades de la semana":"Lo último en tu aula";
 function cartel(niveles,tengo){
   const base=niveles.find(n=>n.id==="base");CARTEL=base&&base.cartel&&(base.cartel.items||[]).length?base.cartel:null;
@@ -311,11 +318,12 @@ function cartel(niveles,tengo){
   const tarj=x=>{
     const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
     if(x.tipo==="audio"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">▶</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Escuchar ahora · ${it.min} min ›</span></span></a>`:""}
+    if(x.tipo==="regalo"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">🎁</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Descargar gratis ›</span></span></a>`:""}
     const v=V[x.id];if(!v)return "";
     return `<a ${cl}>${v.img?`<img class="fo" src="${v.img}" alt="">`:`<span class="pl">${v.ic||"✨"}</span>`}<span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">${tengo.has(x.id)?"Ya es tuyo 💜 Abrir ›":`Descubrilo · ${v.precio}${v.precio2?" / "+v.precio2:""}&nbsp;›`}</span></span></a>`};
-  const de=t=>CARTEL.items.filter(x=>x.tipo===t&&!x.destacado).map(tarj).join(""),p=de("producto"),a=de("audio"),dst=CARTEL.items.filter(x=>x.destacado).map(x=>`<div class="gr">🎧 Audio nuevo de Mari <em>GRATIS</em></div>`+tarj(x).replace('class="nv','class="nv dest')).join("");
+  const de=t=>CARTEL.items.filter(x=>x.tipo===t&&!x.destacado).map(tarj).join(""),p=de("producto"),a=de("audio"),r=de("regalo"),dst=CARTEL.items.filter(x=>x.destacado).map(x=>`<div class="gr">🎧 Audio nuevo de Mari <em>GRATIS</em></div>`+tarj(x).replace('class="nv','class="nv dest')).join("");
   const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
-  return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${dst}${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
+  return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${dst}${r?`<div class="gr">🎁 Regalo para imprimir <em>GRATIS</em></div>${r}`:""}${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
 }
 // un solo audio o video a la vez: si empieza otro, el anterior se pausa
 document.addEventListener("play",e=>document.querySelectorAll("audio,video:not(.vid)").forEach(m=>{if(m!==e.target&&!e.target.classList.contains("vid"))m.pause()}),true);
@@ -333,14 +341,14 @@ function ir(){
   if(!window.OBSV&&"IntersectionObserver"in window){window.OBSV=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.muted=true;x.play().catch(()=>{})}else x.pause()}),{threshold:.25})}
   document.querySelectorAll("video.vid").forEach(x=>{if(window.OBSV&&!x.dataset.obs){x.dataset.obs=1;OBSV.observe(x)}if(x.closest(".vista.on")){x.muted=true;x.play().catch(()=>{})}else x.pause()});
   const v=(DATOS.vitrina||{})[id],enT=id==="tienda"||v;
-  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="gratis"&&id.startsWith("oir-"))||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="gratis"&&(id.startsWith("oir-")||id.startsWith("regalo-")))||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
   if(CARTEL){
     const nov=CARTEL.items.map(hashDe),pedido=location.hash.slice(1);
     if(nov.includes(pedido)&&(id===pedido||id==="compras"))marcar(pedido);
     document.querySelectorAll("a[data-nov]").forEach(a=>{if(yaVio(a.dataset.nov)){a.classList.add("visto");a.querySelector(".nu").textContent="✓ Ya lo viste"}});
     const c=document.getElementById("cinta"),f=nov.filter(x=>!yaVio(x)).length;
     c.textContent=f?`✨ Tenés ${f} ${f>1?"novedades":"novedad"} para descubrir ›`:`✨ ${tituloCartel()} ›`;
-    c.classList.toggle("on",id!=="inicio"&&!nov.includes(id)&&!(DATOS.vitrina||{})[id]&&!id.startsWith("oir-"));
+    c.classList.toggle("on",id!=="inicio"&&!nov.includes(id)&&!(DATOS.vitrina||{})[id]&&!id.startsWith("oir-")&&!id.startsWith("regalo-"));
   }
   if(AUTO){const b=AUTO===id&&document.querySelector("#v-"+id+" .oir");AUTO="";if(b&&!b.disabled)b.click()}
   scrollTo(0,0);
