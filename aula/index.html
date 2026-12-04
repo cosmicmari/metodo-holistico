@@ -26,6 +26,13 @@ input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font
 .it .s{font-size:13px;color:var(--gris);font-weight:400}
 .media{margin:6px 0 12px}
 .media video,.media audio{width:100%;border-radius:12px}
+/* 4/12 (Mari): ruleta, una sola vez por alumna */
+#rul .pc{max-width:380px}#rul .rw{position:relative;width:260px;height:260px;margin:6px auto 14px}
+#rul .rd{width:100%;height:100%;border-radius:50%;border:5px solid #d8b46a;box-shadow:0 0 30px rgba(216,180,106,.45);background:conic-gradient(#6a4bb8 0 45deg,#2b1d5c 45deg 90deg,#6a4bb8 90deg 135deg,#2b1d5c 135deg 180deg,#6a4bb8 180deg 225deg,#2b1d5c 225deg 270deg,#6a4bb8 270deg 315deg,#2b1d5c 315deg 360deg);transition:transform 4.6s cubic-bezier(.17,.67,.12,1);position:relative}
+#rul .rd span{position:absolute;left:50%;top:50%;width:110px;margin-left:-55px;text-align:center;font:600 12px Montserrat,sans-serif;color:#f3dfa8;transform-origin:50% 0}
+#rul .rf{position:absolute;top:-10px;left:50%;margin-left:-13px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #f3dfa8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
+#rul .rc{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(#f3dfa8,#d8b46a);box-shadow:0 0 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:22px}
+#premio{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:50;background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:#130e29;border:0;border-radius:999px;padding:10px 16px;font:600 13px Montserrat,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
 /* 4/12 (Mari): pop-ups al azar, como mucho 1 por visita y no siempre */
 #pop{position:fixed;inset:0;z-index:9999;background:rgba(10,6,25,.62);display:flex;align-items:center;justify-content:center;padding:18px;animation:popIn .35s ease}
 #pop .pc{position:relative;max-width:360px;width:100%;border-radius:22px;padding:26px 20px 20px;text-align:center;color:#f8f2e7;background:radial-gradient(120% 80% at 50% 0%,#3a2780,#130e29 75%);border:1px solid rgba(216,180,106,.55);box-shadow:0 0 40px rgba(185,162,242,.35)}
@@ -238,7 +245,7 @@ const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultant
 const CRUCE={apps:"apps",formacion:"formacion"}; // nunca en "gratis"
 const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
 function mostrar(niveles,tengo){
-  PNIV=niveles;PTEN=tengo;clearTimeout(POPT);POPT=setTimeout(popup,22000);
+  PNIV=niveles;PTEN=tengo;clearTimeout(POPT);POPT=setTimeout(popup,22000);try{localStorage.setItem('aula_visitas',(+localStorage.getItem('aula_visitas')||0)+1)}catch(e){};premioBoton();
   document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";document.body.classList.add("dentro");
   const R=document.getElementById("aula");R.innerHTML="";
   const bloq=Object.entries(DATOS.vitrina||{}).filter(([n])=>!tengo.has(n));
@@ -383,6 +390,7 @@ const GANCHO={
 };
 function popup(){
   try{
+    if(ruletaToca()){ruleta();return}
     if(document.getElementById("app").style.display==="flex"){POPT=setTimeout(popup,30000);return}
     const ult=+localStorage.getItem("aula_pop_t")||0;if(Date.now()-ult<20*36e5||Math.random()<.5)return;
     const prev=localStorage.getItem("aula_pop_id")||"",ops=[];
@@ -399,6 +407,39 @@ function popup(){
     document.body.appendChild(w);
   }catch(e){console.error(e)}
 }
+
+// 4/12 (Mari): ruleta de descuento. Una sola vez por alumna, desde su 2.a visita, solo si no tiene el Nivel 2.
+// Premio decidido por Mari: Nivel 2 a US$ 19 (en lugar de 27), por 48 h. Plan oculto de Whop (el bot lo habilita por el nombre).
+const RUL={id:"nivel2",link:"https://whop.com/checkout/plan_GvFyD5yqCBCDQ/",antes:"US$ 27",ahora:"US$ 19",horas:48};
+function rulEst(){try{return JSON.parse(localStorage.getItem("aula_ruleta")||"null")}catch(e){return null}}
+function ruletaToca(){return !rulEst()&&!PTEN.has(RUL.id)&&(DATOS.vitrina||{})[RUL.id]&&(+localStorage.getItem("aula_visitas")||0)>=2}
+function quedan(){const e=rulEst();if(!e)return 0;return Math.max(0,e.t+RUL.horas*36e5-Date.now())}
+function hhmm(ms){const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h+" h "+String(m).padStart(2,"0")+" min"}
+function premioBoton(){
+  document.getElementById("premio")?.remove();const q=quedan();if(!q||PTEN.has(RUL.id)||(rulEst()||{}).uso)return;
+  const b=document.createElement("button");b.id="premio";b.textContent="🎁 Tu premio: Nivel 2 a "+RUL.ahora+" · quedan "+hhmm(q);
+  b.onclick=()=>{reg("toco premio ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});premioCard()};document.body.appendChild(b);
+}
+function premioCard(){
+  document.getElementById("pop")?.remove();const w=document.createElement("div");w.id="pop";w.setAttribute("role","dialog");
+  w.innerHTML=`<div class="pc"><button class="px" aria-label="Cerrar">×</button><div class="pi">🎉</div><h3>¡Ganaste el Nivel 2 a ${RUL.ahora}!</h3><p>Flores de Bach en profundidad (139 páginas) + Astrología para la consulta + la app Mi Fórmula Floral. <s>${RUL.antes}</s> <b style="color:#f3dfa8">${RUL.ahora}</b>, pago único. Tu premio dura <b>${hhmm(quedan())}</b> más. Se habilita solo en tu aula con el mismo mail.</p><button class="pb">Usar mi premio</button><button class="pl">Más tarde</button></div>`;
+  const fuera=()=>w.remove();w.onclick=e=>{if(e.target===w)fuera()};w.querySelector(".px").onclick=fuera;w.querySelector(".pl").onclick=fuera;
+  w.querySelector(".pb").onclick=()=>{reg("abrio pago ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});window.open(RUL.link,"_blank")};
+  document.body.appendChild(w);
+}
+function ruleta(){
+  localStorage.setItem("aula_pop_t",Date.now());reg("vio ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});
+  const seg=["Nivel 2 a US$ 19","✨","Nivel 2 a US$ 19","🌸","Nivel 2 a US$ 19","✨","Nivel 2 a US$ 19","🌸"];
+  const w=document.createElement("div");w.id="pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+  w.innerHTML=`<div class="pc" id="rul"><button class="px" aria-label="Cerrar">×</button><h3>🎡 ¡Tenés un giro de regalo!</h3><p>Por ser alumna/o del Método, girá la ruleta y llevate tu premio.</p><div class="rw"><div class="rf"></div><div class="rd">${seg.map((x,i)=>`<span style="transform:rotate(${i*45+22.5}deg) translateY(-98px) rotate(0deg)">${x}</span>`).join("")}</div><div class="rc">💜</div></div><button class="pb">Girar ✦</button><button class="pl">Ahora no</button></div>`;
+  const fuera=()=>w.remove();w.querySelector(".px").onclick=fuera;w.querySelector(".pl").onclick=fuera;
+  const bt=w.querySelector(".pb");
+  bt.onclick=()=>{bt.disabled=true;w.querySelector(".pl").style.visibility="hidden";w.querySelector(".px").style.visibility="hidden";
+    const k=[0,2,4,6][Math.floor(Math.random()*4)];w.querySelector(".rd").style.transform=`rotate(${360*6-(k*45+22.5)}deg)`;
+    setTimeout(()=>{localStorage.setItem("aula_ruleta",JSON.stringify({t:Date.now()}));reg("gano ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});premioCard();premioBoton()},4900)};
+  document.body.appendChild(w);
+}
+setInterval(()=>{if(document.getElementById("premio"))premioBoton()},60000);
 </script>
 </body>
 </html>
