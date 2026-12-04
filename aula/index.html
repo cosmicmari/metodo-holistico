@@ -152,10 +152,10 @@ const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).joi
 const enc=new TextEncoder();
 let DATOS=null,FALLO=false;
 async function aes(keyHex,ivHex,buf){const k=await crypto.subtle.importKey("raw",hex(keyHex),"AES-CBC",false,["decrypt"]);return crypto.subtle.decrypt({name:"AES-CBC",iv:hex(ivHex)},k,buf)}
-async function bajar(ruta){const r=await fetch(ruta,{cache:"no-store"});if(!r.ok)throw new Error(ruta);return r.arrayBuffer()}
+async function bajar(ruta){const r=await fetch(ruta+(ruta.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});/* 4/12: el CDN mezclaba datos.json y n-*.bin de publicaciones distintas */if(!r.ok)throw new Error(ruta);return r.arrayBuffer()}
 const REG="https://script.google.com/macros/s/AKfycbxTUhFcG8-E1N6R5CV5rZnP1bVrb6BoUUhqZgcH_2t9axYM0H7soJaRiqfqFTcLU6Wfug/exec";let MAIL="";const ITEMS=[];
 function reg(accion,it){try{fetch(REG,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({mail:MAIL,accion,sec:(it&&it.sec)||"",titulo:(it&&it.titulo)||"",tipo:(it&&it.tipo)||""})})}catch(e){}}
-async function entrar(guardado){
+async function entrar(guardado,intento){
   const m=(guardado||document.getElementById("mail").value).trim().toLowerCase();const e=document.getElementById("err");e.textContent="";
   if(!m.includes("@")){e.textContent="Escribí tu mail.";return}
   try{
@@ -172,7 +172,7 @@ async function entrar(guardado){
       try{const niv=JSON.parse(new TextDecoder().decode(await aes(k,env[n].iv,await bajar("n-"+n+".bin"))));niv.id=n;niveles.push(niv);tengo.add(n)}catch(x){if(n==="base")throw x;tengo.add(n);FALLO=true;console.error(n,x)}
     }
     localStorage.setItem("aula_mail",m);MAIL=m;reg("entro al aula");mostrar(niveles,tengo);
-  }catch(x){e.textContent="No pudimos abrir el aula. Probá de nuevo en un rato.";console.error(x)}
+  }catch(x){console.error(x);if((intento||0)<3){DATOS=null;FALLO=false;e.textContent="Abriendo tu aula…";await new Promise(r=>setTimeout(r,1500));return entrar(guardado||document.getElementById("mail").value,(intento||0)+1)}e.textContent="No pudimos abrir el aula. Probá de nuevo en un rato."}
 }
 // Iconos dorados propios (trazo fino)
 const E4=(x,y,r)=>`<path class="ll" d="M${x} ${y-r}q${r*.18} ${r*.82} ${r} ${r}q${-r*.82} ${r*.18} ${-r} ${r}q${-r*.18} ${-r*.82} ${-r} ${-r}q${r*.82} ${-r*.18} ${r} ${-r}z"/>`;
