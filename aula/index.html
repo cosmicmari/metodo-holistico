@@ -26,6 +26,13 @@ input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font
 .it .s{font-size:13px;color:var(--gris);font-weight:400}
 .media{margin:6px 0 12px}
 .media video,.media audio{width:100%;border-radius:12px}
+/* 4/12 (Mari): pop-ups al azar, como mucho 1 por visita y no siempre */
+#pop{position:fixed;inset:0;z-index:9999;background:rgba(10,6,25,.62);display:flex;align-items:center;justify-content:center;padding:18px;animation:popIn .35s ease}
+#pop .pc{position:relative;max-width:360px;width:100%;border-radius:22px;padding:26px 20px 20px;text-align:center;color:#f8f2e7;background:radial-gradient(120% 80% at 50% 0%,#3a2780,#130e29 75%);border:1px solid rgba(216,180,106,.55);box-shadow:0 0 40px rgba(185,162,242,.35)}
+#pop .pi{font-size:38px;line-height:1}#pop h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;color:#f3dfa8;margin:10px 0 6px;line-height:1.15}
+#pop p{font-size:14px;line-height:1.5;margin:0 0 16px;color:#e9e1f7}#pop .pb{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:#130e29;font:600 15px Montserrat,sans-serif;cursor:pointer}
+#pop .px{position:absolute;top:8px;right:12px;background:none;border:0;color:#b9a2f2;font-size:24px;cursor:pointer}#pop .pl{display:block;margin-top:10px;font-size:12.5px;color:#b9a2f2;background:none;border:0;cursor:pointer;width:100%}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 #app{position:fixed;inset:0;background:#fff;z-index:9;display:none;flex-direction:column}
 #app .bar{background:var(--azul);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
 #app iframe{flex:1;border:0;width:100%}
@@ -231,6 +238,7 @@ const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultant
 const CRUCE={apps:"apps",formacion:"formacion"}; // nunca en "gratis"
 const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
 function mostrar(niveles,tengo){
+  PNIV=niveles;PTEN=tengo;clearTimeout(POPT);POPT=setTimeout(popup,22000);
   document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";document.body.classList.add("dentro");
   const R=document.getElementById("aula");R.innerHTML="";
   const bloq=Object.entries(DATOS.vitrina||{}).filter(([n])=>!tengo.has(n));
@@ -360,6 +368,37 @@ function cerrarApp(){document.getElementById("app").style.display="none"}
 function salir(){localStorage.removeItem("aula_mail");location.reload()}
 const g=localStorage.getItem("aula_mail");if(g)entrar(g);
 document.getElementById("mail").addEventListener("keydown",e=>{if(e.key==="Enter")entrar()});
+
+// 4/12 (Mari): pop-ups al azar. Como mucho 1 por visita, en la mitad de las visitas, nunca dos en menos de 20 h
+// y nunca el mismo dos veces seguidas. No ofrece lo que ya tiene. Ganchos de lo que trae cada producto, sin inventar.
+let PNIV=[],PTEN=new Set(),POPT=0;
+const GANCHO={
+  redes:["📱","¿Sabés cuánto cobra un community manager por mes?","Tu Community Manager Holística te arma el mes entero de redes con tu voz: qué publicar, guiones de Reels y textos listos para copiar."],
+  nivel2:["🌸","¿Ya sabés qué flor necesita tu consultante?","Nivel 2: las 38 Flores de Bach en profundidad + la app Mi Fórmula Floral, que te arma el preparado con la receta del frasco."],
+  floresapp:["🌸","Contás lo que ves y te arma el preparado","Mi Fórmula Floral: la app de Flores de Bach para el celular, lista para usar en tu consulta."],
+  numerologia:["🔢","¿Y si el número ya te dijera por dónde empezar a leer la carta?","Numerología aplicada al Tarot: la energía del 1 al 9 en cada carta, sin cuentas ni fechas."],
+  coaching:["🎧","Lo que los mejores terapeutas saben y casi ningún coach usa","Coaching por Diseño: apunte + audiolibro para acompañar a tus consultantes a reescribir su historia."],
+  kit:["🚀","¿Querés tus primeras consultantes ya?","Kit de Aceleración: guiones listos para copiar + la app Mi Consultorio Pro para llenar tu agenda."],
+  iman:["✨","Tus redes facturando mientras vos atendés","Imán de Abundancia: cómo hacer que tus redes te traigan consultantes."]
+};
+function popup(){
+  try{
+    if(document.getElementById("app").style.display==="flex"){POPT=setTimeout(popup,30000);return}
+    const ult=+localStorage.getItem("aula_pop_t")||0;if(Date.now()-ult<20*36e5||Math.random()<.5)return;
+    const prev=localStorage.getItem("aula_pop_id")||"",ops=[];
+    const base=PNIV.find(n=>n.id==="base")||{items:[]},larva=base.items.find(it=>/^Etiqueta Larva/.test(it.titulo||""));
+    if(larva&&localStorage.getItem("mhi-larva-magnetica")!=="1")ops.push({id:"larva",i:"🔮",t:"¿Querés la etiqueta Larva Magnética?",p:"Subí una historia mientras estudiás o practicás y etiquetá a @cosmic_astral_: tu código te llega solito por privado de Instagram.",b:"Quiero mi etiqueta",go:()=>{const d=document.createElement("div");d.innerHTML='<span class="s"></span>';abrir(larva,d,document.createElement("div"))}});
+    Object.entries(DATOS.vitrina||{}).filter(([n])=>!PTEN.has(n)).forEach(([n,v])=>{const g=GANCHO[n]||["✨",v.titulo.split(" · ")[0],v.desc||""];ops.push({id:n,i:g[0],t:g[1],p:g[2]+" Por "+v.precio+".",b:"Ver",go:()=>{location.hash="#"+n}})});
+    const L=ops.filter(o=>o.id!==prev);if(!L.length)return;
+    const o=L[Math.floor(Math.random()*L.length)];
+    localStorage.setItem("aula_pop_t",Date.now());localStorage.setItem("aula_pop_id",o.id);reg("vio popup",{sec:"popup",titulo:o.id,tipo:"popup"});
+    const w=document.createElement("div");w.id="pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+    w.innerHTML=`<div class="pc"><button class="px" aria-label="Cerrar">×</button><div class="pi">${o.i}</div><h3>${o.t}</h3><p>${o.p}</p><button class="pb">${o.b}</button><button class="pl">Ahora no</button></div>`;
+    const fuera=()=>w.remove();w.onclick=e=>{if(e.target===w)fuera()};w.querySelector(".px").onclick=fuera;w.querySelector(".pl").onclick=fuera;
+    w.querySelector(".pb").onclick=()=>{reg("toco popup",{sec:"popup",titulo:o.id,tipo:"popup"});fuera();o.go()};
+    document.body.appendChild(w);
+  }catch(e){console.error(e)}
+}
 </script>
 </body>
 </html>
