@@ -399,7 +399,7 @@ function popup(){
     if(document.getElementById("app").style.display==="flex"){POPT=setTimeout(popup,30000);return}
     const ult=+localStorage.getItem("aula_pop_t")||0;if(Date.now()-ult<20*36e5||Math.random()<.5)return;
     const prev=localStorage.getItem("aula_pop_id")||"",ops=[];
-    const base=PNIV.find(n=>n.id==="base")||{items:[]},larva=base.items.find(it=>/^Etiqueta Larva/.test(it.titulo||""));
+    const base=PNIV.find(n=>n.id==="base")||{items:[]},larva=base.items.find(it=>/Etiqueta Larva/.test(it.titulo||""));
     if(larva&&localStorage.getItem("mhi-larva-magnetica")!=="1")ops.push({id:"larva",i:"🔮",t:"¿Querés la etiqueta Larva Magnética?",p:"Subí una historia mientras estudiás o practicás y etiquetá a @cosmic_astral_: tu código te llega solito por privado de Instagram.",b:"Quiero mi etiqueta",go:()=>{const d=document.createElement("div");d.innerHTML='<span class="s"></span>';abrir(larva,d,document.createElement("div"))}});
     Object.entries(DATOS.vitrina||{}).filter(([n])=>!PTEN.has(n)).forEach(([n,v])=>{const g=GANCHO[n]||["✨",v.titulo.split(" · ")[0],v.desc||""];ops.push({id:n,i:g[0],t:g[1],p:g[2]+" Por "+v.precio+".",b:"Ver",go:()=>{location.hash="#"+n}})});
     const L=ops.filter(o=>o.id!==prev);if(!L.length)return;
