@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Tu aula · Método Holístico Integral</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--azul:#2b1d5c;--verde:#6a4bb8;--verde2:#2b1d5c;--claro:#efe8fb;--oro:#d8b46a;--noche:#130e29;--noche2:#1f1645;--lila:#b9a2f2;--oro2:#f3dfa8;--perg:#f8f2e7;--tinta:#2a2140;--gris:#5d5470}
 *{box-sizing:border-box}
@@ -26,6 +26,11 @@ input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font
 .it .s{font-size:13px;color:var(--gris);font-weight:400}
 .media{margin:6px 0 12px}
 .media video,.media audio{width:100%;border-radius:12px}
+/* 4/12 (Mari): bienvenida al Imperio Mistico, arriba de todo, dorada y legible */
+.imperio{text-align:center;margin:4px 0 14px}
+.imperio small{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:4px;color:#b9a2f2;text-transform:uppercase}
+.imperio b{display:block;font-family:Cinzel,"Cormorant Garamond",serif;font-weight:700;font-size:clamp(22px,6.6vw,32px);letter-spacing:1.5px;line-height:1.2;margin-top:4px;background:linear-gradient(180deg,#fff6d8 0%,#f3dfa8 35%,#d8b46a 70%,#b8913f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(216,180,106,.45))}
+.imperio i{display:block;font-style:normal;color:#d8b46a;letter-spacing:8px;font-size:11px;margin-top:6px}
 /* 4/12 (Mari): ruleta, una sola vez por alumna */
 #rul .pc{max-width:380px}#rul .rw{position:relative;width:260px;height:260px;margin:6px auto 14px}
 #rul .rd{width:100%;height:100%;border-radius:50%;border:5px solid #d8b46a;box-shadow:0 0 30px rgba(216,180,106,.45);background:conic-gradient(#6a4bb8 0 45deg,#2b1d5c 45deg 90deg,#6a4bb8 90deg 135deg,#2b1d5c 135deg 180deg,#6a4bb8 180deg 225deg,#2b1d5c 225deg 270deg,#6a4bb8 270deg 315deg,#2b1d5c 315deg 360deg);transition:transform 4.6s cubic-bezier(.17,.67,.12,1);position:relative}
@@ -264,7 +269,7 @@ function mostrar(niveles,tengo){
   const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
   const gratis=hay.filter(v=>v[0]==="gratis").map(v=>mosaico(v[0],v[1],v[2]+' <em>GRATIS</em>',v[3],"gratis")).join("");
   const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
-  ini.innerHTML=(bloq.some(([,v])=>v.video)?`<div class="sec">✨ Sumá a tu formación · mirá por dentro</div><div class="vidriera">${bloq.filter(([,v])=>v.video).map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div><a class="vertodo" href="#tienda">Ver toda la Tienda →</a>`:"")+cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
+  ini.innerHTML=`<div class="imperio"><small>Bienvenid@ al</small><b>Imperio Místico</b><i>✦ ✦ ✦</i></div>`+(bloq.some(([,v])=>v.video)?`<div class="sec">✨ Sumá a tu formación · mirá por dentro</div><div class="vidriera">${bloq.filter(([,v])=>v.video).map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div><a class="vertodo" href="#tienda">Ver toda la Tienda →</a>`:"")+cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
     ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+
     `</div><div class="pie">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
   if(mias.length){const s=nueva("compras",sv("compras")+"Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
