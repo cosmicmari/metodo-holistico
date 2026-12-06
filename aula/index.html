@@ -243,11 +243,12 @@ const VISTAS=[
  ["formacion","📘","La formación","Tu curso, bonus y certificado",/formaci[oó]n|bonus/i],
  ["clases","▶️","Clases","Lenormand y radiestesia",/Clases de/i],
  ["apps","📱","Apps","Tus apps para atender",/Tu app|Dise[nñ]o Humano|N[uú]mero de Vida|Desaf[ií]o/i],
+ ["pendulo","🔮","Material exclusivo de Péndulo Hebreo","Etiquetas y protocolos canalizados que solo están acá",/^Protocolos de p[eé]ndulo|^Bi[oó]metros|Larva/i], // 6/12 Mari: todo lo de pendulo junto y facil de encontrar
  ["gratis","🎁","Prácticas y material","Audios de Mari, prácticas y láminas para imprimir",/Audios|Pr[aá]cticas|gratuito|Regalito/i], // 1/12 Mari: sin NADA pago adentro
  ["sesiones","💜","Sesiones con Mari","Reservá la tuya",/Reserv[aá]/i],
  ["mas","✨","Más material","Más contenido para vos",/./]];
-const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultantes","Para conseguir consultantes"],["pendulo","Protocolos y biómetros de péndulo"],["otros","Más opciones"]];
-const CRUCE={apps:"apps",formacion:"formacion"}; // nunca en "gratis"
+const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultantes","Para conseguir consultantes"],["pendulo","Material exclusivo de Péndulo Hebreo"],["otros","Más opciones"]];
+const CRUCE={apps:"apps",formacion:"formacion",pendulo:"pendulo"};const PEND=VISTAS.find(v=>v[0]==="pendulo")[4]; // nunca en "gratis"
 const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
 function mostrar(niveles,tengo){
   PNIV=niveles;PTEN=tengo;clearTimeout(POPT);POPT=setTimeout(popup,22000);try{localStorage.setItem('aula_visitas',(+localStorage.getItem('aula_visitas')||0)+1)}catch(e){};premioBoton();
@@ -258,10 +259,11 @@ function mostrar(niveles,tengo){
   const nueva=(id,tit,volver="inicio",vt="Menú")=>{const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;R.appendChild(s);return s};
   const grupos={};const mias=[];
   niveles.forEach(n=>{
-    if(n.id!=="base"){mias.push([n.titulo,n.items]);return}
+    if(n.id!=="base"){const pe=n.items.filter(it=>PEND.test(it.sec||"")),re=n.items.filter(it=>!PEND.test(it.sec||""));if(pe.length)(grupos.pendulo=grupos.pendulo||[]).push([n.titulo,pe]);if(re.length)mias.push([n.titulo,re]);return}
     const porSec={};n.items.forEach(it=>{(porSec[it.sec]=porSec[it.sec]||[]).push(it)});
     for(const [sec,items] of Object.entries(porSec)){const v=VISTAS.find(v=>v[4].test(sec))[0];(grupos[v]=grupos[v]||[]).push([sec,items])}
   });
+  if(!grupos.pendulo&&bloq.some(([,p])=>catDe(p)==="pendulo"))grupos.pendulo=[]; // la seccion se ve aunque todavia no tenga ninguno
   const ini=nueva("inicio");
   const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${sv(id)||ic}</span><b>${tit}</b><small>${sub}</small></a>`;
   const cuadro=v=>mosaico(v[0],v[1],v[2],v[3]),hay=VISTAS.filter(v=>grupos[v[0]]);
@@ -396,6 +398,7 @@ const GANCHO={
   redes:["📱","¿Sabés cuánto cobra un community manager por mes?","Tu Community Manager Holística te arma el mes entero de redes con tu voz: qué publicar, guiones de Reels y textos listos para copiar."],
   nivel2:["🌸","¿Ya sabés qué flor necesita tu consultante?","Nivel 2: las 38 Flores de Bach en profundidad + la app Mi Fórmula Floral, que te arma el preparado con la receta del frasco."],
   floresapp:["🌸","Contás lo que ves y te arma el preparado","Mi Fórmula Floral: la app de Flores de Bach para el celular, lista para usar en tu consulta."],
+  vientre:["🌿","¿Tu consultante vive con el vientre inflamado?","Protocolo Vientre en Calma: 19 etiquetas de péndulo hebreo para el colon irritable, con los arcángeles Gabriel, Zadkiel, Uriel y Rafael."],
   colores:["🎨","¿Qué color necesita hoy esa persona?","Etiquetas de Colores: 18 colores en hebreo, cada uno en su color, con la hoja de qué hace en cada chakra y capa del aura."],
   numerologia:["🔢","¿Y si el número ya te dijera por dónde empezar a leer la carta?","Numerología aplicada al Tarot: la energía del 1 al 9 en cada carta, sin cuentas ni fechas."],
   coaching:["🎧","Lo que los mejores terapeutas saben y casi ningún coach usa","Coaching por Diseño: apunte + audiolibro para acompañar a tus consultantes a reescribir su historia."],
