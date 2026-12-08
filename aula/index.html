@@ -397,7 +397,14 @@ async function abrir(it,d,zona){
     const buf=await aes(it.k,it.iv,await bajar(it.f));
     if(it.tipo==="app"){document.getElementById("appTit").textContent=(it.titulo||"App").split(":")[0];document.getElementById("appFrame").srcdoc=new TextDecoder().decode(buf);document.getElementById("app").style.display="flex";s.textContent=antes;return}
     const url=URL.createObjectURL(new Blob([buf],{type:TIPOS[it.ext]||"application/octet-stream"}));
-    if(it.tipo==="pdf"){const a=document.createElement("a");a.href=url;a.download=it.titulo+".pdf";a.target="_blank";document.body.appendChild(a);a.click();a.remove();s.textContent="Listo: se abrió o se descargó";return}
+    if(it.tipo==="pdf"){
+      // 8/12: una compradora no podia descargar desde el celular (los navegadores de Facebook/Instagram/WhatsApp
+      // y el iPhone frenan la descarga automatica). Siempre queda un boton visible: tocarlo SI descarga.
+      const nom=(it.titulo||"archivo").split(" · ")[0].replace(/[\\/:*?"<>|]/g,"")+".pdf";
+      const a=document.createElement("a");a.href=url;a.download=nom;document.body.appendChild(a);try{a.click()}catch(e){}a.remove();
+      const interna=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
+      zona.innerHTML=`<a class="pagar" href="${url}" download="${nom}" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">📥 Descargar el PDF</a><a href="${url}" target="_blank" style="display:block;text-align:center;font-weight:700;color:var(--verde);margin:6px 0 10px">Abrirlo para verlo e imprimir</a>`+(interna?`<div class="err" style="display:block">Estás dentro de Facebook, Instagram o WhatsApp, y esas apps no dejan descargar. Tocá los tres puntitos (⋯) de arriba → <b>Abrir en el navegador</b> (Chrome o Safari), entrá con tu mail y descargalo desde ahí.</div>`:`<div class="nota">Si no se descargó solo, tocá el botón de arriba. En iPhone se abre: tocá Compartir → <b>Guardar en Archivos</b> o Imprimir.</div>`);
+      s.textContent="Listo: tocá el botón de abajo si no se descargó";return}
     zona.innerHTML=it.tipo==="video"?`<video controls playsinline src="${url}"></video>`:`<audio controls src="${url}"></audio>`;
     zona.firstChild.addEventListener("ended",()=>reg(it.tipo==="video"?"vio hasta el final":"escucho hasta el final",it),{once:true});zona.firstChild.play().catch(()=>{});s.textContent=antes;
   }catch(x){s.textContent="No se pudo abrir. Probá de nuevo.";console.error(x)}
