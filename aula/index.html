@@ -328,7 +328,7 @@ let CARTEL=null,AUTO="";
 const vistos=()=>{try{return JSON.parse(localStorage.getItem("aula_nov")||"{}")}catch(e){return {}}};
 const yaVio=x=>(vistos()[CARTEL.clave]||[]).includes(x);
 function marcar(x){if(yaVio(x))return;try{localStorage.setItem("aula_nov",JSON.stringify({[CARTEL.clave]:[...(vistos()[CARTEL.clave]||[]),x]}))}catch(e){}}
-const hashDe=x=>x.tipo==="audio"?"oir-"+x.id:x.tipo==="regalo"?"regalo-"+x.id:x.id;
+const hashDe=x=>x.tipo==="clase"?"clase-"+x.id:x.tipo==="audio"?"oir-"+x.id:x.tipo==="regalo"?"regalo-"+x.id:x.id;
 const tituloCartel=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"})<=CARTEL.hasta?"Novedades de la semana":"Lo último en tu aula";
 function cartel(niveles,tengo){
   const base=niveles.find(n=>n.id==="base");CARTEL=base&&base.cartel&&(base.cartel.items||[]).length?base.cartel:null;
@@ -336,18 +336,19 @@ function cartel(niveles,tengo){
   const V=DATOS.vitrina||{},et=x=>`<span class="nu">${yaVio(hashDe(x))?"✓ Ya lo viste":"NUEVO"}</span>`;
   const tarj=x=>{
     const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
+    if(x.tipo==="clase")return tengo.has("base")?`<a class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" target="_blank" href="https://www.youtube.com/watch?v=${x.id}"><span class="pl" aria-hidden="true">🎬</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Ver la clase ahora ›</span></span></a>`:"";
     if(x.tipo==="audio"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">▶</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Escuchar ahora · ${it.min} min ›</span></span></a>`:""}
     if(x.tipo==="regalo"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">🎁</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Descargar gratis ›</span></span></a>`:""}
     const v=V[x.id];if(!v)return "";
     return `<a ${cl}>${v.img?`<img class="fo" src="${v.img}" alt="">`:`<span class="pl">${v.ic||"✨"}</span>`}<span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">${tengo.has(x.id)?"Ya es tuyo 💜 Abrir ›":`Descubrilo · ${v.precio}${v.precio2?" / "+v.precio2:""}&nbsp;›`}</span></span></a>`};
-  const de=t=>CARTEL.items.filter(x=>x.tipo===t&&!x.destacado).map(tarj).join(""),p=de("producto"),a=de("audio"),r=de("regalo"),dst=CARTEL.items.filter(x=>x.destacado).map(x=>`<div class="gr">🎧 Audio nuevo de Mari <em>GRATIS</em></div>`+tarj(x).replace('class="nv','class="nv dest')).join("");
+  const de=t=>CARTEL.items.filter(x=>x.tipo===t&&!x.destacado).map(tarj).join(""),c=de("clase"),p=de("producto"),a=de("audio"),r=de("regalo"),dst=CARTEL.items.filter(x=>x.destacado).map(x=>`<div class="gr">🎧 Audio nuevo de Mari <em>GRATIS</em></div>`+tarj(x).replace('class="nv','class="nv dest')).join("");
   const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
-  return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${dst}${r?`<div class="gr">🎁 Regalo para imprimir <em>GRATIS</em></div>${r}`:""}${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
+  return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${c?`<div class="gr">🎬 Clase nueva de Mari</div>${c}`:""}${dst}${r?`<div class="gr">🎁 Regalo para imprimir <em>GRATIS</em></div>${r}`:""}${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
 }
 // un solo audio o video a la vez: si empieza otro, el anterior se pausa
 document.addEventListener("play",e=>document.querySelectorAll("audio,video:not(.vid)").forEach(m=>{if(m!==e.target&&!e.target.classList.contains("vid"))m.pause()}),true);
 document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(!a)return;
-  const h=a.dataset.nov,x=CARTEL.items.find(x=>hashDe(x)===h);reg("toco una novedad",{sec:"Cartel",titulo:x.tit,tipo:x.tipo});if(x.tipo==="audio")AUTO=h});
+  const h=a.dataset.nov,x=CARTEL.items.find(x=>hashDe(x)===h);reg("toco una novedad",{sec:"Cartel",titulo:x.tit,tipo:x.tipo});if(x.tipo==="clase"){marcar(h);a.classList.add("visto")}if(x.tipo==="audio")AUTO=h});
 let TENGO=new Set(),ULT="";
 function ir(){
   if(!document.body.classList.contains("dentro"))return;
