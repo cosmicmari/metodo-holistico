@@ -64,7 +64,18 @@ body.dentro .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .tile.gratis b{font-size:25px}.tile.gratis small{color:var(--tinta);font-size:14px}.tile.gratis em{font:700 12px Montserrat,sans-serif;background:var(--azul);color:#fff;border-radius:20px;padding:4px 10px;vertical-align:middle;white-space:nowrap}
 .tile.tienda{min-height:0;grid-column:1/-1;background:linear-gradient(135deg,var(--noche),var(--azul));border:1.5px solid var(--oro)}
 .tile.ancho{grid-column:1/-1;min-height:0}
-.tile.tienda b{color:var(--oro2);font-size:25px}.tile.tienda small{color:#fff;font-size:14px}
+.tile.tienda b{color:var(--oro2);font-size:25px}
+/* 8/12 (Mari): quien compro algo suelto ve el Metodo BLOQUEADO con su link para desbloquear */
+.desbl{display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--noche),var(--verde));border:1.5px solid var(--oro);border-radius:16px;padding:16px;margin:12px 0}
+.desbl b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--oro2);line-height:1.15}
+.desbl small{display:block;font-size:14px;margin-top:6px;line-height:1.4}
+.desbl span{display:inline-block;margin-top:10px;background:var(--oro);color:var(--noche);font-weight:700;border-radius:20px;padding:7px 14px;font-size:14px}
+.tile.metodo{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,var(--noche2),var(--verde));border:1.5px dashed var(--oro)}
+.tile.metodo b{color:var(--oro2);font-size:24px}
+.tile.metodo small{color:#fff;font-size:14px}
+.it.bloq{opacity:.62;text-decoration:none;color:inherit}
+.it.bloq .s{color:var(--verde)}
+.ficha .pagar.met{font-size:17px;padding:16px;background:linear-gradient(135deg,var(--verde),var(--azul))}.tile.tienda small{color:#fff;font-size:14px}
 .tile:active,.prod:active{transform:scale(.985)}
 a:focus-visible,button:focus-visible,.it:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
 .volver{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:700;text-decoration:none}
@@ -268,10 +279,11 @@ function mostrar(niveles,tengo){
   const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${sv(id)||ic}</span><b>${tit}</b><small>${sub}</small></a>`;
   const cuadro=v=>mosaico(v[0],v[1],v[2],v[3]),hay=VISTAS.filter(v=>grupos[v[0]]);
   const ancho=l=>l.map((x,i)=>i===l.length-1&&l.length%2?x.replace('class="tile ','class="tile ancho'):x).join("");
-  const cuadros=(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
+  const M=DATOS.metodo,sinM=!!(M&&M.secs&&!tengo.has("base"));
+  const cuadros=(sinM?[mosaico("metodo","🔒","La formación completa","Bloqueada · tocá para ver cómo desbloquearla","metodo")]:[]).concat(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
   const gratis=hay.filter(v=>v[0]==="gratis").map(v=>mosaico(v[0],v[1],v[2]+' <em>GRATIS</em>',v[3],"gratis")).join("");
   const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
-  ini.innerHTML=`<div class="imperio"><small>Bienvenid@ al</small><b>Imperio Místico</b><i>✦ ✦ ✦</i></div>`+(bloq.some(([,v])=>v.video)?`<div class="sec">✨ Sumá a tu formación · mirá por dentro</div><div class="vidriera">${bloq.filter(([,v])=>v.video).map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div><a class="vertodo" href="#tienda">Ver toda la Tienda →</a>`:"")+cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
+  ini.innerHTML=`<div class="imperio"><small>Bienvenid@ al</small><b>Imperio Místico</b><i>✦ ✦ ✦</i></div>`+(bloq.some(([,v])=>v.video)?`<div class="sec">✨ Sumá a tu formación · mirá por dentro</div><div class="vidriera">${bloq.filter(([,v])=>v.video).map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div><a class="vertodo" href="#tienda">Ver toda la Tienda →</a>`:"")+cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(sinM?`<a class="desbl" href="#metodo"><b>🔒 La formación completa del Método Holístico Integral está bloqueada</b><small>Los 8 módulos, las clases en video, las apps para atender, los audios de Mari y todos los bonus.</small><span>Ver cómo desbloquearla ›</span></a>`:"")+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
     ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+
     `</div><div class="pie">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
   if(mias.length){const s=nueva("compras",sv("compras")+"Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
@@ -282,7 +294,12 @@ function mostrar(niveles,tengo){
     const x=bloq.filter(([,p])=>CRUCE[v[0]]&&catDe(p)===CRUCE[v[0]]);
     if(x.length)s.insertAdjacentHTML("beforeend",`<div class="sec">${sv("tienda")}Para sumar</div>`+x.map(fila).join(""));
   });
+  if(sinM){const s=nueva("metodo","🔒 La formación completa"),cta=`<a class="pagar met" data-l="metodo" href="${M.link}" target="_blank">🔓 Desbloquear la formación completa</a>`;
+    s.insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">Todo esto está en tu aula, bloqueado</div><p class="sub">Se desbloquea al sumarte al <b>Método Holístico Integral</b>: la formación completa para atender con péndulo hebreo, con todo lo que ves acá abajo.</p>${cta}<div class="nota">Comprá con el mismo mail de tu aula y se te desbloquea todo acá, en minutos. Lo que ya compraste sigue siendo tuyo.</div></div>`);
+    M.secs.forEach(([sec,l])=>s.insertAdjacentHTML("beforeend",`<div class="sec">${sec}</div>`+l.map(([t,x])=>`<a class="it bloq" data-l="metodo" href="${M.link}" target="_blank"><span class="ic">🔒</span><span class="t">${x}<div class="s">Bloqueado · se desbloquea con el Método</div></span></a>`).join("")));
+    s.insertAdjacentHTML("beforeend",`<div class="ficha" style="margin-top:18px">${cta}</div>`)}
   const ti=nueva("tienda",sv("tienda")+"Tienda");
+  if(sinM)ti.insertAdjacentHTML("beforeend",`<a class="desbl" href="#metodo"><b>🔒 La formación completa</b><small>Desbloqueá el Método Holístico Integral entero en tu aula.</small><span>Ver qué incluye ›</span></a>`);
   if(!bloq.length)ti.insertAdjacentHTML("beforeend",`<div class="hola">¡Ya tenés todo! Lo encontrás en Tus compras 💜</div>`);
   // 3/12: vidriera "Mirá por dentro" arriba de la Tienda (Mari no veía los videos: estaban solo dentro de cada producto)
   const conV=bloq.filter(([,v])=>v.video);
@@ -385,7 +402,7 @@ async function abrir(it,d,zona){
     zona.firstChild.addEventListener("ended",()=>reg(it.tipo==="video"?"vio hasta el final":"escucho hasta el final",it),{once:true});zona.firstChild.play().catch(()=>{});s.textContent=antes;
   }catch(x){s.textContent="No se pudo abrir. Probá de nuevo.";console.error(x)}
 }
-document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(a)reg("abrio",ITEMS[+a.dataset.i]);const l=e.target.closest("a[data-l]");if(l)reg("quiso desbloquear",{sec:"Para sumar",titulo:((DATOS.vitrina||{})[l.dataset.l]||{}).titulo||l.dataset.l,tipo:"extra"})});
+document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(a)reg("abrio",ITEMS[+a.dataset.i]);const l=e.target.closest("a[data-l]");if(l)reg("quiso desbloquear",{sec:"Para sumar",titulo:l.dataset.l==="metodo"?"Método Holístico Integral (desbloquear)":((DATOS.vitrina||{})[l.dataset.l]||{}).titulo||l.dataset.l,tipo:"extra"})});
 function cerrarApp(){document.getElementById("app").style.display="none"}
 function salir(){localStorage.removeItem("aula_mail");location.reload()}
 const g=localStorage.getItem("aula_mail");if(g)entrar(g);
