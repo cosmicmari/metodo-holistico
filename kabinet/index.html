@@ -257,7 +257,7 @@ async function entrar(guardado,n=0){
     mostrar(l);
   }catch(x){console.error(x);if(n<2){e.textContent="Открываем ваш кабинет…";await new Promise(r=>setTimeout(r,1500));return entrar(m,n+1)}e.textContent="Не получилось открыть кабинет. Проверьте интернет и попробуйте ещё раз."}
 }
-const VISTAS=[["empeza","Начните здесь","С чего начать и в каком порядке"],["formacion","Обучение","8 модулей, бонусы и сертификат"],["apps","Приложения","Для сессий и расчётов"],["pendulo","Еврейский маятник","Этикетки, биометры и схемы для печати"],["gratis","Практики и подарки","Защита и 20 идей дохода"]];
+const VISTAS=[["empeza","Начните здесь","С чего начать и в каком порядке"],["formacion","Обучение","8 модулей, бонусы и сертификат"],["clases","Видеоуроки","Уроки Мари с русскими субтитрами"],["apps","Приложения","Для сессий и расчётов"],["pendulo","Еврейский маятник","Этикетки, биометры и схемы для печати"],["gratis","Практики и подарки","Защита и 20 идей дохода"]];
 const CATS=[["formacion","Чтобы учиться дальше"],["consultantes","Чтобы находить клиентов"],["pendulo","Для еврейского маятника"]];
 function nueva(id,tit,volver="inicio",vt="Меню"){const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;document.getElementById("aula").appendChild(s);return s}
 function mostrar(niveles){
