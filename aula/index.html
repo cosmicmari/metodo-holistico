@@ -17,6 +17,10 @@ header button{background:none;border:1px solid #fff6;color:#fff;border-radius:8p
 .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(58,24,104,.08);margin-bottom:16px}
 h2{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 10px}
 input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px}
+.tile.cajita{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#fff4f8,#f3e8ff);border:1.5px solid #e7a9c8}.tile.cajita b{font-size:24px}.tile.cajita small{color:var(--tinta);font-size:13.5px}
+#v-cajita textarea{width:100%;min-height:150px;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px;resize:vertical}
+#v-cajita .tps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}#v-cajita .tps button{border:1.5px solid #d9cdee;background:#fff;color:var(--tinta);border-radius:20px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}#v-cajita .tps button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+#v-cajita .an{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;color:var(--gris);line-height:1.4}#v-cajita .an input{width:20px;height:20px;flex:none;margin-top:1px}#v-cajita .okc{background:var(--claro);border-radius:12px;padding:14px;margin-top:12px;color:var(--azul)}
 .btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
 .err{color:#c0392b;margin-top:10px;font-size:14px}
 .sec{scroll-margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;line-height:1.15;margin:24px 0 8px;color:var(--verde2)}
@@ -293,8 +297,9 @@ function mostrar(niveles,tengo){
   const gratis=hay.filter(v=>v[0]==="gratis").map(v=>mosaico(v[0],v[1],v[2]+' <em>GRATIS</em>',v[3],"gratis")).join("");
   const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
   ini.innerHTML=`<div class="imperio"><small>Bienvenid@ al</small><b>Imperio Místico</b><i>✦ ✦ ✦</i></div>`+retoHTML()+(bloq.some(([,v])=>v.video)?`<div class="sec">✨ Sumá a tu formación · mirá por dentro</div><div class="vidriera">${bloq.filter(([,v])=>v.video).map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div><a class="vertodo" href="#tienda">Ver toda la Tienda →</a>`:"")+cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(sinM?`<a class="desbl" href="#metodo"><b>🔒 La formación completa del Método Holístico Integral está bloqueada</b><small>Los 8 módulos, las clases en video, las apps para atender, los audios de Mari y todos los bonus.</small><span>Ver cómo desbloquearla ›</span></a>`:"")+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
-    ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+
+    ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+mosaico("cajita","💌","Tu cajita para Mari","Sugerencias, experiencias, dudas, confesiones o cómo te sentís. La leo yo 💜","cajita")+
     `</div><div class="pie">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
+  cajita(nueva("cajita","💌 Tu cajita para Mari"));
   if(mias.length){const s=nueva("compras",sv("compras")+"Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
   VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],(sv(v[0])||v[1]+" ")+v[2]+(v[0]==="gratis"?" gratis":""));
     if(v[0]==="apps"){const ap=[];niveles.forEach(n=>{if(n.id!=="base")n.items.filter(it=>it.tipo==="app"||it.tipo==="link").forEach(it=>ap.push(it))});if(ap.length)pintar(s,sv("compras")+"Tus apps sumadas",ap)}
@@ -363,6 +368,21 @@ document.addEventListener("play",e=>document.querySelectorAll("audio,video:not(.
 document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(!a)return;
   const h=a.dataset.nov,x=CARTEL.items.find(x=>hashDe(x)===h);reg("toco una novedad",{sec:"Cartel",titulo:x.tit,tipo:x.tipo});if(x.tipo==="clase"){marcar(h);a.classList.add("visto")}if(x.tipo==="audio")AUTO=h});
 let TENGO=new Set(),ULT="";
+// 15/12 (pedido de Mari): cajita para sugerencias, experiencias, dudas, confesiones y cómo se sienten. Va a la planilla "Cajita del aula MHI" + mail a soporteibooks (cajita.gs, cajita.json)
+const CAJ={url:"https://script.google.com/macros/s/AKfycbwpihLpd0plysSZIf1Jkf15BDEPZv8cz5JsX23jHSAzkSB74lYp-Arnyn7wife9HZUkPQ/exec",clave:"bee72496-b1d4-4867-8432-6fb49d308537"},TIPOS_CAJ=["Una sugerencia","Una experiencia","Una duda","Una confesión","Cómo me siento","Otra cosa"];
+function cajita(s){
+  s.insertAdjacentHTML("beforeend",`<div class="hola">Este espacio es para vos. Contame lo que quieras: una idea para mejorar el aula, algo que te pasó practicando, una duda, algo que te cuesta o cómo te estás sintiendo. Lo leo yo, personalmente, y me ayuda a darte cada vez más. 💜<br><i>— Mari</i></div><form class="card" id="cjf"><b>¿Qué me querés contar?</b><div class="tps" role="group" aria-label="Qué me querés contar">${TIPOS_CAJ.map((t,i)=>`<button type="button" aria-pressed="${i?"false":"true"}">${t}</button>`).join("")}</div><label for="cjt" style="display:block;margin-bottom:6px">Escribilo con tus palabras</label><textarea id="cjt" maxlength="3000" placeholder="Te leo…"></textarea><label class="an"><input type="checkbox" id="cja"><span>Enviarlo anónimo. Así no sé de quién es, por eso no te puedo responder.</span></label><button class="btn" type="submit">Enviar a Mari 💌</button><div id="cjm" role="status"></div></form>`);
+  const f=s.querySelector("#cjf"),bs=[...f.querySelectorAll(".tps button")];
+  bs.forEach(b=>b.onclick=()=>bs.forEach(x=>x.setAttribute("aria-pressed",x===b)));
+  f.onsubmit=async e=>{e.preventDefault();const t=f.querySelector("#cjt"),b=f.querySelector(".btn"),m=f.querySelector("#cjm"),v=t.value.trim(),an=f.querySelector("#cja").checked;m.className="err";
+    if(v.length<3){m.textContent="Escribí un poquito más 💜";return}
+    b.disabled=true;b.textContent="Enviando…";m.textContent="";
+    try{const fi=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cajita"+MAIL)))].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32);
+      const r=await fetch(CAJ.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({clave:CAJ.clave,tipo:bs.find(x=>x.getAttribute("aria-pressed")==="true").textContent,texto:v,anonimo:an,mail:an?"":MAIL,ficha:fi})});const j=await r.json();if(!j.ok)throw new Error(j.error||"?");
+      t.value="";m.className="okc";m.innerHTML=an?"¡Gracias por confiarme esto! 💜 Ya me llegó.":"¡Gracias por confiarme esto! 💜 Ya me llegó y lo leo yo. Si hace falta, te respondo a tu mail.";reg("cajita",{sec:"Cajita",titulo:"Mensaje enviado",tipo:"cajita"})}
+    catch(x){console.error(x);m.textContent=x.message==="limite"?"Por hoy ya me mandaste varios mensajes 💜 Escribime de nuevo mañana.":"No se pudo enviar. Tu texto sigue ahí: probá de nuevo en un ratito."}
+    b.disabled=false;b.textContent="Enviar a Mari 💌"};
+}
 function ir(){
   if(!document.body.classList.contains("dentro"))return;
   cerrarApp();
