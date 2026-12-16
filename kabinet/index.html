@@ -275,11 +275,13 @@ function mostrar(niveles){
     bloq.forEach(([n,v])=>nueva(n,H(v.titulo),"tienda","Магазин").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">${H(v.gancho)}</div><ul>${v.puntos.map(p=>`<li>${H(p)}</li>`).join("")}</ul>${v.link?`<div class="precio">${H(v.precio)}</div><a class="pagar" href="${H(v.link)}" target="_blank" rel="noopener">Купить</a><div class="nota">Оплатите с той же почтой, что и ваш кабинет. Доступ откроется здесь в течение 24 часов.</div>`:`<div class="nota">Скоро в продаже.</div>`}</div>`))}
   ir();
 }
-const SUB={pdf:"Нажмите, чтобы открыть или скачать",app:"Нажмите, чтобы открыть"};
+const SUB={pdf:"Нажмите, чтобы открыть или скачать",app:"Нажмите, чтобы открыть",audio:"Нажмите, чтобы слушать",link:"Нажмите, чтобы открыть приложение"};
 function pintar(A,lista){lista.forEach(it=>{const d=document.createElement("button");d.className="it";d.style.cssText="width:100%;border:0;font:inherit;text-align:left";d.innerHTML=`<span class="ic">${sv(it.tipo)}</span><span class="t">${H(it.titulo)}<div class="s">${SUB[it.tipo]}</div></span>`;const z=document.createElement("div");z.className="media";d.onclick=()=>abrir(it,d,z);A.append(d,z)})}
 async function abrir(it,d,zona){
   const s=d.querySelector(".s"),antes=SUB[it.tipo];s.textContent="Открываем…";
   try{
+    if(it.tipo==="link"){s.textContent=antes;window.open(it.url,"_blank");return}
+    if(it.tipo==="audio"){let u=DEMO?it.demo:URL.createObjectURL(new Blob([await aes(it.k,it.iv,await bajar(it.f))],{type:"audio/mpeg"}));s.textContent=antes;zona.innerHTML=`<audio controls autoplay src="${u}" style="width:100%;margin:6px 0 12px"></audio>`;return}
     const ap=it.tipo==="app",F=document.getElementById("appFrame");
     if(ap){document.getElementById("appTit").textContent=it.titulo.split(":")[0]}
     let url;
