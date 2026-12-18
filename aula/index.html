@@ -642,7 +642,7 @@ header{position:relative;overflow:visible}.luna{position:relative}
   <button class="b1" data-fin="1">Ir a mi aula</button><button class="b2" data-tienda="1">Ver los extras en la tienda</button></section>
 </main></div>
 <script>
-{
+(()=>{
 const TECS=["Péndulo hebreo","Radiestesia","Biomagnetismo","Biomagnetopuntura","Etiquetas de anatomía","Biómetros","Tarot","Numerología","Lenormand","Diseño Humano","Flores","Geometría sagrada","Chakras","Etiquetas de colores","Tikún","Activación de dones","Manifestación","Abundancia","Coaching por diseño","Protocolos de salud"];
 const PERF={
  pendulo:{n:"Terapeuta Radiestesista",c:"Radiestesista",d:"Tu don es encontrar la causa que nadie ve. Sos precisión e intuición juntas: el péndulo es la extensión de tu mano.",ini:["Formación completa: módulos del péndulo hebreo","App Sesión Guiada para tus primeras consultas"],ext:["Etiquetas de Anatomía · Péndulo Hebreo","Atlas de Biomagnetopuntura","Biómetro de Chakras y de Porcentaje"]},
@@ -689,7 +689,7 @@ $("bvArr").onclick=()=>{pts={};k=0;pintar();ir("t");try{reg("empezo test",{sec:"
 window.bvMostrar=function(forzar){try{if(!forzar&&localStorage.getItem(clave()))return}catch(e){}
  armar();ir("1");bv.classList.add("on");document.body.style.overflow="hidden";try{clearTimeout(POPT)}catch(e){}
  try{reg("vio bienvenida",{sec:"bienvenida",titulo:"",tipo:"bienvenida"})}catch(e){}};
-}
+})();
 </script>
 
 </body>
