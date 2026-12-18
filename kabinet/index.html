@@ -399,7 +399,7 @@ if(DEMO){DATOS={vitrina:DEMO.vitrina};mostrar(DEMO.niveles)}else{const g=LS.get(
   <button class="b1" data-fin="1">В мой кабинет</button><button class="b2" data-tienda="1">Посмотреть дополнения в магазине</button></section>
 </main></div>
 <script>
-{
+(()=>{
 const TECS=["Еврейский маятник","Радиэстезия","Биомагнетизм","Биомагнитопунктура","Этикетки анатомии","Биометры","Таро","Нумерология","Цветы Баха","Астрология","Сакральная геометрия","Чакры","Этикетки цветов","Тикун","Активация даров","Воплощение желаний","Изобилие","Коучинг по Дизайну","Протоколы здоровья"];
 const PERF={
  pendulo:{n:"Терапевт-радиэстезист",c:"Радиэстезист",d:"Ваш дар — находить причину, которую никто не видит. Точность и интуиция вместе: маятник — продолжение вашей руки.",ini:["Обучение: модули о еврейском маятнике","Этикетки и биометры для печати"],ext:["Этикетки анатомии","Атлас биомагнитопунктуры","Биометр чакр и Биометр процентов"]},
@@ -446,7 +446,7 @@ $("bvArr").onclick=()=>{pts={};k=0;pintar();ir("t");try{reg("empezo test",{sec:"
 window.bvMostrar=function(forzar){try{if(!forzar&&localStorage.getItem(clave()))return}catch(e){}
  armar();ir("1");bv.classList.add("on");document.body.style.overflow="hidden";try{clearTimeout(POPT)}catch(e){}
  try{reg("vio bienvenida",{sec:"bienvenida",titulo:"",tipo:"bienvenida"})}catch(e){}};
-}
+})();
 </script>
 
 </body>
