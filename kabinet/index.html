@@ -254,7 +254,7 @@ async function entrar(guardado,n=0){
       const k=toHex(hex(env[id].w).map((x,i)=>x^d[i]));
       const v=JSON.parse(new TextDecoder().decode(await aes(k,env[id].iv,await bajar("n-"+id+".bin"))));v.id=id;l.push(v)}
     LS.set("kab_mail",m);MAIL=m;FICHA=l[0].buzon?{clave:l[0].buzon,token:toHex(await crypto.subtle.digest("SHA-256",enc.encode(l[0].buzon+m)))}:null;
-    mostrar(l);
+    mostrar(l);if(window.bvMostrar)bvMostrar();
   }catch(x){console.error(x);if(n<2){e.textContent="Открываем ваш кабинет…";await new Promise(r=>setTimeout(r,1500));return entrar(m,n+1)}e.textContent="Не получилось открыть кабинет. Проверьте интернет и попробуйте ещё раз."}
 }
 const VISTAS=[["empeza","Начните здесь","С чего начать и в каком порядке"],["formacion","Обучение","8 модулей, бонусы и сертификат"],["clases","Видеоуроки","Уроки Мари с русскими субтитрами"],["apps","Приложения","Для сессий и расчётов"],["pendulo","Еврейский маятник","Этикетки, биометры и схемы для печати"],["gratis","Практики и подарки","Защита и 20 идей дохода"]];
@@ -322,5 +322,132 @@ function salir(){LS.del("kab_mail");location.hash="";location.reload()}
 document.getElementById("mail").addEventListener("keydown",e=>{if(e.key==="Enter")entrar()});
 if(DEMO){DATOS={vitrina:DEMO.vitrina};mostrar(DEMO.niveles)}else{const g=LS.get("kab_mail");if(g)entrar(g)}
 </script>
+<!-- BIENVENIDA + TEST RU (18/12/2026): sale una sola vez por mail -->
+<style>
+#bv{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#3a2780 0%,#2b1d5c 35%,#130e29 80%);color:#f4efff;font:16px/1.55 Montserrat,sans-serif}
+#bv.on{display:block}
+#bv .bvc{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bv .bvc i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:bvtw 3s infinite ease-in-out}
+@keyframes bvtw{50%{opacity:.2}}
+#bv main{position:relative;max-width:560px;margin:0 auto;padding:28px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+#bv .pant{display:none;flex:1;flex-direction:column;justify-content:center;animation:bvin .7s ease both}
+#bv .pant.on{display:flex}
+@keyframes bvin{from{opacity:0;transform:translateY(14px)}}
+#bv h1,#bv h2{font-family:'Cormorant Garamond',serif;color:#f3dfa8;line-height:1.05;margin:0 0 14px}
+#bv h1{font-size:40px}#bv h2{font-size:32px}
+#bv .mh{color:#b9a2f2;font-weight:600;font-size:14px;margin-bottom:8px}
+#bv p{margin:0 0 14px;color:#f4efff}
+#bv .luna{width:110px;height:110px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 35%,#fff8e1,#f3dfa8 40%,#d8b46a 75%);box-shadow:0 0 60px #f3dfa880,0 0 140px #b9a2f250;animation:bvlat 4s infinite ease-in-out}
+@keyframes bvlat{50%{box-shadow:0 0 90px #f3dfa8b0,0 0 180px #b9a2f270}}
+#bv .b1{display:block;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f3dfa8,#d8b46a);color:#2a1a05;font:inherit;font-weight:700;font-size:17px;margin-top:18px;cursor:pointer}
+#bv .b2{display:block;width:100%;min-height:44px;background:none;border:0;color:#c9bfe3;text-decoration:underline;margin-top:8px;font:inherit;cursor:pointer}
+#bv .cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+#bv .cifra{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+#bv .cifra b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;color:#f3dfa8;line-height:1}
+#bv .cifra span{font-size:14px;color:#c9bfe3}
+#bv .cifra.ancha{grid-column:1/-1}
+#bv .tecs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+#bv .tec{padding:8px 13px;border-radius:20px;border:1px solid #ffffff30;color:#c9bfe3;font-size:14px;opacity:.25;transition:all .5s}
+#bv .tec.on{opacity:1;color:#2a1a05;background:#f3dfa8;border-color:#f3dfa8;box-shadow:0 0 18px #f3dfa880}
+#bv .camino{list-style:none;padding:0;margin:8px 0;position:relative}
+#bv .camino:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(#f3dfa8,#ffffff20)}
+#bv .camino li{position:relative;padding:0 0 18px 52px}
+#bv .camino li:before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#130e29;border:2px solid #ffffff40;font-weight:700;color:#c9bfe3}
+#bv .camino li.aca:before{background:#f3dfa8;border-color:#f3dfa8;color:#2a1a05;box-shadow:0 0 20px #f3dfa8}
+#bv .camino b{display:block;color:#f3dfa8}
+#bv .camino small{color:#c9bfe3;font-size:14px}
+#bv .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:10px;background:#b9a2f230;color:#b9a2f2;margin-left:6px;font-weight:600}
+#bv .barra{height:6px;background:#ffffff20;border-radius:6px;margin:0 0 22px;overflow:hidden}
+#bv .barra i{display:block;height:100%;background:#f3dfa8;transition:width .4s}
+#bv .op{display:block;width:100%;text-align:left;min-height:52px;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f4efff;font:inherit;font-size:16px;cursor:pointer}
+#bv .op:hover{background:#ffffff1c;border-color:#f3dfa8}
+#bv .res{background:#ffffff10;border:1px solid #f3dfa860;border-radius:20px;padding:20px;margin:6px 0}
+#bv .res h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:#f3dfa8;margin:0 0 8px;line-height:1.05}
+#bv .mix div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:6px 0;color:#c9bfe3}
+#bv .mix em{display:block;height:8px;border-radius:6px;background:#ffffff20;overflow:hidden}
+#bv .mix em i{display:block;height:100%;background:#b9a2f2}
+#bv .mix div.top{color:#f3dfa8;font-weight:700}#bv .mix div.top em i{background:#f3dfa8}
+#bv .paso{margin:16px 0 0}#bv .paso b{color:#f3dfa8}#bv .paso ul{margin:6px 0 0;padding-left:20px}
+@media(prefers-reduced-motion:reduce){#bv *{animation:none!important;transition:none!important}}
+</style>
+<div id="bv" aria-modal="true" role="dialog"><div class="bvc" id="bvCielo"></div><main>
+ <section class="pant on" data-p="1"><div class="luna"></div><div class="mh">Интегральный холистический метод</div>
+  <h1>Добро пожаловать в Международную школу холистических терапий</h1>
+  <p>То, что вы только что открыли, — не просто курс. Это целая школа, и с сегодняшнего дня она ваша.</p>
+  <button class="b1" data-ir="2">Покажите всё, что у меня есть</button></section>
+ <section class="pant" data-p="2"><h2>Вот что внутри</h2><div class="cifras">
+  <div class="cifra"><b data-c="24">0</b><span>программы и протокола</span></div>
+  <div class="cifra"><b data-c="30">0</b><span>материалов в PDF</span></div>
+  <div class="cifra"><b data-c="16">0</b><span>видеоуроков Мари</span></div>
+  <div class="cifra"><b data-c="13">0</b><span>аудио</span></div>
+  <div class="cifra ancha"><b data-c="2">0</b><span>языка и ученики по всему миру</span></div></div>
+  <button class="b1" data-ir="3">Дальше</button></section>
+ <section class="pant" data-p="3"><h2>Техники вашей школы</h2><div class="tecs" id="bvTecs"></div><p>И каждый месяц добавляется что-то новое.</p>
+  <button class="b1" data-ir="4">Мой путь</button></section>
+ <section class="pant" data-p="4"><h2>Ваш путь терапевта</h2><ol class="camino">
+  <li class="aca" data-n="1"><b>Учитесь <span class="pill">Вы здесь</span></b><small>Полное обучение из 8 модулей в своём темпе.</small></li>
+  <li data-n="2"><b>Практикуйте</b><small>Приложения ведут вас шаг за шагом в каждой сессии с маятником.</small></li>
+  <li data-n="3"><b>Принимайте клиентов</b><small>Готовые инструменты для расчётов и для соцсетей.</small></li>
+  <li data-n="4"><b>Получите сертификат</b><small>Сертификат школы после обучения.</small></li>
+  <li data-n="5"><b>Клиенты приходят к вам <span class="pill">Скоро</span></b><small>Каталог сертифицированных терапевтов школы.</small></li></ol>
+  <button class="b1" data-ir="5">Дальше</button></section>
+ <section class="pant" data-p="5"><div class="luna" style="width:80px;height:80px"></div><h2>Прежде чем начать: какой вы терапевт?</h2>
+  <p>7 вопросов, 2 минуты. В конце вы узнаете свой дар и с чего лучше начать в школе.</p>
+  <button class="b1" id="bvArr">Узнать</button><button class="b2" data-fin="1">Не сейчас, в мой кабинет</button></section>
+ <section class="pant" data-p="t"><div class="barra"><i id="bvProg"></i></div><div class="mh" id="bvNum"></div><h2 id="bvPreg"></h2><div id="bvOps"></div></section>
+ <section class="pant" data-p="r"><div class="mh">Ваш результат</div><div class="res" id="bvRes"></div>
+  <button class="b1" data-fin="1">В мой кабинет</button><button class="b2" data-tienda="1">Посмотреть дополнения в магазине</button></section>
+</main></div>
+<script>
+{
+const TECS=["Еврейский маятник","Радиэстезия","Биомагнетизм","Биомагнитопунктура","Этикетки анатомии","Биометры","Таро","Нумерология","Цветы Баха","Астрология","Сакральная геометрия","Чакры","Этикетки цветов","Тикун","Активация даров","Воплощение желаний","Изобилие","Коучинг по Дизайну","Протоколы здоровья"];
+const PERF={
+ pendulo:{n:"Терапевт-радиэстезист",c:"Радиэстезист",d:"Ваш дар — находить причину, которую никто не видит. Точность и интуиция вместе: маятник — продолжение вашей руки.",ini:["Обучение: модули о еврейском маятнике","Этикетки и биометры для печати"],ext:["Этикетки анатомии","Атлас биомагнитопунктуры","Биометр чакр и Биометр процентов"]},
+ oraculo:{n:"Терапевт-оракул",c:"Оракул",d:"Ваш дар — читать то, что впереди. Карты, числа и символы говорят с вами, и вы умеете их переводить.",ini:["Видеоуроки Мари","Обучение: 8 модулей"],ext:["Нумерология в Таро","Коучинг по Дизайну","Уровень 2 · Цветы Баха и астрология"]},
+ abundancia:{n:"Алхимик изобилия",c:"Изобилие",d:"Ваш дар — снимать блоки. Там, где застой, вы открываете путь к процветанию — для себя и для клиентов.",ini:["Обучение: рабочие протоколы","Практики и подарки"],ext:["Магнит изобилия","Протокол изобилия и процветания","Протокол Тикун","Сакральная геометрия"]},
+ cuerpo:{n:"Терапевт благополучия",c:"Благополучие",d:"Ваш дар — заботиться о теле как о храме. Вы видите здоровье целиком: что человек ест, что чувствует и о чём молчит.",ini:["Обучение: протоколы здоровья","Приложения для сессий"],ext:["Моя цветочная формула","Протоколы: кишечник, менопауза, чистая кожа, похудение","Протокол красоты"]},
+ alma:{n:"Проводник души",c:"Душа",d:"Ваш дар — исцелять то, что человек носит в себе годами. Ваша чувствительность — ваш инструмент: рядом с вами людям спокойно.",ini:["Обучение: чакры и очищение","Практики и подарки"],ext:["Активация даров","Этикетки цветов","Протокол: освобождение от зависимости"]}
+};
+const Q=[
+ ["Когда человек рассказывает о проблеме, что вы делаете первым?",[["Ищу причину маятником","pendulo"],["Вытягиваю карту","oraculo"],["Думаю о его теле и питании","cuerpo"],["Чувствую его энергию и эмоции","alma"],["Спрашиваю, чего он хочет достичь","abundancia"]]],
+ ["Что бы вы хотели слышать от своих клиентов?",[["Вы нашли то, чего никто не находил","pendulo"],["Вы прочитали мою душу","oraculo"],["Вы изменили моё тело и здоровье","cuerpo"],["Вы освободили меня от того, что я носил годами","alma"],["После сессии всё пошло в гору","abundancia"]]],
+ ["Какой инструмент вас притягивает больше всего?",[["Маятник","pendulo"],["Колода карт","oraculo"],["Растения и цветы","cuerpo"],["Кристаллы и цвета","alma"],["Свечи и намерения","abundancia"]]],
+ ["Свободное воскресенье. Чем вы заняты?",[["Изучаю тему до последней детали","pendulo"],["Читаю о символах и астрологии","oraculo"],["Готовлю полезную еду или двигаюсь","cuerpo"],["Медитирую в тишине","alma"],["Визуализирую и строю планы","abundancia"]]],
+ ["Что ведёт вас в терапию?",[["Желание понять причину вещей","pendulo"],["Помогать другим принимать решения","oraculo"],["Видеть людей здоровыми","cuerpo"],["Исцелять раны","alma"],["Чтобы и мне, и другим жилось лучше","abundancia"]]],
+ ["Какую свою сторону вы хотите пробудить?",[["Точность","pendulo"],["Интуицию","oraculo"],["Умение заботиться","cuerpo"],["Чувствительность","alma"],["Силу воплощать желания","abundancia"]]],
+ ["Каким вы видите свой кабинет?",[["Стол с таблицами и этикетками","pendulo"],["Скатерть, карты и свеча","oraculo"],["Кушетка и флаконы с эссенциями","cuerpo"],["Комната с поющими чашами и тишиной","alma"],["Алтарь намерений, полный света","abundancia"]]]
+];
+const bv=document.getElementById("bv"),$=i=>document.getElementById(i);
+const clave=()=>"kab_bienvenida_"+(MAIL||"");
+let pts={},k=0,armado=false;
+function armar(){if(armado)return;armado=true;
+ $("bvCielo").innerHTML=Array.from({length:80},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;opacity:${.3+Math.random()*.7}"></i>`).join("");
+ $("bvTecs").innerHTML=TECS.map(t=>`<span class="tec">${t}</span>`).join("");}
+function ir(p){bv.querySelectorAll(".pant").forEach(s=>s.classList.toggle("on",s.dataset.p===p));bv.scrollTop=0;
+ if(p==="2")bv.querySelectorAll("[data-c]").forEach(b=>{const f=+b.dataset.c;let n=0;const t=setInterval(()=>{n++;b.textContent=n;if(n>=f)clearInterval(t)},900/f)});
+ if(p==="3")bv.querySelectorAll(".tec").forEach((t,i)=>{t.classList.remove("on");setTimeout(()=>t.classList.add("on"),150*i)});}
+function pintar(){const [p,ops]=Q[k];$("bvNum").textContent=`Вопрос ${k+1} из ${Q.length}`;$("bvPreg").textContent=p;$("bvProg").style.width=(k/Q.length*100)+"%";
+ $("bvOps").innerHTML=[...ops].sort(()=>Math.random()-.5).map(([t,v])=>`<button class="op" data-v="${v}">${t}</button>`).join("");}
+function final(){const tot=Object.values(pts).reduce((a,b)=>a+b,0);const orden=Object.keys(PERF).sort((a,b)=>(pts[b]||0)-(pts[a]||0));const g=PERF[orden[0]];
+ $("bvRes").innerHTML=`<h3>${g.n}</h3><p>${g.d}</p><div class="mix">${orden.map((o,i)=>{const pc=Math.round((pts[o]||0)/tot*100);return `<div class="${i?"":"top"}"><span>${PERF[o].c}</span><em><i style="width:${pc}%"></i></em><span>${pc} %</span></div>`}).join("")}</div>
+ <div class="paso"><b>Начните отсюда (это у вас уже есть)</b><ul>${g.ini.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="paso"><b>Что сильнее всего раскроет ваш дар</b><ul>${g.ext.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ try{localStorage.setItem("kab_perfil",orden[0])}catch(e){}
+ try{reg("test terapeuta",{sec:"test",titulo:g.n,tipo:"test"})}catch(e){}
+ ir("r");}
+function cerrar(){bv.classList.remove("on");document.body.style.overflow="";try{localStorage.setItem(clave(),"1")}catch(e){}
+ try{clearTimeout(POPT);POPT=setTimeout(popup,22000)}catch(e){}}
+bv.addEventListener("click",e=>{const t=e.target;
+ const a=t.closest("[data-ir]");if(a)ir(a.dataset.ir);
+ if(t.closest("[data-fin]"))cerrar();
+ if(t.closest("[data-tienda]")){cerrar();location.hash="#tienda";}
+ const o=t.closest(".op");if(o){pts[o.dataset.v]=(pts[o.dataset.v]||0)+1;k++;k<Q.length?pintar():final();}});
+$("bvArr").onclick=()=>{pts={};k=0;pintar();ir("t");try{reg("empezo test",{sec:"test",titulo:"",tipo:"test"})}catch(e){}};
+window.bvMostrar=function(forzar){try{if(!forzar&&localStorage.getItem(clave()))return}catch(e){}
+ armar();ir("1");bv.classList.add("on");document.body.style.overflow="hidden";try{clearTimeout(POPT)}catch(e){}
+ try{reg("vio bienvenida",{sec:"bienvenida",titulo:"",tipo:"bienvenida"})}catch(e){}};
+}
+</script>
+
 </body>
 </html>
