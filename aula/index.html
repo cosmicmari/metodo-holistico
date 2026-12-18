@@ -214,7 +214,7 @@ async function entrar(guardado,intento){
       const w=hex(env[n].w);const k=toHex(w.map((x,i)=>x^der[i]));
       try{const niv=JSON.parse(new TextDecoder().decode(await aes(k,env[n].iv,await bajar("n-"+n+".bin"))));niv.id=n;niveles.push(niv);tengo.add(n)}catch(x){if(n==="base")throw x;tengo.add(n);FALLO=true;console.error(n,x)}
     }
-    localStorage.setItem("aula_mail",m);MAIL=m;reg("entro al aula");mostrar(niveles,tengo);
+    localStorage.setItem("aula_mail",m);MAIL=m;reg("entro al aula");mostrar(niveles,tengo);if(window.bvMostrar)bvMostrar();
   }catch(x){console.error(x);if((intento||0)<3){DATOS=null;FALLO=false;e.textContent="Abriendo tu aula…";await new Promise(r=>setTimeout(r,1500));return entrar(guardado||document.getElementById("mail").value,(intento||0)+1)}e.textContent="No pudimos abrir el aula. Probá de nuevo en un rato."}
 }
 // Iconos dorados propios (trazo fino)
@@ -565,5 +565,132 @@ header{position:relative;overflow:visible}.luna{position:relative}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",poner);else poner();
 })();
 </script>
+<!-- BIENVENIDA + TEST (18/12/2026): sale una sola vez por mail -->
+<style>
+#bv{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#3a2780 0%,#2b1d5c 35%,#130e29 80%);color:#f4efff;font:16px/1.55 Montserrat,sans-serif}
+#bv.on{display:block}
+#bv .bvc{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bv .bvc i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:bvtw 3s infinite ease-in-out}
+@keyframes bvtw{50%{opacity:.2}}
+#bv main{position:relative;max-width:560px;margin:0 auto;padding:28px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+#bv .pant{display:none;flex:1;flex-direction:column;justify-content:center;animation:bvin .7s ease both}
+#bv .pant.on{display:flex}
+@keyframes bvin{from{opacity:0;transform:translateY(14px)}}
+#bv h1,#bv h2{font-family:'Cormorant Garamond',serif;color:#f3dfa8;line-height:1.05;margin:0 0 14px}
+#bv h1{font-size:40px}#bv h2{font-size:32px}
+#bv .mh{color:#b9a2f2;font-weight:600;font-size:14px;margin-bottom:8px}
+#bv p{margin:0 0 14px;color:#f4efff}
+#bv .luna{width:110px;height:110px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 35%,#fff8e1,#f3dfa8 40%,#d8b46a 75%);box-shadow:0 0 60px #f3dfa880,0 0 140px #b9a2f250;animation:bvlat 4s infinite ease-in-out}
+@keyframes bvlat{50%{box-shadow:0 0 90px #f3dfa8b0,0 0 180px #b9a2f270}}
+#bv .b1{display:block;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f3dfa8,#d8b46a);color:#2a1a05;font:inherit;font-weight:700;font-size:17px;margin-top:18px;cursor:pointer}
+#bv .b2{display:block;width:100%;min-height:44px;background:none;border:0;color:#c9bfe3;text-decoration:underline;margin-top:8px;font:inherit;cursor:pointer}
+#bv .cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+#bv .cifra{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+#bv .cifra b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;color:#f3dfa8;line-height:1}
+#bv .cifra span{font-size:14px;color:#c9bfe3}
+#bv .cifra.ancha{grid-column:1/-1}
+#bv .tecs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+#bv .tec{padding:8px 13px;border-radius:20px;border:1px solid #ffffff30;color:#c9bfe3;font-size:14px;opacity:.25;transition:all .5s}
+#bv .tec.on{opacity:1;color:#2a1a05;background:#f3dfa8;border-color:#f3dfa8;box-shadow:0 0 18px #f3dfa880}
+#bv .camino{list-style:none;padding:0;margin:8px 0;position:relative}
+#bv .camino:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(#f3dfa8,#ffffff20)}
+#bv .camino li{position:relative;padding:0 0 18px 52px}
+#bv .camino li:before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#130e29;border:2px solid #ffffff40;font-weight:700;color:#c9bfe3}
+#bv .camino li.aca:before{background:#f3dfa8;border-color:#f3dfa8;color:#2a1a05;box-shadow:0 0 20px #f3dfa8}
+#bv .camino b{display:block;color:#f3dfa8}
+#bv .camino small{color:#c9bfe3;font-size:14px}
+#bv .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:10px;background:#b9a2f230;color:#b9a2f2;margin-left:6px;font-weight:600}
+#bv .barra{height:6px;background:#ffffff20;border-radius:6px;margin:0 0 22px;overflow:hidden}
+#bv .barra i{display:block;height:100%;background:#f3dfa8;transition:width .4s}
+#bv .op{display:block;width:100%;text-align:left;min-height:52px;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f4efff;font:inherit;font-size:16px;cursor:pointer}
+#bv .op:hover{background:#ffffff1c;border-color:#f3dfa8}
+#bv .res{background:#ffffff10;border:1px solid #f3dfa860;border-radius:20px;padding:20px;margin:6px 0}
+#bv .res h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:#f3dfa8;margin:0 0 8px;line-height:1.05}
+#bv .mix div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:6px 0;color:#c9bfe3}
+#bv .mix em{display:block;height:8px;border-radius:6px;background:#ffffff20;overflow:hidden}
+#bv .mix em i{display:block;height:100%;background:#b9a2f2}
+#bv .mix div.top{color:#f3dfa8;font-weight:700}#bv .mix div.top em i{background:#f3dfa8}
+#bv .paso{margin:16px 0 0}#bv .paso b{color:#f3dfa8}#bv .paso ul{margin:6px 0 0;padding-left:20px}
+@media(prefers-reduced-motion:reduce){#bv *{animation:none!important;transition:none!important}}
+</style>
+<div id="bv" aria-modal="true" role="dialog"><div class="bvc" id="bvCielo"></div><main>
+ <section class="pant on" data-p="1"><div class="luna"></div><div class="mh">Método Holístico Integral</div>
+  <h1>Te damos la bienvenida a la Escuela Internacional de Terapias Holísticas</h1>
+  <p>Lo que acabás de abrir no es un curso. Es una escuela entera, y desde hoy es tuya.</p>
+  <button class="b1" data-ir="2">Mostrame todo lo que tengo</button></section>
+ <section class="pant" data-p="2"><h2>Esto es lo que hay adentro</h2><div class="cifras">
+  <div class="cifra"><b data-c="24">0</b><span>formaciones y protocolos</span></div>
+  <div class="cifra"><b data-c="37">0</b><span>apuntes para descargar</span></div>
+  <div class="cifra"><b data-c="23">0</b><span>audios guiados</span></div>
+  <div class="cifra"><b data-c="10">0</b><span>apps propias de la escuela</span></div>
+  <div class="cifra ancha"><b data-c="2">0</b><span>idiomas, y alumnos en todo el mundo</span></div></div>
+  <button class="b1" data-ir="3">Seguir</button></section>
+ <section class="pant" data-p="3"><h2>Las técnicas de tu escuela</h2><div class="tecs" id="bvTecs"></div><p>Y cada mes se suma algo nuevo.</p>
+  <button class="b1" data-ir="4">Ver mi camino</button></section>
+ <section class="pant" data-p="4"><h2>Tu camino como terapeuta</h2><ol class="camino">
+  <li class="aca" data-n="1"><b>Aprendé <span class="pill">Estás acá</span></b><small>La formación completa en 8 módulos, a tu ritmo.</small></li>
+  <li data-n="2"><b>Practicá</b><small>Tu app Sesión Guiada te lleva paso a paso en cada consulta de péndulo.</small></li>
+  <li data-n="3"><b>Atendé</b><small>Calculadora de cuánto cobrar y tu Community Manager para tus redes.</small></li>
+  <li data-n="4"><b>Certificate <span class="pill">Próximamente</span></b><small>Rendí el examen y recibí el certificado de la escuela.</small></li>
+  <li data-n="5"><b>Recibí consultantes <span class="pill">Próximamente</span></b><small>Aparecé en el directorio de terapeutas certificados.</small></li></ol>
+  <button class="b1" data-ir="5">Seguir</button></section>
+ <section class="pant" data-p="5"><div class="luna" style="width:80px;height:80px"></div><h2>Antes de empezar: ¿qué terapeuta sos?</h2>
+  <p>7 preguntas, 2 minutos. Al final te decimos cuál es tu don y por dónde te conviene arrancar dentro de la escuela.</p>
+  <button class="b1" id="bvArr">Descubrirlo</button><button class="b2" data-fin="1">Ahora no, ir a mi aula</button></section>
+ <section class="pant" data-p="t"><div class="barra"><i id="bvProg"></i></div><div class="mh" id="bvNum"></div><h2 id="bvPreg"></h2><div id="bvOps"></div></section>
+ <section class="pant" data-p="r"><div class="mh">Tu resultado</div><div class="res" id="bvRes"></div>
+  <button class="b1" data-fin="1">Ir a mi aula</button><button class="b2" data-tienda="1">Ver los extras en la tienda</button></section>
+</main></div>
+<script>
+{
+const TECS=["Péndulo hebreo","Radiestesia","Biomagnetismo","Biomagnetopuntura","Etiquetas de anatomía","Biómetros","Tarot","Numerología","Lenormand","Diseño Humano","Flores","Geometría sagrada","Chakras","Etiquetas de colores","Tikún","Activación de dones","Manifestación","Abundancia","Coaching por diseño","Protocolos de salud"];
+const PERF={
+ pendulo:{n:"Terapeuta Radiestesista",c:"Radiestesista",d:"Tu don es encontrar la causa que nadie ve. Sos precisión e intuición juntas: el péndulo es la extensión de tu mano.",ini:["Formación completa: módulos del péndulo hebreo","App Sesión Guiada para tus primeras consultas"],ext:["Etiquetas de Anatomía · Péndulo Hebreo","Atlas de Biomagnetopuntura","Biómetro de Chakras y de Porcentaje"]},
+ oraculo:{n:"Terapeuta Oracular",c:"Oracular",d:"Tu don es leer lo que viene. Las cartas, los números y los símbolos te hablan, y vos sabés traducirlos.",ini:["Fichas mágicas de Lenormand (regalo)","Tu Número de Vida y tu Diseño Humano"],ext:["Numerología aplicada al Tarot","Coaching por Diseño","Próximamente: Tarot de Marsella"]},
+ abundancia:{n:"Alquimista de la Abundancia",c:"Abundancia",d:"Tu don es destrabar. Donde hay estancamiento, vos abrís camino para la prosperidad propia y la de tus consultantes.",ini:["Formación completa: protocolos de trabajo","Desafío 7 días para animarte"],ext:["Imán de Abundancia","Protocolo de Abundancia y Prosperidad","Protocolo de Tikún","Geometría Sagrada"]},
+ cuerpo:{n:"Terapeuta del Bienestar",c:"Bienestar",d:"Tu don es cuidar el cuerpo como templo. Ves la salud completa: lo que se come, lo que se siente y lo que se calla.",ini:["Formación completa: protocolos de salud","App Sesión Guiada"],ext:["Mi Fórmula Floral","Protocolos de Intestino, Menopausia, Acné y Adelgazar","Protocolo de Belleza"]},
+ alma:{n:"Guía del Alma",c:"Alma",d:"Tu don es sanar lo que se carga hace años. Tu sensibilidad es tu herramienta: la gente se siente en casa con vos.",ini:["Formación completa: chakras y limpieza","Pantallazo de energía"],ext:["Activación de Dones","Etiquetas de Colores","Protocolo de Adicciones"]}
+};
+const Q=[
+ ["Cuando alguien te cuenta un problema, ¿qué hacés primero?",[["Busco la causa con el péndulo","pendulo"],["Tiro una carta","oraculo"],["Pienso en su cuerpo y en lo que come","cuerpo"],["Siento su energía y su emoción","alma"],["Le pregunto qué quiere lograr","abundancia"]]],
+ ["¿Qué te gustaría que digan de vos tus consultantes?",[["Encontró lo que nadie encontraba","pendulo"],["Me leyó el alma","oraculo"],["Me cambió el cuerpo y la salud","cuerpo"],["Me liberó de algo que cargaba hace años","alma"],["Desde la sesión todo empezó a fluir","abundancia"]]],
+ ["¿Qué herramienta te llama más?",[["Un péndulo","pendulo"],["Un mazo de cartas","oraculo"],["Plantas y flores","cuerpo"],["Cristales y colores","alma"],["Velas e intenciones","abundancia"]]],
+ ["Un domingo libre, te encontramos…",[["Investigando un tema hasta el último detalle","pendulo"],["Leyendo sobre símbolos y astrología","oraculo"],["Cocinando sano o moviendo el cuerpo","cuerpo"],["Meditando en silencio","alma"],["Visualizando y armando planes","abundancia"]]],
+ ["¿Qué te mueve a ser terapeuta?",[["Entender el porqué de las cosas","pendulo"],["Guiar a otros en sus decisiones","oraculo"],["Ver a la gente sana","cuerpo"],["Sanar heridas","alma"],["Que a mí y a los demás nos vaya bien","abundancia"]]],
+ ["¿Qué parte tuya querés despertar?",[["Mi precisión","pendulo"],["Mi intuición","oraculo"],["Mi forma de cuidar","cuerpo"],["Mi sensibilidad","alma"],["Mi poder de manifestar","abundancia"]]],
+ ["¿Cómo te imaginás tu consultorio?",[["Una mesa con tablas y etiquetas","pendulo"],["Un mantel, cartas y una vela","oraculo"],["Una camilla y frascos de esencias","cuerpo"],["Una sala con cuencos y silencio","alma"],["Un altar de intenciones lleno de luz","abundancia"]]]
+];
+const bv=document.getElementById("bv"),$=i=>document.getElementById(i);
+const clave=()=>"aula_bienvenida_"+(MAIL||"");
+let pts={},k=0,armado=false;
+function armar(){if(armado)return;armado=true;
+ $("bvCielo").innerHTML=Array.from({length:80},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;opacity:${.3+Math.random()*.7}"></i>`).join("");
+ $("bvTecs").innerHTML=TECS.map(t=>`<span class="tec">${t}</span>`).join("");}
+function ir(p){bv.querySelectorAll(".pant").forEach(s=>s.classList.toggle("on",s.dataset.p===p));bv.scrollTop=0;
+ if(p==="2")bv.querySelectorAll("[data-c]").forEach(b=>{const f=+b.dataset.c;let n=0;const t=setInterval(()=>{n++;b.textContent=n;if(n>=f)clearInterval(t)},900/f)});
+ if(p==="3")bv.querySelectorAll(".tec").forEach((t,i)=>{t.classList.remove("on");setTimeout(()=>t.classList.add("on"),150*i)});}
+function pintar(){const [p,ops]=Q[k];$("bvNum").textContent=`Pregunta ${k+1} de ${Q.length}`;$("bvPreg").textContent=p;$("bvProg").style.width=(k/Q.length*100)+"%";
+ $("bvOps").innerHTML=[...ops].sort(()=>Math.random()-.5).map(([t,v])=>`<button class="op" data-v="${v}">${t}</button>`).join("");}
+function final(){const tot=Object.values(pts).reduce((a,b)=>a+b,0);const orden=Object.keys(PERF).sort((a,b)=>(pts[b]||0)-(pts[a]||0));const g=PERF[orden[0]];
+ $("bvRes").innerHTML=`<h3>${g.n}</h3><p>${g.d}</p><div class="mix">${orden.map((o,i)=>{const pc=Math.round((pts[o]||0)/tot*100);return `<div class="${i?"":"top"}"><span>${PERF[o].c}</span><em><i style="width:${pc}%"></i></em><span>${pc} %</span></div>`}).join("")}</div>
+ <div class="paso"><b>Empezá por acá (ya lo tenés)</b><ul>${g.ini.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="paso"><b>Lo que más potencia tu don</b><ul>${g.ext.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ try{localStorage.setItem("aula_perfil",orden[0])}catch(e){}
+ try{reg("test terapeuta",{sec:"test",titulo:g.n,tipo:"test"})}catch(e){}
+ ir("r");}
+function cerrar(){bv.classList.remove("on");document.body.style.overflow="";try{localStorage.setItem(clave(),"1")}catch(e){}
+ try{clearTimeout(POPT);POPT=setTimeout(popup,22000)}catch(e){}}
+bv.addEventListener("click",e=>{const t=e.target;
+ const a=t.closest("[data-ir]");if(a)ir(a.dataset.ir);
+ if(t.closest("[data-fin]"))cerrar();
+ if(t.closest("[data-tienda]")){cerrar();location.hash="#tienda";}
+ const o=t.closest(".op");if(o){pts[o.dataset.v]=(pts[o.dataset.v]||0)+1;k++;k<Q.length?pintar():final();}});
+$("bvArr").onclick=()=>{pts={};k=0;pintar();ir("t");try{reg("empezo test",{sec:"test",titulo:"",tipo:"test"})}catch(e){}};
+window.bvMostrar=function(forzar){try{if(!forzar&&localStorage.getItem(clave()))return}catch(e){}
+ armar();ir("1");bv.classList.add("on");document.body.style.overflow="hidden";try{clearTimeout(POPT)}catch(e){}
+ try{reg("vio bienvenida",{sec:"bienvenida",titulo:"",tipo:"bienvenida"})}catch(e){}};
+}
+</script>
+
 </body>
 </html>
