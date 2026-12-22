@@ -1,0 +1,15 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=robots content=noindex><title>Autorización lista</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Montserrat:wght@600;700&display=swap" rel=stylesheet>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#4a2f8f,#2b1d5c 40%,#130e29);font-family:Montserrat,sans-serif;color:#f8f2e7;text-align:center;padding:24px;box-sizing:border-box">
+<div style="max-width:520px">
+<div style="font:italic 600 44px 'Cormorant Garamond';color:#f3dfa8">¡Listo! ✦</div>
+<p id=m style="font-size:17px;line-height:1.5">Tu cuenta de Mercado Pago quedó autorizada.<br>Último paso: copiá este código y mandáselo a Mari <b>ahora</b> (vence en 10 minutos).</p>
+<div id=c style="margin:22px auto;padding:16px;background:#130e29;border:2px solid #d8b46a;border-radius:14px;font:700 15px monospace;word-break:break-all;color:#f3dfa8"></div>
+<button id=b style="padding:14px 34px;border:0;border-radius:40px;background:#d8b46a;color:#130e29;font:700 17px Montserrat;cursor:pointer">Copiar código</button>
+</div>
+<script>
+const q=new URLSearchParams(location.search),k=q.get("code");
+if(k){c.textContent=k;b.onclick=()=>navigator.clipboard.writeText(k).then(()=>b.textContent="¡Copiado! Mandáselo a Mari")}
+else{m.textContent="No llegó ningún código. Volvé a tocar el link que te pasó Mari.";c.remove();b.remove()}
+</script></body></html>

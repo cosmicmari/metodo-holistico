@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tu aula · Método Holístico Integral</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#2b1d5c;--verde:#6a4bb8;--verde2:#2b1d5c;--claro:#efe8fb;--oro:#d8b46a;--noche:#130e29;--noche2:#1f1645;--lila:#b9a2f2;--oro2:#f3dfa8;--perg:#f8f2e7;--tinta:#2a2140;--gris:#5d5470}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,sans-serif;background:var(--perg);color:var(--tinta);font-size:15px}
+header{background:linear-gradient(135deg,var(--noche),var(--azul));color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-family:'Cormorant Garamond',serif;font-size:23px;margin:0;color:var(--oro2);line-height:1.1}
+header button{background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(58,24,104,.08);margin-bottom:16px}
+h2{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 10px}
+input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px}
+.tile.cajita{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#fff4f8,#f3e8ff);border:1.5px solid #e7a9c8}.tile.cajita b{font-size:24px}.tile.cajita small{color:var(--tinta);font-size:13.5px}
+#v-cajita textarea{width:100%;min-height:150px;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px;resize:vertical}
+#v-cajita .tps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}#v-cajita .tps button{border:1.5px solid #d9cdee;background:#fff;color:var(--tinta);border-radius:20px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}#v-cajita .tps button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+#v-cajita .an{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;color:var(--gris);line-height:1.4}#v-cajita .an input{width:20px;height:20px;flex:none;margin-top:1px}#v-cajita .okc{background:var(--claro);border-radius:12px;padding:14px;margin-top:12px;color:var(--azul)}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
+.err{color:#c0392b;margin-top:10px;font-size:14px}
+.sec{scroll-margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;line-height:1.15;margin:24px 0 8px;color:var(--verde2)}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:14px;margin:8px 0;box-shadow:0 1px 6px rgba(58,24,104,.07);cursor:pointer;text-decoration:none;color:inherit}
+.it .ic{font-size:24px;width:34px;text-align:center}
+.it .t{flex:1;font-weight:700}
+.it .s{font-size:13px;color:var(--gris);font-weight:400}
+.media{margin:6px 0 12px}
+.media video,.media audio{width:100%;border-radius:12px}
+/* 4/12 (Mari): bienvenida al Imperio Mistico, arriba de todo, dorada y legible */
+.imperio{text-align:center;margin:4px 0 14px}
+.imperio small{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:4px;color:#b9a2f2;text-transform:uppercase}
+.imperio b{display:block;font-family:Cinzel,"Cormorant Garamond",serif;font-weight:700;font-size:clamp(22px,6.6vw,32px);letter-spacing:1.5px;line-height:1.2;margin-top:4px;background:linear-gradient(180deg,#fff6d8 0%,#f3dfa8 35%,#d8b46a 70%,#b8913f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(216,180,106,.45))}
+.imperio i{display:block;font-style:normal;color:#d8b46a;letter-spacing:8px;font-size:11px;margin-top:6px}
+/* 4/12 (Mari): ruleta, una sola vez por alumna */
+#rul .pc{max-width:380px}#rul .rw{position:relative;width:260px;height:260px;margin:6px auto 14px}
+#rul .rd{width:100%;height:100%;border-radius:50%;border:5px solid #d8b46a;box-shadow:0 0 30px rgba(216,180,106,.45);background:conic-gradient(#6a4bb8 0 45deg,#2b1d5c 45deg 90deg,#6a4bb8 90deg 135deg,#2b1d5c 135deg 180deg,#6a4bb8 180deg 225deg,#2b1d5c 225deg 270deg,#6a4bb8 270deg 315deg,#2b1d5c 315deg 360deg);transition:transform 4.6s cubic-bezier(.17,.67,.12,1);position:relative}
+#rul .rd span{position:absolute;left:50%;top:50%;width:110px;margin-left:-55px;text-align:center;font:600 12px Montserrat,sans-serif;color:#f3dfa8;transform-origin:50% 0}
+#rul .rf{position:absolute;top:-10px;left:50%;margin-left:-13px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #f3dfa8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
+#rul .rc{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(#f3dfa8,#d8b46a);box-shadow:0 0 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:22px}
+#premio{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:50;background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:#130e29;border:0;border-radius:999px;padding:10px 16px;font:600 13px Montserrat,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+/* 4/12 (Mari): pop-ups al azar, como mucho 1 por visita y no siempre */
+#pop{position:fixed;inset:0;z-index:9999;background:rgba(10,6,25,.62);display:flex;align-items:center;justify-content:center;padding:18px;animation:popIn .35s ease}
+#pop .pc{position:relative;max-width:360px;width:100%;border-radius:22px;padding:26px 20px 20px;text-align:center;color:#f8f2e7;background:radial-gradient(120% 80% at 50% 0%,#3a2780,#130e29 75%);border:1px solid rgba(216,180,106,.55);box-shadow:0 0 40px rgba(185,162,242,.35)}
+#pop .pi{font-size:38px;line-height:1}#pop h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;color:#f3dfa8;margin:10px 0 6px;line-height:1.15}
+#pop p{font-size:14px;line-height:1.5;margin:0 0 16px;color:#e9e1f7}#pop .pb{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:#130e29;font:600 15px Montserrat,sans-serif;cursor:pointer}
+#pop .px{position:absolute;top:8px;right:12px;background:none;border:0;color:#b9a2f2;font-size:24px;cursor:pointer}#pop .pl{display:block;margin-top:10px;font-size:12.5px;color:#b9a2f2;background:none;border:0;cursor:pointer;width:100%}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#app{position:fixed;inset:0;background:#fff;z-index:9;display:none;flex-direction:column}
+#app .bar{background:var(--azul);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+#app iframe{flex:1;border:0;width:100%}
+.hola{background:var(--claro);border-radius:12px;padding:14px;margin-bottom:6px}
+.ses{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 6px rgba(58,24,104,.09);border-top:4px solid var(--oro)}.ses h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;color:var(--azul)}.ses .d{font-size:14px;color:var(--gris);margin:6px 0 10px;line-height:1.45}.ses .pr{font-weight:700;color:var(--verde2);margin:4px 0 10px}.ses a{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:7px}.ses a.mp{background:#009ee3}.sesint{background:var(--claro);border-radius:12px;padding:14px;font-size:15px;line-height:1.5}
+.lock{background:#fff;border:2px dashed #d9cdee;border-radius:14px;padding:16px;margin:10px 0;position:relative}
+.lock .t{font-weight:700;opacity:.75;padding-right:78px}
+.lock .s{font-size:14px;color:var(--gris);margin:4px 0 10px}
+.lock .p{position:absolute;top:14px;right:14px;background:var(--oro);color:var(--azul);font-weight:700;font-size:13px;border-radius:20px;padding:3px 10px}
+.lock a{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 16px}
+.vista{display:none}.vista.on{display:block}
+body.dentro .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{display:flex;flex-direction:column;gap:3px;min-height:100px;background:#fff;border-radius:16px;padding:15px;text-decoration:none;color:var(--tinta);box-shadow:0 2px 10px rgba(43,29,92,.1);border:1px solid #e6dbf6}
+.tile .ic{font-size:27px;line-height:1.2}.tile b{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1;color:var(--azul)}.tile small{color:var(--gris);font-size:12.5px;line-height:1.35}
+.tile.gratis{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#fffaf0,var(--oro2));border:1.5px solid var(--oro)}
+.tile.gratis b{font-size:25px}.tile.gratis small{color:var(--tinta);font-size:14px}.tile.gratis em{font:700 12px Montserrat,sans-serif;background:var(--azul);color:#fff;border-radius:20px;padding:4px 10px;vertical-align:middle;white-space:nowrap}
+.tile.tienda{min-height:0;grid-column:1/-1;background:linear-gradient(135deg,var(--noche),var(--azul));border:1.5px solid var(--oro)}
+.tile.ancho{grid-column:1/-1;min-height:0}
+.tile.tienda b{color:var(--oro2);font-size:25px}
+/* 8/12 (Mari): quien compro algo suelto ve el Metodo BLOQUEADO con su link para desbloquear */
+.desbl{display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--noche),var(--verde));border:1.5px solid var(--oro);border-radius:16px;padding:16px;margin:12px 0}
+.desbl b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--oro2);line-height:1.15}
+.desbl small{display:block;font-size:14px;margin-top:6px;line-height:1.4}
+.desbl span{display:inline-block;margin-top:10px;background:var(--oro);color:var(--noche);font-weight:700;border-radius:20px;padding:7px 14px;font-size:14px}
+.tile.metodo{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,var(--noche2),var(--verde));border:1.5px dashed var(--oro)}
+.tile.metodo b{color:var(--oro2);font-size:24px}
+.tile.metodo small{color:#fff;font-size:14px}
+.it.bloq{opacity:.62;text-decoration:none;color:inherit}
+.it.bloq .s{color:var(--verde)}
+.ficha .pagar.met{font-size:17px;padding:16px;background:linear-gradient(135deg,var(--verde),var(--azul))}.tile.tienda small{color:#fff;font-size:14px}
+.tile:active,.prod:active{transform:scale(.985)}
+a:focus-visible,button:focus-visible,.it:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.volver{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:700;text-decoration:none}
+.vt{font-family:'Cormorant Garamond',serif;font-size:31px;line-height:1.1;margin:2px 0 6px;color:var(--azul)}
+.prod{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--oro);border-radius:14px;padding:13px;margin:9px 0;text-decoration:none;color:var(--tinta)}
+.prod .ic{font-size:25px;width:32px;text-align:center;flex:none}.prod .t{flex:1;min-width:0;font-weight:700;line-height:1.3}.prod .s{font-size:13px;font-weight:500;color:var(--gris);margin-top:2px}
+.prod .pp{flex:none;text-align:right;font-weight:700;font-size:14px;color:var(--azul);white-space:nowrap}.prod .pp span{display:inline-block;background:var(--oro);color:var(--noche);border-radius:20px;padding:4px 12px;margin-top:5px;font-size:13px}
+.ficha{background:#fff;border-radius:16px;padding:18px;border-top:4px solid var(--oro);box-shadow:0 2px 10px rgba(43,29,92,.1)}
+.ficha .precio{font-size:20px;font-weight:700;color:var(--azul);margin:8px 0 12px}.ficha img{width:100%;border-radius:12px;margin:14px 0 0;display:block}.ficha p{line-height:1.6;margin:16px 0 0}
+.ficha .pagar{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin-top:9px}.ficha .pagar.mp{background:#0072ad}
+.vidriera{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.vidriera a{flex:0 0 46%;scroll-snap-align:start;text-decoration:none;color:#fff;background:linear-gradient(160deg,#2b1d5c,#130e29);border:1.5px solid var(--oro);border-radius:16px;padding:6px 6px 10px;box-shadow:0 4px 16px rgba(19,14,41,.35)}.vidriera video{width:100%;aspect-ratio:9/16;border-radius:11px;display:block;background:#130e29}.vidriera b{display:block;font-size:13px;line-height:1.25;margin:8px 4px 3px}.vidriera span{display:block;font-size:12px;color:var(--oro2,#f0d48f);margin:0 4px;font-weight:700}
+.ficha .vid{width:100%;aspect-ratio:9/16;border-radius:14px;display:block;margin:6px 0 14px;background:#130e29;box-shadow:0 0 0 1.5px var(--oro)}
+.ficha .nota{font-size:13px;color:var(--gris);line-height:1.45;margin-top:10px}
+#nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--noche);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+body.dentro #nav{display:flex}
+#nav a{flex:1 1 0;min-width:0;max-width:124px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e6dbf6;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
+#nav a i{font-style:normal;font-size:20px;line-height:1.1}#nav a.on{background:var(--azul);color:#fff}#nav a.nt{background:var(--oro);color:var(--noche);font-weight:700}
+.vertodo{display:block;text-align:center;margin:8px 0 16px;padding:12px;border-radius:12px;background:var(--oro);color:var(--noche);font-weight:700;text-decoration:none}
+/* 13/12: contador del reto de manifestacion (termina 2/1/2027 23:59 AR) */
+#reto{margin:0 0 16px;padding:14px 12px 12px;border-radius:20px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#3a2a6e 0%,#1b1438 70%);border:1px solid rgba(216,180,106,.55);box-shadow:0 0 24px rgba(185,162,242,.25)}
+#reto small{display:block;font:600 11px Montserrat,sans-serif;letter-spacing:3px;color:#d8b46a;text-transform:uppercase}
+#reto h3{margin:4px 0 10px;font:700 clamp(18px,5vw,24px) "Cormorant Garamond",serif;color:#fff6d8}
+#reto .cr{display:flex;justify-content:center;gap:8px}
+#reto .cr div{min-width:56px;padding:8px 4px;border-radius:12px;background:rgba(255,246,216,.07);border:1px solid rgba(216,180,106,.35)}
+#reto .cr b{display:block;font:700 26px Cinzel,"Cormorant Garamond",serif;background:linear-gradient(180deg,#fff6d8,#d8b46a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#reto .cr span{font:500 10px Montserrat,sans-serif;color:#b9a2f2;letter-spacing:1px;text-transform:uppercase}
+#reto p{margin:10px 0 0;font:500 12px Montserrat,sans-serif;color:#e9e1ff}
+/* 1/12: cartel de novedades */
+#cartel{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:3px;margin:0 0 16px;animation:halo 3.2s ease-in-out infinite}
+#cartel:before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;background:conic-gradient(#d8b46a,#fff6d8,#b9a2f2,#6a4bb8,#d8b46a,#fff6d8,#b9a2f2,#6a4bb8,#d8b46a);animation:gira 9s linear infinite}
+.cie{position:relative;overflow:hidden;border-radius:19px;padding:17px 13px 13px;background:radial-gradient(circle at 88% 0,#7a52cf 0,transparent 42%),radial-gradient(circle at 0 100%,#4b2c93 0,transparent 45%),linear-gradient(160deg,#130e29,#2b1d5c)}
+.cie>*{position:relative}
+.cie .est{position:absolute;inset:0;pointer-events:none}.est i{position:absolute;font-style:normal;color:#fff3cf;text-shadow:0 0 9px #f3dfa8;animation:titila 2.6s ease-in-out infinite}
+.cie .fugaz{position:absolute;top:14px;left:-110px;width:100px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff6d8);transform:rotate(14deg);animation:fugaz 6s ease-in infinite;pointer-events:none}
+.cie h2{font-size:29px;line-height:1.05;text-align:center;margin:0 0 3px;color:#f3dfa8;background:linear-gradient(100deg,#f3dfa8 35%,#fff 50%,#f3dfa8 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:brilla 4.5s linear infinite}
+.cie .ab{text-align:center;color:#e6dbf6;font-size:13.5px;margin:0 0 10px}
+.cie .gr{display:flex;align-items:center;gap:8px;color:#f3dfa8;font-weight:700;font-size:13px;margin:11px 2px 6px}.cie .gr em{font:700 11.5px Montserrat,sans-serif;background:#f3dfa8;color:#130e29;border-radius:20px;padding:3px 10px}
+.nv{display:flex;align-items:center;gap:12px;min-height:86px;background:rgba(255,255,255,.1);border:1px solid rgba(243,223,168,.6);border-radius:15px;padding:9px 11px 9px 9px;margin:7px 0;color:#fff;text-decoration:none}
+.nv:active{transform:scale(.985)}.nv .fo{flex:none;width:68px;height:68px;border-radius:11px;object-fit:cover;box-shadow:0 0 16px rgba(243,223,168,.5)}
+.nv .pl{flex:none;width:52px;height:52px;margin:0 8px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:linear-gradient(135deg,#fff3cf,#d8b46a);color:#2b1d5c;font-size:20px;animation:onda 2.2s ease-out infinite}
+.nv .tx{flex:1;min-width:0}.nv b{display:block;font-size:15px;line-height:1.27}.nv small{display:block;color:#dccff5;font-size:12.5px;line-height:1.35;margin-top:3px}
+/* 2/12: item destacado del cartel, primero y mas grande */
+.nv.dest{min-height:112px;border:2px solid #f3dfa8;background:linear-gradient(135deg,rgba(243,223,168,.28),rgba(185,162,242,.22));box-shadow:0 0 22px rgba(243,223,168,.55)}.nv.dest b{font-size:18px}.nv.dest .pl{width:60px;height:60px;font-size:24px}
+.nv .va{display:block;font-size:12.5px;color:#f3dfa8;font-weight:700;margin-top:5px}
+.nv .nu{display:inline-block;background:#f3dfa8;color:#130e29;font-weight:700;font-size:10.5px;letter-spacing:.06em;border-radius:20px;padding:2px 8px;margin-bottom:4px}
+.nv.visto .nu,.nv.visto .pl{animation:none}.nv.visto .nu{background:none;color:#dccff5;padding:0;letter-spacing:0}
+.irt{display:block;text-align:center;background:linear-gradient(100deg,#d8b46a,#fff3cf,#d8b46a);color:#130e29;font-weight:700;font-size:16px;text-decoration:none;border-radius:13px;padding:14px;margin-top:11px}
+#cinta{display:none;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;margin:0 0 10px;border-radius:13px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#f3dfa8;background:linear-gradient(120deg,#130e29,#4b2c93);border:1.5px solid #d8b46a;animation:halo 3.2s ease-in-out infinite}#cinta.on{display:flex}
+.gancho{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;line-height:1.15;color:var(--azul);margin:0 0 8px}.ficha ul{padding:0;margin:14px 0 0;list-style:none}.ficha li{position:relative;padding-left:27px;margin:10px 0;line-height:1.45}.ficha li:before{content:"✨";position:absolute;left:0}
+.ficha p.sub{margin:0 0 4px}.gratisya{display:inline-block;background:var(--azul);color:#fff;font-weight:700;font-size:12px;border-radius:20px;padding:4px 11px;margin-bottom:10px}
+.oir{display:block;width:100%;border:0;border-radius:14px;padding:16px;margin-top:14px;background:linear-gradient(100deg,#d8b46a,#f3dfa8);color:var(--noche);font:700 17px Montserrat,sans-serif;cursor:pointer}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes halo{0%,100%{box-shadow:0 0 14px rgba(185,162,242,.55)}50%{box-shadow:0 0 30px rgba(216,180,106,.95)}}
+@keyframes titila{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}@keyframes brilla{from{background-position:120% 0}to{background-position:-130% 0}}
+@keyframes fugaz{0%,72%{transform:translateX(0) rotate(14deg);opacity:0}76%{opacity:1}100%{transform:translate(820px,200px) rotate(14deg);opacity:0}}
+@keyframes onda{0%{box-shadow:0 0 0 0 rgba(243,223,168,.75)}80%,100%{box-shadow:0 0 0 15px rgba(243,223,168,0)}}
+@media(prefers-reduced-motion:reduce){#cartel,#cartel *,#cartel:before,#cinta{animation:none!important}.est i{opacity:.8}.fugaz{display:none}}
+/* 1/12 (Mari): aula magica. Cielo suave de fondo, lo que se lee va en perla, y los destellos solo al tocar. */
+html{background:#130e29}body{background:transparent;color:var(--tinta);min-height:100vh}
+#cielo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#171033 0,#2a1d5f 48%,#4a3390 100%)}
+#cielo .aurora{position:absolute;width:150vmax;height:95vmax;left:-35vmax;top:-32vmax;background:radial-gradient(closest-side,rgba(150,112,236,.5),transparent);animation:aurora 34s ease-in-out infinite alternate}
+#cielo .aurora.b{left:auto;right:-65vmax;top:auto;bottom:-42vmax;background:radial-gradient(closest-side,rgba(216,180,106,.26),transparent);animation-duration:46s}
+#cielo .lej,#cielo .cer{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 118px 92px,#dccff5,transparent),radial-gradient(1.4px 1.4px at 176px 22px,#f3dfa8,transparent),radial-gradient(1px 1px at 64px 168px,#fff,transparent),radial-gradient(1px 1px at 208px 196px,#dccff5,transparent);background-size:240px 230px;opacity:.75}
+#cielo .cer{background-image:radial-gradient(1.8px 1.8px at 70px 60px,#fff6d8,transparent),radial-gradient(1.6px 1.6px at 290px 210px,#fff,transparent),radial-gradient(2px 2px at 180px 350px,#f3dfa8,transparent);background-size:380px 410px;animation:respira 7s ease-in-out infinite}
+header{background:linear-gradient(180deg,rgba(19,14,41,.96),rgba(43,29,92,.55));border-bottom:1px solid rgba(216,180,106,.5);padding:13px 16px;gap:12px}
+header .luna{flex:none;width:58px;height:58px;border-radius:50%;box-shadow:0 0 24px rgba(243,223,168,.5)}header .luna svg{display:block;width:100%;height:100%}
+header .tt{flex:1;min-width:0}header h1{font-size:25px}header .mh{display:block;font:600 10.5px Montserrat,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#dccff5;margin-bottom:3px}
+header .fase{font-size:12.5px;line-height:1.35;color:#eee6fb;margin-top:4px}header .fase b{color:var(--oro2);font-weight:600}
+header button{flex:none;border-color:rgba(243,223,168,.55)}
+.wrap{position:relative}
+.sv{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em;flex:none}.sv .ll{fill:currentColor;stroke:none}
+.sec,.vt{color:var(--oro2)}.vt .sv{margin-right:10px}.sec .sv{margin-right:8px}.volver{color:#e6dbf6}
+.vt:after{content:"✦  ☾  ✦";display:block;font:400 12px Montserrat,sans-serif;letter-spacing:.3em;color:var(--oro);margin-top:9px}
+.hola,.sesint{background:rgba(255,255,255,.09)!important;border:1px solid rgba(185,162,242,.45);color:#f6f1ff!important;border-radius:14px;line-height:1.45}.hola b{color:var(--oro2)}
+.pie{font-size:13px;color:#dccff5;line-height:1.5;text-align:center;margin-top:18px}#aula .err{color:#ffc9c0}
+.card,.it,.ses,.ficha,.prod{background:linear-gradient(160deg,#fffdf8,#f8f2e7)}
+.it{border:1px solid rgba(216,180,106,.65)}.it .ic{font-size:28px;color:#6a4bb8;display:grid;place-items:center;width:36px}
+.prod .ic{font-size:30px;color:#6a4bb8;display:grid;place-items:center;width:34px}
+.tile{position:relative;overflow:hidden;color:#f6f1ff;background:linear-gradient(155deg,rgba(116,83,196,.5),rgba(43,29,92,.72));border:1px solid rgba(216,180,106,.62);box-shadow:0 6px 18px rgba(10,6,28,.35);transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile:before{content:"";position:absolute;right:-70px;top:-70px;width:170px;height:170px;pointer-events:none;color:rgba(243,223,168,.42);background:radial-gradient(circle,transparent 47px,currentColor 48px,transparent 49.2px,transparent 61px,currentColor 62px,transparent 63.2px,transparent 79px,currentColor 80px,transparent 81px);opacity:.75}
+.tile .ic{font-size:36px;color:var(--oro2);filter:drop-shadow(0 0 7px rgba(243,223,168,.5))}.tile b{color:var(--oro2)}.tile small{color:#eee6fb}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);border-color:var(--oro2);box-shadow:0 8px 26px rgba(216,180,106,.3)}}
+.tile.gratis{background:linear-gradient(135deg,#fffaf0,#f3dfa8);border:1.5px solid #fff3cf}.tile.gratis .ic{color:#4b2c93;filter:none}.tile.gratis b{color:var(--azul)}.tile.gratis small{color:var(--tinta)}.tile.gratis:before{color:rgba(75,44,147,.3)}
+.tile.tienda{background:linear-gradient(135deg,#6a4bb8,#2b1d5c);border:1.5px solid var(--oro2)}
+.tile.tienda:after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(100deg,transparent,rgba(255,246,216,.34),transparent);transform:translateX(-130px) skewX(-18deg);animation:pasa 8s ease-in-out infinite}
+.vista.on{animation:aparece .5s ease-out}
+#nav{background:#130e29;border-top:1px solid rgba(216,180,106,.55)}#nav a i{font-size:23px;color:var(--oro2)}#nav a.nt i{color:var(--noche)}#nav a.on{background:#4b2c93}
+#login{border:1px solid var(--oro);box-shadow:0 0 34px rgba(185,162,242,.4);margin-top:26px}#login h2{color:var(--azul);font-size:28px}#login .btn{background:linear-gradient(100deg,#6a4bb8,#2b1d5c)}
+.chispa{position:fixed;z-index:20;pointer-events:none;color:#f3dfa8;text-shadow:0 0 8px #fff3cf,0 0 2px #a67c1e;line-height:1}
+@keyframes aurora{to{transform:translate(9vmax,6vmax) scale(1.08)}}@keyframes respira{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes pasa{0%,65%{transform:translateX(-130px) skewX(-18deg)}100%{transform:translateX(760px) skewX(-18deg)}}@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cielo *,.tile:after,.vista.on{animation:none!important}.tile:after{display:none}}
+</style>
+</head>
+<body>
+<div id="cielo" aria-hidden="true"><div class="aurora"></div><div class="aurora b"></div><div class="lej"></div><div class="cer"></div></div>
+<header><span class="luna" id="luna" aria-hidden="true"></span><div class="tt"><span class="mh">Método Holístico Integral</span><h1>Tu aula</h1><div class="fase" id="fase"></div></div><button id="salir" style="display:none" onclick="salir()">Salir</button></header>
+<div class="wrap">
+ <div class="card" id="login">
+  <h2>Entrá con tu mail</h2>
+  <p>Usá el mismo mail con el que compraste.</p>
+  <input id="mail" type="email" placeholder="tu@mail.com" autocomplete="email">
+  <button class="btn" onclick="entrar()">Entrar</button>
+  <div class="err" id="err"></div>
+ </div>
+ <a id="cinta" href="#inicio"></a>
+ <div id="aula"></div>
+</div>
+<nav id="nav" aria-label="Menú del aula"><a href="#inicio" data-v="inicio"><i data-sv="inicio"></i>Menú</a><a href="#clases" data-v="clases"><i data-sv="clases"></i>Clases</a><a href="#apps" data-v="apps"><i data-sv="apps"></i>Apps</a><a href="#gratis" data-v="gratis"><i data-sv="gratis"></i>Gratis</a><a href="#tienda" data-v="tienda" class="nt"><i data-sv="tienda"></i>Tienda</a><a href="#sesiones" data-v="sesiones"><i data-sv="sesiones"></i>Sesiones</a></nav>
+<div id="app"><div class="bar"><b id="appTit"></b><button onclick="cerrarApp()" style="background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px">Volver al aula</button></div><iframe id="appFrame"></iframe></div>
+<script>
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const enc=new TextEncoder();
+let DATOS=null,FALLO=false;
+async function aes(keyHex,ivHex,buf){const k=await crypto.subtle.importKey("raw",hex(keyHex),"AES-CBC",false,["decrypt"]);return crypto.subtle.decrypt({name:"AES-CBC",iv:hex(ivHex)},k,buf)}
+async function bajar(ruta){const r=await fetch(ruta+(ruta.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});/* 4/12: el CDN mezclaba datos.json y n-*.bin de publicaciones distintas */if(!r.ok)throw new Error(ruta);return r.arrayBuffer()}
+const REG="https://script.google.com/macros/s/AKfycbxTUhFcG8-E1N6R5CV5rZnP1bVrb6BoUUhqZgcH_2t9axYM0H7soJaRiqfqFTcLU6Wfug/exec";let MAIL="";const ITEMS=[];
+function reg(accion,it){try{fetch(REG,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({mail:MAIL,accion,sec:(it&&it.sec)||"",titulo:(it&&it.titulo)||"",tipo:(it&&it.tipo)||""})})}catch(e){}}
+async function entrar(guardado,intento){
+  const m=(guardado||document.getElementById("mail").value).trim().toLowerCase();const e=document.getElementById("err");e.textContent="";
+  if(!m.includes("@")){e.textContent="Escribí tu mail.";return}
+  try{
+    DATOS=DATOS||JSON.parse(new TextDecoder().decode(await bajar("datos.json")));
+    const id=toHex(await crypto.subtle.digest("SHA-256",enc.encode(DATOS.sal+m)));
+    const env=DATOS.a[id];
+    if(!env){e.textContent="No encontramos ese mail entre los mails de compra. Revisá que sea el mismo de la compra o escribinos al grupo.";localStorage.removeItem("aula_mail");return}
+    const base=await crypto.subtle.importKey("raw",enc.encode(m),"PBKDF2",false,["deriveBits"]);
+    const niveles=[];const tengo=new Set();
+    for(const n of ["base",...Object.keys(env).filter(x=>x!=="base")]){ // 1/12: abre TODO lo comprado (antes solo base, nivel2 y kit)
+      if(!env[n])continue;
+      const der=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(DATOS.sal+n),iterations:DATOS.iter},base,256));
+      const w=hex(env[n].w);const k=toHex(w.map((x,i)=>x^der[i]));
+      try{const niv=JSON.parse(new TextDecoder().decode(await aes(k,env[n].iv,await bajar("n-"+n+".bin"))));niv.id=n;niveles.push(niv);tengo.add(n)}catch(x){if(n==="base")throw x;tengo.add(n);FALLO=true;console.error(n,x)}
+    }
+    localStorage.setItem("aula_mail",m);MAIL=m;reg("entro al aula");mostrar(niveles,tengo);if(window.bvMostrar)bvMostrar();
+  }catch(x){console.error(x);if((intento||0)<3){DATOS=null;FALLO=false;e.textContent="Abriendo tu aula…";await new Promise(r=>setTimeout(r,1500));return entrar(guardado||document.getElementById("mail").value,(intento||0)+1)}e.textContent="No pudimos abrir el aula. Probá de nuevo en un rato."}
+}
+// Iconos dorados propios (trazo fino)
+const E4=(x,y,r)=>`<path class="ll" d="M${x} ${y-r}q${r*.18} ${r*.82} ${r} ${r}q${-r*.82} ${r*.18} ${-r} ${r}q${-r*.18} ${-r*.82} ${-r} ${-r}q${r*.82} ${-r*.18} ${r} ${-r}z"/>`;
+const TRAZO={
+ inicio:'<path d="M4 20V11a8 8 0 0 1 16 0v9M2.5 20h19M9 20v-5a3 3 0 0 1 6 0v5"/>'+E4(12,8,2.4),
+ empeza:'<path d="M15.5 3.5a8.8 8.8 0 1 0 5 12.6A7.6 7.6 0 0 1 15.5 3.5z"/>'+E4(18.5,7.5,2.4),
+ formacion:'<path d="M12 20c-2.4-1.8-5.600-2.300-9-2V7c3.400-.3 6.600.2 9 2 2.400-1.800 5.600-2.300 9-2v11c-3.400-.3-6.600.2-9 2zM12 9v11"/>'+E4(12,4.2,2.6),
+ clases:'<circle cx="12" cy="10" r="7.200"/><path d="M7.500 16.500 6 20.500h12l-1.500-4"/>'+E4(12,10,3.6),
+ apps:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.600"/><path d="M10.700 18.700h2.600"/>'+E4(12,10,3.4),
+ gratis:'<path d="M4 11.500h16V21H4zM3 7.500h18v4H3zM12 7.500V21M12 7.500C9.500 7.500 7.500 6.500 7.500 4.800 7.500 2.500 11 2.700 12 7.500c1-4.800 4.500-5 4.500-2.700 0 1.700-2 2.700-4.500 2.700z"/>',
+ tienda:'<path d="M5 8.500h14l1 12.500H4zM8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/>'+E4(12,14.8,3.2),
+ sesiones:'<path d="M2 12.500c3-5 6.300-7 10-7s7 2 10 7c-3 4.500-6.300 6.500-10 6.500s-7-2-10-6.500z"/><circle cx="12" cy="12.300" r="3.600"/><path d="M12 2.800V1.300M6.500 4 5.700 2.700M17.500 4l.8-1.300"/>'+E4(12,12.3,2),
+ compras:'<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18M9 9.500 12 21l3-11.500M9 9.500 12 4l3 5.500"/>',
+ mas:E4(10,13,7.5)+E4(18.5,5.5,3.4)+E4(19,18.5,2.4),
+ consultantes:'<circle cx="8" cy="8" r="4.800"/><path d="m11.500 11.500 9 9M17 17l2.500-2.500M14.300 14.300l1.700-1.700"/>'+E4(8,8,2.2),
+ pendulo:'<circle cx="12" cy="3" r="1.200"/><path d="M12 4.200v7.300M9.800 11.500h4.400l.8 4.500-3 5.500-3-5.500zM3.500 17c1 2 2.500 3.300 4.500 4M20.500 17c-1 2-2.500 3.300-4.500 4"/>',
+ audio:'<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5.500A1.500 1.500 0 0 1 4 18.500zM20 14h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z"/>',
+ video:'<circle cx="12" cy="12" r="9"/><path class="ll" d="m10 8 6.200 4-6.200 4z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/>'};
+TRAZO.pdf=TRAZO.formacion;TRAZO.app=TRAZO.apps;TRAZO.otros=TRAZO.mas;
+const sv=k=>TRAZO[k]?`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${TRAZO[k]}</svg>`:"";
+document.querySelectorAll("[data-sv]").forEach(e=>e.innerHTML=sv(e.dataset.sv));
+const ICON={pdf:sv("pdf"),video:sv("video"),audio:sv("audio"),app:sv("app"),link:sv("link"),clases:sv("video")};
+// La luna REAL de hoy (elongacion Luna-Sol, formula de Meeus resumida)
+function elongLuna(t){const r=Math.PI/180,s=x=>Math.sin(x*r),d=t/864e5-10957.5,D=297.8502+12.19074912*d,M=357.5291+.98560028*d,P=134.9634+13.06499295*d;
+  return ((D+6.289*s(P)-2.1*s(M)+1.274*s(2*D-P)+.658*s(2*D)+.214*s(2*P)+.11*s(D))%360+360)%360}
+function faseLuna(e){const F=[["Luna nueva","Sembrá una intención."],["Luna creciente","Dale fuerza a lo que empezaste."],["Cuarto creciente","Elegí y avanzá."],["Gibosa creciente","Ajustá los detalles y confiá."],["Luna llena","Mirá todo lo que floreció."],["Gibosa menguante","Compartí lo que aprendiste."],["Cuarto menguante","Soltá lo que ya no va con vos."],["Luna menguante","Descansá y hacé lugar a lo nuevo."]];
+  const q=Math.round(e/90)%4,dif=Math.abs(((e-q*90+540)%360)-180);return dif<=12?F[q*2]:F[Math.floor(e/90)*2+1]}
+(function(){
+  const e=elongLuna(Date.now()),f=faseLuna(e),cre=e<180,k=Math.cos(e*Math.PI/180),R=27,rx=Math.abs(k)*R;
+  let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(x){}
+  const sur=/Argentina|Buenos_Aires|Cordoba|Mendoza|Santiago|Punta_Arenas|Montevideo|Asuncion|La_Paz|Lima|Sao_Paulo|Australia|Johannesburg|Auckland/.test(z);
+  // borde iluminado (derecha si crece, vista desde el norte) + terminador; en el sur se ve al reves
+  const p=`M30 3A27 27 0 0 1 30 57A${rx} ${R} 0 0 ${k>0?0:1} 30 3z`,giro=(cre?1:-1)*(sur?-1:1);
+  document.getElementById("luna").innerHTML=`<svg viewBox="0 0 60 60"><defs><radialGradient id="lg" cx=".45" cy=".4"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#ecd9a4"/></radialGradient></defs><circle cx="30" cy="30" r="27" fill="#3a2a73" stroke="#d8b46a" stroke-width=".8"/><g transform="translate(30 0) scale(${giro} 1) translate(-30 0)"><path d="${p}" fill="url(#lg)"/></g><g fill="#8d6b2c" opacity=".16"><circle cx="20" cy="20" r="5"/><circle cx="38" cy="17" r="3"/><circle cx="41" cy="32" r="6"/><circle cx="25" cy="41" r="4"/><circle cx="33" cy="47" r="2.5"/><circle cx="14" cy="32" r="2.5"/></g></svg>`;
+  document.getElementById("fase").innerHTML=`<b>${f[0]}</b> · ${f[1]}`;
+})();
+// Destellos: solo donde se toca
+addEventListener("click",ev=>{
+  if(!ev.target.closest||!ev.target.closest("a,button,.it")||matchMedia("(prefers-reduced-motion:reduce)").matches||!Element.prototype.animate)return;
+  if(!ev.clientX&&!ev.clientY)return;
+  for(let i=0;i<9;i++){const c=document.createElement("span"),a=i/9*6.283+Math.random()*.5,d=28+Math.random()*38;c.className="chispa";c.setAttribute("aria-hidden","true");c.textContent="✦";
+    c.style.cssText=`left:${ev.clientX-6}px;top:${ev.clientY-6}px;font-size:${9+Math.random()*9}px`;document.body.appendChild(c);
+    c.animate([{transform:"scale(.3)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.1) rotate(90deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*d*1.25}px,${Math.sin(a)*d*1.25+12}px) scale(0) rotate(160deg)`,opacity:0}],{duration:750,easing:"ease-out"}).onfinish=()=>c.remove()}
+},true);
+// 1/12: menu + vistas. Cada seccion de la base cae en UNA vista; lo que no coincide va a "mas" (nada se pierde).
+const VISTAS=[
+ ["empeza","🌙","Empezá acá","Bienvenida y grupo",/^Empez/],
+ ["formacion","📘","La formación","Tu curso, bonus y certificado",/formaci[oó]n|bonus/i],
+ ["clases","▶️","Clases","Lenormand y radiestesia",/Clases de/i],
+ ["apps","📱","Apps","Tus apps para atender",/Tu app|Dise[nñ]o Humano|N[uú]mero de Vida|Desaf[ií]o/i],
+ ["pendulo","🔮","Material exclusivo de Péndulo Hebreo","Etiquetas y protocolos canalizados que solo están acá",/^Protocolos de p[eé]ndulo|^Bi[oó]metros|Larva/i], // 6/12 Mari: todo lo de pendulo junto y facil de encontrar
+ ["gratis","🎁","Prácticas y material","Audios de Mari, prácticas y láminas para imprimir",/Audios|Pr[aá]cticas|gratuito|Regalito/i], // 1/12 Mari: sin NADA pago adentro
+ ["sesiones","💜","Sesiones con Mari","Reservá la tuya",/Reserv[aá]/i],
+ ["mas","✨","Más material","Más contenido para vos",/./]];
+const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultantes","Para conseguir consultantes"],["pendulo","Material exclusivo de Péndulo Hebreo"],["otros","Más opciones"]];
+const CRUCE={apps:"apps",formacion:"formacion",pendulo:"pendulo"};const PEND=VISTAS.find(v=>v[0]==="pendulo")[4]; // nunca en "gratis"
+const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
+function mostrar(niveles,tengo){
+  PNIV=niveles;PTEN=tengo;clearTimeout(POPT);POPT=setTimeout(popup,22000);try{localStorage.setItem('aula_visitas',(+localStorage.getItem('aula_visitas')||0)+1)}catch(e){};premioBoton();
+  document.getElementById("login").style.display="none";document.getElementById("salir").style.display="";document.body.classList.add("dentro");
+  const R=document.getElementById("aula");R.innerHTML="";
+  const bloq=Object.entries(DATOS.vitrina||{}).filter(([n])=>!tengo.has(n));
+  const fila=([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${sv(catDe(v))}</span><span class="t">${v.titulo.split(" · ")[0]}<div class="s">${v.corto||""}</div></span><span class="pp">${v.precio}<br><span>Ver</span></span></a>`;
+  const nueva=(id,tit,volver="inicio",vt="Menú")=>{const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;R.appendChild(s);return s};
+  const grupos={};const mias=[];
+  niveles.forEach(n=>{
+    if(n.id!=="base"){const pe=n.items.filter(it=>PEND.test(it.sec||"")),re=n.items.filter(it=>!PEND.test(it.sec||""));if(pe.length)(grupos.pendulo=grupos.pendulo||[]).push([n.titulo,pe]);if(re.length)mias.push([n.titulo,re]);return}
+    const porSec={};n.items.forEach(it=>{(porSec[it.sec]=porSec[it.sec]||[]).push(it)});
+    for(const [sec,items] of Object.entries(porSec)){const v=VISTAS.find(v=>v[4].test(sec))[0];(grupos[v]=grupos[v]||[]).push([sec,items])}
+  });
+  if(!grupos.pendulo&&bloq.some(([,p])=>catDe(p)==="pendulo"))grupos.pendulo=[]; // la seccion se ve aunque todavia no tenga ninguno
+  const ini=nueva("inicio");
+  const mosaico=(id,ic,tit,sub,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${sv(id)||ic}</span><b>${tit}</b><small>${sub}</small></a>`;
+  const cuadro=v=>mosaico(v[0],v[1],v[2],v[3]),hay=VISTAS.filter(v=>grupos[v[0]]);
+  const ancho=l=>l.map((x,i)=>i===l.length-1&&l.length%2?x.replace('class="tile ','class="tile ancho'):x).join("");
+  const M=DATOS.metodo,sinM=!!(M&&M.secs&&!tengo.has("base"));
+  const cuadros=(sinM?[mosaico("metodo","🔒","La formación completa","Bloqueada · tocá para ver cómo desbloquearla","metodo")]:[]).concat(mias.length?[mosaico("compras","💎","Tus compras","Todo lo que sumaste")]:[]).concat(hay.filter(v=>v[0]!=="gratis"&&v[0]!=="sesiones").map(cuadro));
+  const gratis=hay.filter(v=>v[0]==="gratis").map(v=>mosaico(v[0],v[1],v[2]+' <em>GRATIS</em>',v[3],"gratis")).join("");
+  const tienda=bloq.length?mosaico("tienda","🛍️","Tienda",bloq.some(([n])=>n==="redes")?"App de contenido para tus redes, protocolos de péndulo y más":"Apps, protocolos y más para sumar a tu formación","tienda"):"";
+  ini.innerHTML=`<div class="imperio"><small>Bienvenid@ al</small><b>Imperio Místico</b><i>✦ ✦ ✦</i></div>`+retoHTML()+(bloq.some(([,v])=>v.video)?`<div class="sec">✨ Sumá a tu formación · mirá por dentro</div><div class="vidriera">${bloq.filter(([,v])=>v.video).map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div><a class="vertodo" href="#tienda">Ver toda la Tienda →</a>`:"")+cartel(niveles,tengo)+`<div class="hola"><b>Te damos la bienvenida a tu aula 💜</b><br>Tocá lo que quieras abrir.</div>`+(sinM?`<a class="desbl" href="#metodo"><b>🔒 La formación completa del Método Holístico Integral está bloqueada</b><small>Los 8 módulos, las clases en video, las apps para atender, los audios de Mari y todos los bonus.</small><span>Ver cómo desbloquearla ›</span></a>`:"")+(FALLO?`<div class="err">Una de tus compras no cargó. Volvé a entrar en un rato; si sigue igual, escribinos al grupo.</div>`:"")+`<div class="menu">`+
+    ancho(cuadros)+gratis+tienda+ancho(hay.filter(v=>v[0]==="sesiones").map(cuadro))+mosaico("cajita","💌","Tu cajita para Mari","Sugerencias, experiencias, dudas, confesiones o cómo te sentís. La leo yo 💜","cajita")+
+    `</div><div class="pie">Guardá esta página en tu celular para volver cuando quieras. Registramos qué abrís en el aula para acompañarte mejor en tu formación.</div>`;
+  cajita(nueva("cajita","💌 Tu cajita para Mari"));
+  if(mias.length){const s=nueva("compras",sv("compras")+"Tus compras");mias.forEach(([tit,items])=>pintar(s,tit,items))}
+  VISTAS.forEach(v=>{if(!grupos[v[0]])return;const s=nueva(v[0],(sv(v[0])||v[1]+" ")+v[2]+(v[0]==="gratis"?" gratis":""));
+    if(v[0]==="apps"){const ap=[];niveles.forEach(n=>{if(n.id!=="base")n.items.filter(it=>it.tipo==="app"||it.tipo==="link").forEach(it=>ap.push(it))});if(ap.length)pintar(s,sv("compras")+"Tus apps sumadas",ap)}
+    if(v[0]==="gratis"){s.insertAdjacentHTML("beforeend",`<div class="hola"><b>Todo lo de esta sección es gratis para vos 💜</b><br>Ya está incluido, no tenés que pagar nada.</div>`);grupos.gratis.sort((a,b)=>/Pr[aá]cticas/.test(b[0])-/Pr[aá]cticas/.test(a[0]))}
+    grupos[v[0]].forEach(([sec,items])=>pintar(s,sec,items));
+    const x=bloq.filter(([,p])=>CRUCE[v[0]]&&catDe(p)===CRUCE[v[0]]);
+    if(x.length)s.insertAdjacentHTML("beforeend",`<div class="sec">${sv("tienda")}Para sumar</div>`+x.map(fila).join(""));
+  });
+  if(sinM){const s=nueva("metodo","🔒 La formación completa"),cta=`<a class="pagar met" data-l="metodo" href="${M.link}" target="_blank">🔓 Desbloquear la formación completa</a>`;
+    s.insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">Todo esto está en tu aula, bloqueado</div><p class="sub">Se desbloquea al sumarte al <b>Método Holístico Integral</b>: la formación completa para atender con péndulo hebreo, con todo lo que ves acá abajo.</p>${cta}<div class="nota">Comprá con el mismo mail de tu aula y se te desbloquea todo acá, en minutos. Lo que ya compraste sigue siendo tuyo.</div></div>`);
+    M.secs.forEach(([sec,l])=>s.insertAdjacentHTML("beforeend",`<div class="sec">${sec}</div>`+l.map(([t,x])=>`<a class="it bloq" data-l="metodo" href="${M.link}" target="_blank"><span class="ic">🔒</span><span class="t">${x}<div class="s">Bloqueado · se desbloquea con el Método</div></span></a>`).join("")));
+    s.insertAdjacentHTML("beforeend",`<div class="ficha" style="margin-top:18px">${cta}</div>`)}
+  const ti=nueva("tienda",sv("tienda")+"Tienda");
+  if(sinM)ti.insertAdjacentHTML("beforeend",`<a class="desbl" href="#metodo"><b>🔒 La formación completa</b><small>Desbloqueá el Método Holístico Integral entero en tu aula.</small><span>Ver qué incluye ›</span></a>`);
+  if(!bloq.length)ti.insertAdjacentHTML("beforeend",`<div class="hola">¡Ya tenés todo! Lo encontrás en Tus compras 💜</div>`);
+  // 3/12: vidriera "Mirá por dentro" arriba de la Tienda (Mari no veía los videos: estaban solo dentro de cada producto)
+  const conV=bloq.filter(([,v])=>v.video);
+  if(conV.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">✨ Mirá por dentro</div><div class="vidriera">${conV.map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div>`);
+  CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${sv(id)}${tit}</div>`+x.map(fila).join(""))});
+  bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha">${v.gancho?`<div class="gancho">${v.gancho}</div>`:""}${v.sub?`<p class="sub">${v.sub}</p>`:""}${v.video?`<video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto" aria-label="Así es por dentro"></video>`:""}<div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}${v.puntos?`<ul>${v.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<p>${v.desc}</p></div>`)});
+  // 1/12: cada audio con "id" tiene su pagina propia (aula/#oir-ID), para el cartel y el mail
+  (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f&&it.tipo!=="pdf").forEach(it=>{
+    const s=nueva("oir-"+it.id,it.titulo.replace(/ \(\d+ min\)$/,""),"gratis","Gratis"),f=document.createElement("div");f.className="ficha";
+    f.innerHTML=`<span class="gratisya">GRATIS · ya es tuyo</span><div class="gancho">${it.gancho||""}</div>${it.min?`<div>🎧 ${it.min} minutos con Mari</div>`:""}<button class="oir"><span class="s">▶ Escuchar ahora</span></button><div class="media"></div><div class="nota" hidden>Si no arranca solo, tocá ▶. Podés seguir recorriendo el aula mientras escuchás 💜</div>${it.puntos?`<ul>${it.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}`;
+    const b=f.querySelector(".oir"),z=f.querySelector(".media");
+    b.onclick=async()=>{if(b.disabled)return;b.disabled=true;await abrir(it,b,z);if(z.firstChild){b.hidden=true;b.style.display="none";f.querySelector(".nota").hidden=false}else b.disabled=false};
+    s.appendChild(f);
+  });
+  // 4/12: cada regalo para imprimir con "id" tiene su pagina propia (aula/#regalo-ID), para el cartel, el mail y el grupo
+  (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f&&it.tipo==="pdf").forEach(it=>{
+    const s=nueva("regalo-"+it.id,"🎁 "+it.titulo.split(" · ")[0],"gratis","Gratis"),f=document.createElement("div");f.className="ficha";
+    f.innerHTML=`<span class="gratisya">GRATIS · ya es tuyo</span><div class="gancho">${it.gancho||""}</div><button class="oir"><span class="s">📥 Descargar para imprimir</span></button><div class="media"></div>${it.puntos?`<ul>${it.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<div class="nota">Siempre lo vas a encontrar en el menú del aula → 🎁 Prácticas y material GRATIS → ${it.sec}.</div>`;
+    const b=f.querySelector(".oir");b.onclick=()=>abrir(it,b,f.querySelector(".media"));
+    s.appendChild(f);
+  });
+  TENGO=tengo;ir();
+}
+// 13/12 (Mari): contador del reto de manifestacion
+const RETO_FIN=new Date("2027-01-02T23:59:59-03:00");
+function retoHTML(){return Date.now()<RETO_FIN?`<section id="reto" aria-label="Reto de manifestación"><small>✦ Reto de Manifestación ✦</small><h3>Lo que pedís ya viene en camino</h3><div class="cr"><div><b id="rd">-</b><span>días</span></div><div><b id="rh">-</b><span>horas</span></div><div><b id="rm">-</b><span>min</span></div><div><b id="rs">-</b><span>seg</span></div></div><p>Seguí tu práctica de hoy ✨</p></section>`:""}
+setInterval(()=>{const e=document.getElementById("reto");if(!e)return;let t=Math.max(0,RETO_FIN-Date.now())/1000;if(!t){e.remove();return}const f=(id,v)=>{const x=document.getElementById(id);if(x)x.textContent=v};f("rd",Math.floor(t/86400));f("rh",Math.floor(t%86400/3600));f("rm",Math.floor(t%3600/60));f("rs",Math.floor(t%60))},1000);
+// 1/12 (Mari): cartel de novedades, lo primero del aula. Se carga en novedades.json -> "cartel".
+let CARTEL=null,AUTO="";
+const vistos=()=>{try{return JSON.parse(localStorage.getItem("aula_nov")||"{}")}catch(e){return {}}};
+const yaVio=x=>(vistos()[CARTEL.clave]||[]).includes(x);
+function marcar(x){if(yaVio(x))return;try{localStorage.setItem("aula_nov",JSON.stringify({[CARTEL.clave]:[...(vistos()[CARTEL.clave]||[]),x]}))}catch(e){}}
+const hashDe=x=>x.tipo==="clase"?"clase-"+x.id:x.tipo==="audio"?"oir-"+x.id:x.tipo==="regalo"?"regalo-"+x.id:x.id;
+const tituloCartel=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"})<=CARTEL.hasta?"Novedades de la semana":"Lo último en tu aula";
+function cartel(niveles,tengo){
+  const base=niveles.find(n=>n.id==="base");CARTEL=base&&base.cartel&&(base.cartel.items||[]).length?base.cartel:null;
+  if(!CARTEL)return "";
+  const V=DATOS.vitrina||{},et=x=>`<span class="nu">${yaVio(hashDe(x))?"✓ Ya lo viste":"NUEVO"}</span>`;
+  const tarj=x=>{
+    const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
+    if(x.tipo==="clase")return tengo.has("base")?`<a class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" target="_blank" href="https://www.youtube.com/watch?v=${x.id}"><span class="pl" aria-hidden="true">🎬</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Ver la clase ahora ›</span></span></a>`:"";
+    if(x.tipo==="audio"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">▶</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Escuchar ahora · ${it.min} min ›</span></span></a>`:""}
+    if(x.tipo==="regalo"){const it=base.items.find(i=>i.id===x.id);return it?`<a ${cl}><span class="pl" aria-hidden="true">🎁</span><span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">Descargar gratis ›</span></span></a>`:""}
+    const v=V[x.id];if(!v)return "";
+    return `<a ${cl}>${v.img?`<img class="fo" src="${v.img}" alt="">`:`<span class="pl">${v.ic||"✨"}</span>`}<span class="tx">${et(x)}<b>${x.tit}</b><small>${x.sub}</small><span class="va">${tengo.has(x.id)?"Ya es tuyo 💜 Abrir ›":`Descubrilo · ${v.precio}${v.precio2?" / "+v.precio2:""}&nbsp;›`}</span></span></a>`};
+  const de=t=>CARTEL.items.filter(x=>x.tipo===t&&!x.destacado).map(tarj).join(""),c=de("clase"),p=de("producto"),a=de("audio"),r=de("regalo"),dst=CARTEL.items.filter(x=>x.destacado).map(x=>`<div class="gr">🎧 Audio nuevo de Mari <em>GRATIS</em></div>`+tarj(x).replace('class="nv','class="nv dest')).join("");
+  const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
+  return `<section id="cartel" aria-label="Novedades"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tocá la que te llame 💜</div>${c?`<div class="gr">🎬 Clase nueva de Mari</div>${c}`:""}${dst}${r?`<div class="gr">🎁 Regalo para imprimir <em>GRATIS</em></div>${r}`:""}${p?`<div class="gr">🔮 Para sumar a tu formación</div>${p}`:""}${a?`<div class="gr">🎧 Audios de Mari <em>GRATIS</em></div>${a}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Ver toda la Tienda</a>`:""}</div></section>`;
+}
+// un solo audio o video a la vez: si empieza otro, el anterior se pausa
+document.addEventListener("play",e=>document.querySelectorAll("audio,video:not(.vid)").forEach(m=>{if(m!==e.target&&!e.target.classList.contains("vid"))m.pause()}),true);
+document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(!a)return;
+  const h=a.dataset.nov,x=CARTEL.items.find(x=>hashDe(x)===h);reg("toco una novedad",{sec:"Cartel",titulo:x.tit,tipo:x.tipo});if(x.tipo==="clase"){marcar(h);a.classList.add("visto")}if(x.tipo==="audio")AUTO=h});
+let TENGO=new Set(),ULT="";
+// 15/12 (pedido de Mari): cajita para sugerencias, experiencias, dudas, confesiones y cómo se sienten. Va a la planilla "Cajita del aula MHI" + mail a soporteibooks (cajita.gs, cajita.json)
+const CAJ={url:"https://script.google.com/macros/s/AKfycbwpihLpd0plysSZIf1Jkf15BDEPZv8cz5JsX23jHSAzkSB74lYp-Arnyn7wife9HZUkPQ/exec",clave:"bee72496-b1d4-4867-8432-6fb49d308537"},TIPOS_CAJ=["Una sugerencia","Una experiencia","Una duda","Una confesión","Cómo me siento","Otra cosa"];
+function cajita(s){
+  s.insertAdjacentHTML("beforeend",`<div class="hola">Este espacio es para vos. Contame lo que quieras: una idea para mejorar el aula, algo que te pasó practicando, una duda, algo que te cuesta o cómo te estás sintiendo. Lo leo yo, personalmente, y me ayuda a darte cada vez más. 💜<br><i>— Mari</i></div><form class="card" id="cjf"><b>¿Qué me querés contar?</b><div class="tps" role="group" aria-label="Qué me querés contar">${TIPOS_CAJ.map((t,i)=>`<button type="button" aria-pressed="${i?"false":"true"}">${t}</button>`).join("")}</div><label for="cjt" style="display:block;margin-bottom:6px">Escribilo con tus palabras</label><textarea id="cjt" maxlength="3000" placeholder="Te leo…"></textarea><label class="an"><input type="checkbox" id="cja"><span>Enviarlo anónimo. Así no sé de quién es, por eso no te puedo responder.</span></label><button class="btn" type="submit">Enviar a Mari 💌</button><div id="cjm" role="status"></div></form>`);
+  const f=s.querySelector("#cjf"),bs=[...f.querySelectorAll(".tps button")];
+  bs.forEach(b=>b.onclick=()=>bs.forEach(x=>x.setAttribute("aria-pressed",x===b)));
+  f.onsubmit=async e=>{e.preventDefault();const t=f.querySelector("#cjt"),b=f.querySelector(".btn"),m=f.querySelector("#cjm"),v=t.value.trim(),an=f.querySelector("#cja").checked;m.className="err";
+    if(v.length<3){m.textContent="Escribí un poquito más 💜";return}
+    b.disabled=true;b.textContent="Enviando…";m.textContent="";
+    try{const fi=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cajita"+MAIL)))].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32);
+      const r=await fetch(CAJ.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({clave:CAJ.clave,tipo:bs.find(x=>x.getAttribute("aria-pressed")==="true").textContent,texto:v,anonimo:an,mail:an?"":MAIL,ficha:fi})});const j=await r.json();if(!j.ok)throw new Error(j.error||"?");
+      t.value="";m.className="okc";m.innerHTML=an?"¡Gracias por confiarme esto! 💜 Ya me llegó.":"¡Gracias por confiarme esto! 💜 Ya me llegó y lo leo yo. Si hace falta, te respondo a tu mail.";reg("cajita",{sec:"Cajita",titulo:"Mensaje enviado",tipo:"cajita"})}
+    catch(x){console.error(x);m.textContent=x.message==="limite"?"Por hoy ya me mandaste varios mensajes 💜 Escribime de nuevo mañana.":"No se pudo enviar. Tu texto sigue ahí: probá de nuevo en un ratito."}
+    b.disabled=false;b.textContent="Enviar a Mari 💌"};
+}
+function ir(){
+  if(!document.body.classList.contains("dentro"))return;
+  cerrarApp();
+  let id=location.hash.slice(1)||"inicio";
+  if(!document.getElementById("v-"+id))id=TENGO.has(id)&&document.getElementById("v-compras")?"compras":"inicio";
+  document.querySelectorAll(".vista").forEach(s=>s.classList.toggle("on",s.id==="v-"+id));
+  // 3/12: videos "Mirá por dentro" de la Tienda: arranca el de la vista abierta, los demás se pausan
+  if(!window.VIDT)window.VIDT=setInterval(()=>document.querySelectorAll(".vista.on video.vid").forEach(x=>{const r=x.getBoundingClientRect();if(x.paused&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth){x.muted=true;x.play().catch(()=>{})}}),1200);
+  if(!window.OBSV&&"IntersectionObserver"in window){window.OBSV=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.muted=true;x.play().catch(()=>{})}else x.pause()}),{threshold:.25})}
+  document.querySelectorAll("video.vid").forEach(x=>{if(window.OBSV&&!x.dataset.obs){x.dataset.obs=1;OBSV.observe(x)}if(x.closest(".vista.on")){x.muted=true;x.play().catch(()=>{})}else x.pause()});
+  const v=(DATOS.vitrina||{})[id],enT=id==="tienda"||v;
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id||(a.dataset.v==="gratis"&&(id.startsWith("oir-")||id.startsWith("regalo-")))||(a.dataset.v==="tienda"&&!!v);a.classList.toggle("on",on&&!enT);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  if(CARTEL){
+    const nov=CARTEL.items.map(hashDe),pedido=location.hash.slice(1);
+    if(nov.includes(pedido)&&(id===pedido||id==="compras"))marcar(pedido);
+    document.querySelectorAll("a[data-nov]").forEach(a=>{if(yaVio(a.dataset.nov)){a.classList.add("visto");a.querySelector(".nu").textContent="✓ Ya lo viste"}});
+    const c=document.getElementById("cinta"),f=nov.filter(x=>!yaVio(x)).length;
+    c.textContent=f?`✨ Tenés ${f} ${f>1?"novedades":"novedad"} para descubrir ›`:`✨ ${tituloCartel()} ›`;
+    c.classList.toggle("on",id!=="inicio"&&!nov.includes(id)&&!(DATOS.vitrina||{})[id]&&!id.startsWith("oir-")&&!id.startsWith("regalo-"));
+  }
+  if(AUTO){const b=AUTO===id&&document.querySelector("#v-"+id+" .oir");AUTO="";if(b&&!b.disabled)b.click()}
+  scrollTo(0,0);
+  if(id!==ULT&&enT)reg("miro en la tienda",{sec:"Tienda",titulo:v?v.titulo:"Tienda",tipo:"extra"});
+  ULT=id;
+}
+addEventListener("hashchange",ir);
+function pintar(A,sec,lista){
+    A.insertAdjacentHTML("beforeend",`<div class="sec">${sec}</div>`);
+    lista.forEach(it=>{
+      if(it.tipo==="clases"){
+        it.videos.forEach(v=>A.insertAdjacentHTML("beforeend",`<a class="it" data-i="${ITEMS.push({sec,titulo:v.titulo,tipo:'clase'})-1}" target="_blank" href="https://www.youtube.com/watch?v=${v.id}"><span class="ic">${ICON.clases}</span><span class="t">${v.titulo}<div class="s">Tocá y mirala en YouTube (no necesitás cuenta)</div></span></a>`));
+        return}
+      if(it.tipo==="reserva"){A.insertAdjacentHTML("beforeend",`<div class="sesint">${it.intro}</div>`+it.opciones.map(o=>{const n=ITEMS.push({sec,titulo:o.nombre,tipo:'sesion'})-1;return `<div class="ses"><h3>${o.nombre}</h3><div class="d">${o.desc}</div>${o.usd?`<a data-i="${n}" href="${o.usd[1]}" target="_blank">Reservar · ${o.usd[0]} con tarjeta</a>`:""}${o.eur?`<a data-i="${n}" href="${o.eur[1]}" target="_blank" style="background:var(--verde)">Reservar · ${o.eur[0]} (Europa)</a>`:""}${o.ars?`<a class="mp" data-i="${n}" href="${o.ars[1]}" target="_blank">Reservar · ${o.ars[0]} con Mercado Pago</a>`:""}</div>`}).join("")+(it.nota?`<div class="sesint" style="margin-top:10px">${it.nota}</div>`:""));return}
+      if(it.tipo==="link"){A.insertAdjacentHTML("beforeend",`<a class="it" data-i="${ITEMS.push(it)-1}" target="_blank" href="${it.url}"><span class="ic">${ICON.link}</span><span class="t">${it.titulo}</span></a>`);return}
+      const d=document.createElement("div");d.className="it";
+      d.innerHTML=`<span class="ic">${ICON[it.tipo]}</span><span class="t">${it.titulo}<div class="s">${it.tipo==="pdf"?"Tocá para abrir o descargar":it.tipo==="app"?"Tocá para abrir la app":"Tocá para escuchar"}</div></span>`;
+      const zona=document.createElement("div");zona.className="media";
+      d.onclick=()=>abrir(it,d,zona);A.appendChild(d);A.appendChild(zona);
+    });
+}
+const TIPOS={".pdf":"application/pdf",".mp3":"audio/mpeg",".mp4":"video/mp4",".m4a":"audio/mp4",".html":"text/html"};
+async function abrir(it,d,zona){
+  reg("abrio",it);
+  const s=d.querySelector(".s");const antes=s.textContent;s.textContent="Abriendo…";
+  try{
+    const buf=await aes(it.k,it.iv,await bajar(it.f));
+    if(it.tipo==="app"){document.getElementById("appTit").textContent=(it.titulo||"App").split(":")[0];document.getElementById("appFrame").srcdoc=new TextDecoder().decode(buf);document.getElementById("app").style.display="flex";s.textContent=antes;return}
+    const url=URL.createObjectURL(new Blob([buf],{type:TIPOS[it.ext]||"application/octet-stream"}));
+    if(it.tipo==="pdf"){
+      // 8/12: una compradora no podia descargar desde el celular (los navegadores de Facebook/Instagram/WhatsApp
+      // y el iPhone frenan la descarga automatica). Siempre queda un boton visible: tocarlo SI descarga.
+      const nom=(it.titulo||"archivo").split(" · ")[0].replace(/[\\/:*?"<>|]/g,"")+".pdf";
+      const a=document.createElement("a");a.href=url;a.download=nom;document.body.appendChild(a);try{a.click()}catch(e){}a.remove();
+      const interna=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
+      zona.innerHTML=`<a class="pagar" href="${url}" download="${nom}" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">📥 Descargar el PDF</a><a href="${url}" target="_blank" style="display:block;text-align:center;font-weight:700;color:var(--verde);margin:6px 0 10px">Abrirlo para verlo e imprimir</a>`+(interna?`<div class="err" style="display:block">Estás dentro de Facebook, Instagram o WhatsApp, y esas apps no dejan descargar. Tocá los tres puntitos (⋯) de arriba → <b>Abrir en el navegador</b> (Chrome o Safari), entrá con tu mail y descargalo desde ahí.</div>`:`<div class="nota">Si no se descargó solo, tocá el botón de arriba. En iPhone se abre: tocá Compartir → <b>Guardar en Archivos</b> o Imprimir.</div>`);
+      s.textContent="Listo: tocá el botón de abajo si no se descargó";return}
+    zona.innerHTML=it.tipo==="video"?`<video controls playsinline src="${url}"></video>`:`<audio controls src="${url}"></audio>`;
+    zona.firstChild.addEventListener("ended",()=>reg(it.tipo==="video"?"vio hasta el final":"escucho hasta el final",it),{once:true});zona.firstChild.play().catch(()=>{});s.textContent=antes;
+  }catch(x){s.textContent="No se pudo abrir. Probá de nuevo.";console.error(x)}
+}
+document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(a)reg("abrio",ITEMS[+a.dataset.i]);const l=e.target.closest("a[data-l]");if(l)reg("quiso desbloquear",{sec:"Para sumar",titulo:l.dataset.l==="metodo"?"Método Holístico Integral (desbloquear)":((DATOS.vitrina||{})[l.dataset.l]||{}).titulo||l.dataset.l,tipo:"extra"})});
+function cerrarApp(){document.getElementById("app").style.display="none"}
+function salir(){localStorage.removeItem("aula_mail");location.reload()}
+const g=localStorage.getItem("aula_mail");if(g)entrar(g);
+document.getElementById("mail").addEventListener("keydown",e=>{if(e.key==="Enter")entrar()});
+
+// 4/12 (Mari): pop-ups al azar. Como mucho 1 por visita, en la mitad de las visitas, nunca dos en menos de 20 h
+// y nunca el mismo dos veces seguidas. No ofrece lo que ya tiene. Ganchos de lo que trae cada producto, sin inventar.
+let PNIV=[],PTEN=new Set(),POPT=0;
+const GANCHO={
+  redes:["📱","¿Sabés cuánto cobra un community manager por mes?","Tu Community Manager Holística te arma el mes entero de redes con tu voz: qué publicar, guiones de Reels y textos listos para copiar."],
+  nivel2:["🌸","¿Ya sabés qué flor necesita tu consultante?","Nivel 2: las 38 Flores de Bach en profundidad + la app Mi Fórmula Floral, que te arma el preparado con la receta del frasco."],
+  floresapp:["🌸","Contás lo que ves y te arma el preparado","Mi Fórmula Floral: la app de Flores de Bach para el celular, lista para usar en tu consulta."],
+  intestino:["🌿","¿Tu consultante tiene intestino irritable?","Protocolo para Intestino Irritable y Trastornos Digestivos: 19 etiquetas de péndulo hebreo, con los arcángeles Gabriel, Zadkiel, Uriel y Rafael."],
+  biomagneto:["🧲","¿Sabés dónde poner el imán para una migraña?","Atlas de Biomagnetopuntura: 64 protocolos con láminas, cada imán en su punto y con su polo, del colon irritable a la menopausia."],
+  adelgazar:["🌿","¿Tu consultante hace dieta y no baja?","Protocolo para Adelgazar: 13 etiquetas de péndulo hebreo para lo emocional que sostiene el peso, la digestión, el tejido adiposo, la firmeza de la piel y las estrías."],
+  artritis:["🦴","¿Dolor y rigidez en las articulaciones?","Protocolo para la Artritis: 21 etiquetas de péndulo hebreo para el desgaste articular, la inflamación, el ácido úrico y el dolor crónico."],
+  edema:["💧","¿Piernas pesadas y líquidos que no se van?","Protocolo para el Edema: 18 etiquetas de péndulo hebreo para mover el agua, destrabar la linfa y calmar la inflamación."],
+  drenaje:["🌊","¿Cuerpo pesado y linfa estancada?","Protocolo Efecto Drenaje Linfático: 25 etiquetas de péndulo hebreo que activan el sistema linfático por zonas, del rostro a los pies."],
+  tikun:["🕎","¿Tu consultante repite siempre la misma historia?","Protocolo de Tikún: 18 etiquetas de péndulo hebreo para la rectificación del alma: liberar karma, patrones familiares y votos de otras vidas, y sanar el linaje."],
+  acne:["✨","¿Granitos, grasitud y marcas que no se van?","Protocolo para el Acné: 21 etiquetas de péndulo hebreo para la piel, las hormonas y la emoción."],
+  menopausia:["🌙","¿Sofocos, calor y hormonas que no se acomodan?","Protocolo para la Menopausia: 29 etiquetas de péndulo hebreo con la explicación de dónde irradiar cada una."],
+  anatomia:["🦴","¿Y si pudieras irradiar justo la zona que duele?","Etiquetas de Anatomía: 169 etiquetas de péndulo hebreo, de la clavícula al Órgano de Corti, del intestino delgado a la glándula pineal."],
+  geometria:["🔺","¿Por qué hacemos silencio al entrar a un templo?","Geometría Sagrada: primeros pasos. Una clase en video del Prof. Federico Medina: la historia desde Egipto, Pitágoras y Platón, y un ejercicio con compás para trazar la Vesica Piscis y la Trinidad."],
+  abundancia:["💰","¿El dinero no termina de fluir?","Protocolo de Abundancia y Prosperidad: 25 etiquetas doradas de péndulo hebreo para abrir caminos, el flujo económico y el sustento, con los códigos de bendición del dinero."],
+  colores:["🎨","¿Qué color necesita hoy esa persona?","Etiquetas de Colores: 18 colores en hebreo, cada uno en su color, con la hoja de qué hace en cada chakra y capa del aura."],
+  numerologia:["🔢","¿Y si el número ya te dijera por dónde empezar a leer la carta?","Numerología aplicada al Tarot: la energía del 1 al 9 en cada carta, sin cuentas ni fechas."],
+  coaching:["🎧","Lo que los mejores terapeutas saben y casi ningún coach usa","Coaching por Diseño: apunte + audiolibro para acompañar a tus consultantes a reescribir su historia."],
+  kit:["🚀","¿Querés tus primeras consultantes ya?","Kit de Aceleración: guiones listos para copiar + la app Mi Consultorio Pro para llenar tu agenda."],
+  iman:["✨","Tus redes facturando mientras vos atendés","Imán de Abundancia: cómo hacer que tus redes te traigan consultantes."]
+};
+function popup(){
+  try{
+    if(ruletaToca()){ruleta();return}
+    if(document.getElementById("app").style.display==="flex"){POPT=setTimeout(popup,30000);return}
+    const ult=+localStorage.getItem("aula_pop_t")||0;if(Date.now()-ult<20*36e5||Math.random()<.5)return;
+    const prev=localStorage.getItem("aula_pop_id")||"",ops=[];
+    const base=PNIV.find(n=>n.id==="base")||{items:[]},larva=base.items.find(it=>/Etiqueta Larva/.test(it.titulo||""));
+    if(larva&&localStorage.getItem("mhi-larva-magnetica")!=="1")ops.push({id:"larva",i:"🔮",t:"¿Querés la etiqueta Larva Magnética?",p:"Subí una historia mientras estudiás o practicás y etiquetá a @cosmic_astral_: tu código te llega solito por privado de Instagram.",b:"Quiero mi etiqueta",go:()=>{const d=document.createElement("div");d.innerHTML='<span class="s"></span>';abrir(larva,d,document.createElement("div"))}});
+    Object.entries(DATOS.vitrina||{}).filter(([n])=>!PTEN.has(n)).forEach(([n,v])=>{const g=GANCHO[n]||["✨",v.titulo.split(" · ")[0],v.desc||""];ops.push({id:n,i:g[0],t:g[1],p:g[2]+" Por "+v.precio+".",b:"Ver",go:()=>{location.hash="#"+n}})});
+    const L=ops.filter(o=>o.id!==prev);if(!L.length)return;
+    const o=L[Math.floor(Math.random()*L.length)];
+    localStorage.setItem("aula_pop_t",Date.now());localStorage.setItem("aula_pop_id",o.id);reg("vio popup",{sec:"popup",titulo:o.id,tipo:"popup"});
+    const w=document.createElement("div");w.id="pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+    w.innerHTML=`<div class="pc"><button class="px" aria-label="Cerrar">×</button><div class="pi">${o.i}</div><h3>${o.t}</h3><p>${o.p}</p><button class="pb">${o.b}</button><button class="pl">Ahora no</button></div>`;
+    const fuera=()=>w.remove();w.onclick=e=>{if(e.target===w)fuera()};w.querySelector(".px").onclick=fuera;w.querySelector(".pl").onclick=fuera;
+    w.querySelector(".pb").onclick=()=>{reg("toco popup",{sec:"popup",titulo:o.id,tipo:"popup"});fuera();o.go()};
+    document.body.appendChild(w);
+  }catch(e){console.error(e)}
+}
+
+// 4/12 (Mari): ruleta de descuento. Una sola vez por alumna, desde su 2.a visita, solo si no tiene el Nivel 2.
+// Premio decidido por Mari: Nivel 2 a US$ 19 (en lugar de 27), por 48 h. Plan oculto de Whop (el bot lo habilita por el nombre).
+const RUL={id:"nivel2",link:"https://whop.com/checkout/plan_GvFyD5yqCBCDQ/",antes:"US$ 27",ahora:"US$ 19",horas:48};
+function rulEst(){try{return JSON.parse(localStorage.getItem("aula_ruleta")||"null")}catch(e){return null}}
+function ruletaToca(){return !rulEst()&&!PTEN.has(RUL.id)&&(DATOS.vitrina||{})[RUL.id]&&(+localStorage.getItem("aula_visitas")||0)>=2}
+function quedan(){const e=rulEst();if(!e)return 0;return Math.max(0,e.t+RUL.horas*36e5-Date.now())}
+function hhmm(ms){const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h+" h "+String(m).padStart(2,"0")+" min"}
+function premioBoton(){
+  document.getElementById("premio")?.remove();const q=quedan();if(!q||PTEN.has(RUL.id)||(rulEst()||{}).uso)return;
+  const b=document.createElement("button");b.id="premio";b.textContent="🎁 Tu premio: Nivel 2 a "+RUL.ahora+" · quedan "+hhmm(q);
+  b.onclick=()=>{reg("toco premio ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});premioCard()};document.body.appendChild(b);
+}
+function premioCard(){
+  document.getElementById("pop")?.remove();const w=document.createElement("div");w.id="pop";w.setAttribute("role","dialog");
+  w.innerHTML=`<div class="pc"><button class="px" aria-label="Cerrar">×</button><div class="pi">🎉</div><h3>¡Ganaste el Nivel 2 a ${RUL.ahora}!</h3><p>Flores de Bach en profundidad (139 páginas) + Astrología para la consulta + la app Mi Fórmula Floral. <s>${RUL.antes}</s> <b style="color:#f3dfa8">${RUL.ahora}</b>, pago único. Tu premio dura <b>${hhmm(quedan())}</b> más. Se habilita solo en tu aula con el mismo mail.</p><button class="pb">Usar mi premio</button><button class="pl">Más tarde</button></div>`;
+  const fuera=()=>w.remove();w.onclick=e=>{if(e.target===w)fuera()};w.querySelector(".px").onclick=fuera;w.querySelector(".pl").onclick=fuera;
+  w.querySelector(".pb").onclick=()=>{reg("abrio pago ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});window.open(RUL.link,"_blank")};
+  document.body.appendChild(w);
+}
+function ruleta(){
+  localStorage.setItem("aula_pop_t",Date.now());reg("vio ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});
+  const seg=["Nivel 2 a US$ 19","✨","Nivel 2 a US$ 19","🌸","Nivel 2 a US$ 19","✨","Nivel 2 a US$ 19","🌸"];
+  const w=document.createElement("div");w.id="pop";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+  w.innerHTML=`<div class="pc" id="rul"><button class="px" aria-label="Cerrar">×</button><h3>🎡 ¡Tenés un giro de regalo!</h3><p>Por ser alumna/o del Método, girá la ruleta y llevate tu premio.</p><div class="rw"><div class="rf"></div><div class="rd">${seg.map((x,i)=>`<span style="transform:rotate(${i*45+22.5}deg) translateY(-98px) rotate(0deg)">${x}</span>`).join("")}</div><div class="rc">💜</div></div><button class="pb">Girar ✦</button><button class="pl">Ahora no</button></div>`;
+  const fuera=()=>w.remove();w.querySelector(".px").onclick=fuera;w.querySelector(".pl").onclick=fuera;
+  const bt=w.querySelector(".pb");
+  bt.onclick=()=>{bt.disabled=true;w.querySelector(".pl").style.visibility="hidden";w.querySelector(".px").style.visibility="hidden";
+    const k=[0,2,4,6][Math.floor(Math.random()*4)];w.querySelector(".rd").style.transform=`rotate(${360*6-(k*45+22.5)}deg)`;
+    setTimeout(()=>{localStorage.setItem("aula_ruleta",JSON.stringify({t:Date.now()}));reg("gano ruleta",{sec:"ruleta",titulo:RUL.id,tipo:"ruleta"});premioCard();premioBoton()},4900)};
+  document.body.appendChild(w);
+}
+setInterval(()=>{if(document.getElementById("premio"))premioBoton()},60000);
+</script>
+<!-- 11/12 (Mari): NAVIDAD. Gorritos de Papa Noel colgando, guirnalda dorada, nieve de estrellas y gorrito en la luna. Se apaga SOLO desde el 6/1/2027 (pidio sacarlo ese dia). -->
+<style id="navidad-css">
+header{position:relative;overflow:visible}.luna{position:relative}
+#nv-gorros{position:absolute;left:0;right:0;top:100%;height:0;z-index:5;pointer-events:none}
+.nv-g{position:absolute;top:0;transform-origin:50% 0;animation:nv-mece 4.5s ease-in-out infinite alternate}
+.nv-g i{display:block;width:1px;margin:0 auto;background:linear-gradient(#f3dfa8,#d8b46a)}
+.nv-g svg{display:block;width:36px;height:36px;margin-top:-2px;filter:drop-shadow(0 3px 5px rgba(10,6,28,.45))}
+#nv-luz{position:absolute;left:0;right:0;bottom:-5px;height:10px;display:flex;justify-content:space-around;pointer-events:none;z-index:4}
+#nv-luz b{width:7px;height:7px;border-radius:50%;animation:nv-luz 2.8s ease-in-out infinite}
+.nv-gl{position:absolute;width:30px;height:30px;left:-6px;top:-15px;transform:rotate(-24deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.nv-cop{position:absolute;top:-12px;color:#fff;opacity:.75;text-shadow:0 0 6px #f3dfa8;animation:nv-cae linear infinite}
+@keyframes nv-mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes nv-luz{0%,100%{opacity:.45;box-shadow:none}50%{opacity:1;box-shadow:0 0 9px currentColor}}
+@keyframes nv-cae{from{transform:translate(0,0) rotate(0)}to{transform:translate(40px,105vh) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.nv-g,#nv-luz b,.nv-cop{animation:none!important}.nv-cop{display:none}}
+</style>
+<script>
+(function(){
+  if(new Date()>=new Date(2027,0,6))return; // 6/1/2027: la navidad se va sola
+  var G='<svg viewBox="0 0 40 40"><path d="M6 31C9 17 17 6 29 7c5 1 6 7 5 13-2-4-5-6-8-5-5 2-7 9-8 16z" fill="#c8243a"/><path d="M17 14c3-4 8-6 12-5-6 1-9 5-11 9z" fill="#e0475b" opacity=".7"/><rect x="3" y="29" width="24" height="7" rx="3.5" fill="#fffaf0"/><circle cx="34.5" cy="21" r="4" fill="#fffaf0"/><circle cx="33.5" cy="20" r="1.3" fill="#f3dfa8"/></svg>';
+  function poner(){
+    var h=document.querySelector("header");if(!h||document.getElementById("nv-gorros"))return;
+    var g=document.createElement("div");g.id="nv-gorros";g.setAttribute("aria-hidden","true");
+    [[9,16,0],[31,30,1.2],[56,12,.5],[79,24,1.8]].forEach(function(p){
+      var d=document.createElement("div");d.className="nv-g";d.style.left=p[0]+"%";d.style.animationDelay="-"+p[2]+"s";
+      d.innerHTML='<i style="height:'+p[1]+'px"></i>'+G;g.appendChild(d)});
+    h.appendChild(g);
+    var l=document.createElement("div");l.id="nv-luz";l.setAttribute("aria-hidden","true");
+    var c=["#f3dfa8","#e0475b","#b9a2f2","#7fd1a0"];
+    for(var i=0;i<16;i++){var b=document.createElement("b");b.style.background=b.style.color=c[i%4];b.style.animationDelay=(i%4)*.7+"s";l.appendChild(b)}
+    h.appendChild(l);
+    var lu=document.getElementById("luna");if(lu){var s=document.createElement("span");s.className="nv-gl";s.innerHTML=G;lu.appendChild(s)}
+    var ci=document.getElementById("cielo");
+    if(ci&&!matchMedia("(prefers-reduced-motion:reduce)").matches)for(var k=0;k<22;k++){
+      var f=document.createElement("span");f.className="nv-cop";f.textContent=k%3?"❄":"✦";
+      f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*9)+"px";
+      f.style.animationDuration=(14+Math.random()*16)+"s";f.style.animationDelay="-"+Math.random()*30+"s";ci.appendChild(f)}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",poner);else poner();
+})();
+</script>
+<!-- BIENVENIDA + TEST (18/12/2026): sale una sola vez por mail -->
+<style>
+#bv{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#3a2780 0%,#2b1d5c 35%,#130e29 80%);color:#f4efff;font:16px/1.55 Montserrat,sans-serif}
+#bv.on{display:block}
+#bv .bvc{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bv .bvc i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:bvtw 3s infinite ease-in-out}
+@keyframes bvtw{50%{opacity:.2}}
+#bv main{position:relative;max-width:560px;margin:0 auto;padding:28px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+#bv .pant{display:none;flex:1;flex-direction:column;justify-content:center;animation:bvin .7s ease both}
+#bv .pant.on{display:flex}
+@keyframes bvin{from{opacity:0;transform:translateY(14px)}}
+#bv h1,#bv h2{font-family:'Cormorant Garamond',serif;color:#f3dfa8;line-height:1.05;margin:0 0 14px}
+#bv h1{font-size:40px}#bv h2{font-size:32px}
+#bv .mh{color:#b9a2f2;font-weight:600;font-size:14px;margin-bottom:8px}
+#bv p{margin:0 0 14px;color:#f4efff}
+#bv .luna{width:110px;height:110px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 35%,#fff8e1,#f3dfa8 40%,#d8b46a 75%);box-shadow:0 0 60px #f3dfa880,0 0 140px #b9a2f250;animation:bvlat 4s infinite ease-in-out}
+@keyframes bvlat{50%{box-shadow:0 0 90px #f3dfa8b0,0 0 180px #b9a2f270}}
+#bv .b1{display:block;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f3dfa8,#d8b46a);color:#2a1a05;font:inherit;font-weight:700;font-size:17px;margin-top:18px;cursor:pointer}
+#bv .b2{display:block;width:100%;min-height:44px;background:none;border:0;color:#c9bfe3;text-decoration:underline;margin-top:8px;font:inherit;cursor:pointer}
+#bv .cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+#bv .cifra{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+#bv .cifra b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;color:#f3dfa8;line-height:1}
+#bv .cifra span{font-size:14px;color:#c9bfe3}
+#bv .cifra.ancha{grid-column:1/-1}
+#bv .tecs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+#bv .tec{padding:8px 13px;border-radius:20px;border:1px solid #ffffff30;color:#c9bfe3;font-size:14px;opacity:.25;transition:all .5s}
+#bv .tec.on{opacity:1;color:#2a1a05;background:#f3dfa8;border-color:#f3dfa8;box-shadow:0 0 18px #f3dfa880}
+#bv .camino{list-style:none;padding:0;margin:8px 0;position:relative}
+#bv .camino:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(#f3dfa8,#ffffff20)}
+#bv .camino li{position:relative;padding:0 0 18px 52px}
+#bv .camino li:before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#130e29;border:2px solid #ffffff40;font-weight:700;color:#c9bfe3}
+#bv .camino li.aca:before{background:#f3dfa8;border-color:#f3dfa8;color:#2a1a05;box-shadow:0 0 20px #f3dfa8}
+#bv .camino b{display:block;color:#f3dfa8}
+#bv .camino small{color:#c9bfe3;font-size:14px}
+#bv .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:10px;background:#b9a2f230;color:#b9a2f2;margin-left:6px;font-weight:600}
+#bv .barra{height:6px;background:#ffffff20;border-radius:6px;margin:0 0 22px;overflow:hidden}
+#bv .barra i{display:block;height:100%;background:#f3dfa8;transition:width .4s}
+#bv .op{display:block;width:100%;text-align:left;min-height:52px;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f4efff;font:inherit;font-size:16px;cursor:pointer}
+#bv .op:hover{background:#ffffff1c;border-color:#f3dfa8}
+#bv .res{background:#ffffff10;border:1px solid #f3dfa860;border-radius:20px;padding:20px;margin:6px 0}
+#bv .res h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:#f3dfa8;margin:0 0 8px;line-height:1.05}
+#bv .mix div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:6px 0;color:#c9bfe3}
+#bv .mix em{display:block;height:8px;border-radius:6px;background:#ffffff20;overflow:hidden}
+#bv .mix em i{display:block;height:100%;background:#b9a2f2}
+#bv .mix div.top{color:#f3dfa8;font-weight:700}#bv .mix div.top em i{background:#f3dfa8}
+#bv .paso{margin:16px 0 0}#bv .paso b{color:#f3dfa8}#bv .paso ul{margin:6px 0 0;padding-left:20px}
+@media(prefers-reduced-motion:reduce){#bv *{animation:none!important;transition:none!important}}
+</style>
+<div id="bv" aria-modal="true" role="dialog"><div class="bvc" id="bvCielo"></div><main>
+ <section class="pant on" data-p="1"><div class="luna"></div><div class="mh">Método Holístico Integral</div>
+  <h1>Te damos la bienvenida a la Escuela Internacional de Terapias Holísticas</h1>
+  <p>Lo que acabás de abrir no es un curso. Es una escuela entera, y desde hoy es tuya.</p>
+  <button class="b1" data-ir="2">Mostrame todo lo que tengo</button></section>
+ <section class="pant" data-p="2"><h2>Esto es lo que hay adentro</h2><div class="cifras">
+  <div class="cifra"><b data-c="24">0</b><span>formaciones y protocolos</span></div>
+  <div class="cifra"><b data-c="37">0</b><span>apuntes para descargar</span></div>
+  <div class="cifra"><b data-c="23">0</b><span>audios guiados</span></div>
+  <div class="cifra"><b data-c="10">0</b><span>apps propias de la escuela</span></div>
+  <div class="cifra ancha"><b data-c="2">0</b><span>idiomas, y alumnos en todo el mundo</span></div></div>
+  <button class="b1" data-ir="3">Seguir</button></section>
+ <section class="pant" data-p="3"><h2>Las técnicas de tu escuela</h2><div class="tecs" id="bvTecs"></div><p>Y cada mes se suma algo nuevo.</p>
+  <button class="b1" data-ir="4">Ver mi camino</button></section>
+ <section class="pant" data-p="4"><h2>Tu camino como terapeuta</h2><ol class="camino">
+  <li class="aca" data-n="1"><b>Aprendé <span class="pill">Estás acá</span></b><small>La formación completa en 8 módulos, a tu ritmo.</small></li>
+  <li data-n="2"><b>Practicá</b><small>Tu app Sesión Guiada te lleva paso a paso en cada consulta de péndulo.</small></li>
+  <li data-n="3"><b>Atendé</b><small>Calculadora de cuánto cobrar y tu Community Manager para tus redes.</small></li>
+  <li data-n="4"><b>Certificate <span class="pill">Próximamente</span></b><small>Rendí el examen y recibí el certificado de la escuela.</small></li>
+  <li data-n="5"><b>Recibí consultantes <span class="pill">Próximamente</span></b><small>Aparecé en el directorio de terapeutas certificados.</small></li></ol>
+  <button class="b1" data-ir="5">Seguir</button></section>
+ <section class="pant" data-p="5"><div class="luna" style="width:80px;height:80px"></div><h2>Antes de empezar: ¿qué terapeuta sos?</h2>
+  <p>7 preguntas, 2 minutos. Al final te decimos cuál es tu don y por dónde te conviene arrancar dentro de la escuela.</p>
+  <button class="b1" id="bvArr">Descubrirlo</button><button class="b2" data-fin="1">Ahora no, ir a mi aula</button></section>
+ <section class="pant" data-p="t"><div class="barra"><i id="bvProg"></i></div><div class="mh" id="bvNum"></div><h2 id="bvPreg"></h2><div id="bvOps"></div></section>
+ <section class="pant" data-p="r"><div class="mh">Tu resultado</div><div class="res" id="bvRes"></div>
+  <button class="b1" data-fin="1">Ir a mi aula</button><button class="b2" data-tienda="1">Ver los extras en la tienda</button></section>
+</main></div>
+<script>
+(()=>{
+const TECS=["Péndulo hebreo","Radiestesia","Biomagnetismo","Biomagnetopuntura","Etiquetas de anatomía","Biómetros","Tarot","Numerología","Lenormand","Diseño Humano","Flores","Geometría sagrada","Chakras","Etiquetas de colores","Tikún","Activación de dones","Manifestación","Abundancia","Coaching por diseño","Protocolos de salud"];
+const PERF={
+ pendulo:{n:"Terapeuta Radiestesista",c:"Radiestesista",d:"Tu don es encontrar la causa que nadie ve. Sos precisión e intuición juntas: el péndulo es la extensión de tu mano.",ini:["Formación completa: módulos del péndulo hebreo","App Sesión Guiada para tus primeras consultas"],ext:["Etiquetas de Anatomía · Péndulo Hebreo","Atlas de Biomagnetopuntura","Biómetro de Chakras y de Porcentaje"]},
+ oraculo:{n:"Terapeuta Oracular",c:"Oracular",d:"Tu don es leer lo que viene. Las cartas, los números y los símbolos te hablan, y vos sabés traducirlos.",ini:["Fichas mágicas de Lenormand (regalo)","Tu Número de Vida y tu Diseño Humano"],ext:["Numerología aplicada al Tarot","Coaching por Diseño","Próximamente: Tarot de Marsella"]},
+ abundancia:{n:"Alquimista de la Abundancia",c:"Abundancia",d:"Tu don es destrabar. Donde hay estancamiento, vos abrís camino para la prosperidad propia y la de tus consultantes.",ini:["Formación completa: protocolos de trabajo","Desafío 7 días para animarte"],ext:["Imán de Abundancia","Protocolo de Abundancia y Prosperidad","Protocolo de Tikún","Geometría Sagrada"]},
+ cuerpo:{n:"Terapeuta del Bienestar",c:"Bienestar",d:"Tu don es cuidar el cuerpo como templo. Ves la salud completa: lo que se come, lo que se siente y lo que se calla.",ini:["Formación completa: protocolos de salud","App Sesión Guiada"],ext:["Mi Fórmula Floral","Protocolos de Intestino, Menopausia, Acné, Adelgazar, Artritis, Edema y Efecto Drenaje Linfático","Protocolo de Belleza"]},
+ alma:{n:"Guía del Alma",c:"Alma",d:"Tu don es sanar lo que se carga hace años. Tu sensibilidad es tu herramienta: la gente se siente en casa con vos.",ini:["Formación completa: chakras y limpieza","Pantallazo de energía"],ext:["Activación de Dones","Etiquetas de Colores","Protocolo de Adicciones"]}
+};
+const Q=[
+ ["Cuando alguien te cuenta un problema, ¿qué hacés primero?",[["Busco la causa con el péndulo","pendulo"],["Tiro una carta","oraculo"],["Pienso en su cuerpo y en lo que come","cuerpo"],["Siento su energía y su emoción","alma"],["Le pregunto qué quiere lograr","abundancia"]]],
+ ["¿Qué te gustaría que digan de vos tus consultantes?",[["Encontró lo que nadie encontraba","pendulo"],["Me leyó el alma","oraculo"],["Me cambió el cuerpo y la salud","cuerpo"],["Me liberó de algo que cargaba hace años","alma"],["Desde la sesión todo empezó a fluir","abundancia"]]],
+ ["¿Qué herramienta te llama más?",[["Un péndulo","pendulo"],["Un mazo de cartas","oraculo"],["Plantas y flores","cuerpo"],["Cristales y colores","alma"],["Velas e intenciones","abundancia"]]],
+ ["Un domingo libre, te encontramos…",[["Investigando un tema hasta el último detalle","pendulo"],["Leyendo sobre símbolos y astrología","oraculo"],["Cocinando sano o moviendo el cuerpo","cuerpo"],["Meditando en silencio","alma"],["Visualizando y armando planes","abundancia"]]],
+ ["¿Qué te mueve a ser terapeuta?",[["Entender el porqué de las cosas","pendulo"],["Guiar a otros en sus decisiones","oraculo"],["Ver a la gente sana","cuerpo"],["Sanar heridas","alma"],["Que a mí y a los demás nos vaya bien","abundancia"]]],
+ ["¿Qué parte tuya querés despertar?",[["Mi precisión","pendulo"],["Mi intuición","oraculo"],["Mi forma de cuidar","cuerpo"],["Mi sensibilidad","alma"],["Mi poder de manifestar","abundancia"]]],
+ ["¿Cómo te imaginás tu consultorio?",[["Una mesa con tablas y etiquetas","pendulo"],["Un mantel, cartas y una vela","oraculo"],["Una camilla y frascos de esencias","cuerpo"],["Una sala con cuencos y silencio","alma"],["Un altar de intenciones lleno de luz","abundancia"]]]
+];
+const bv=document.getElementById("bv"),$=i=>document.getElementById(i);
+const clave=()=>"aula_bienvenida_"+(MAIL||"");
+let pts={},k=0,armado=false;
+function armar(){if(armado)return;armado=true;
+ $("bvCielo").innerHTML=Array.from({length:80},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;opacity:${.3+Math.random()*.7}"></i>`).join("");
+ $("bvTecs").innerHTML=TECS.map(t=>`<span class="tec">${t}</span>`).join("");}
+function ir(p){bv.querySelectorAll(".pant").forEach(s=>s.classList.toggle("on",s.dataset.p===p));bv.scrollTop=0;
+ if(p==="2")bv.querySelectorAll("[data-c]").forEach(b=>{const f=+b.dataset.c;let n=0;const t=setInterval(()=>{n++;b.textContent=n;if(n>=f)clearInterval(t)},900/f)});
+ if(p==="3")bv.querySelectorAll(".tec").forEach((t,i)=>{t.classList.remove("on");setTimeout(()=>t.classList.add("on"),150*i)});}
+function pintar(){const [p,ops]=Q[k];$("bvNum").textContent=`Pregunta ${k+1} de ${Q.length}`;$("bvPreg").textContent=p;$("bvProg").style.width=(k/Q.length*100)+"%";
+ $("bvOps").innerHTML=[...ops].sort(()=>Math.random()-.5).map(([t,v])=>`<button class="op" data-v="${v}">${t}</button>`).join("");}
+function final(){const tot=Object.values(pts).reduce((a,b)=>a+b,0);const orden=Object.keys(PERF).sort((a,b)=>(pts[b]||0)-(pts[a]||0));const g=PERF[orden[0]];
+ $("bvRes").innerHTML=`<h3>${g.n}</h3><p>${g.d}</p><div class="mix">${orden.map((o,i)=>{const pc=Math.round((pts[o]||0)/tot*100);return `<div class="${i?"":"top"}"><span>${PERF[o].c}</span><em><i style="width:${pc}%"></i></em><span>${pc} %</span></div>`}).join("")}</div>
+ <div class="paso"><b>Empezá por acá (ya lo tenés)</b><ul>${g.ini.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="paso"><b>Lo que más potencia tu don</b><ul>${g.ext.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ try{localStorage.setItem("aula_perfil",orden[0])}catch(e){}
+ try{reg("test terapeuta",{sec:"test",titulo:g.n,tipo:"test"})}catch(e){}
+ ir("r");}
+function cerrar(){bv.classList.remove("on");document.body.style.overflow="";try{localStorage.setItem(clave(),"1")}catch(e){}
+ try{clearTimeout(POPT);POPT=setTimeout(popup,22000)}catch(e){}}
+bv.addEventListener("click",e=>{const t=e.target;
+ const a=t.closest("[data-ir]");if(a)ir(a.dataset.ir);
+ if(t.closest("[data-fin]"))cerrar();
+ if(t.closest("[data-tienda]")){cerrar();location.hash="#tienda";}
+ const o=t.closest(".op");if(o){pts[o.dataset.v]=(pts[o.dataset.v]||0)+1;k++;k<Q.length?pintar():final();}});
+$("bvArr").onclick=()=>{pts={};k=0;pintar();ir("t");try{reg("empezo test",{sec:"test",titulo:"",tipo:"test"})}catch(e){}};
+window.bvMostrar=function(forzar){try{if(!forzar&&localStorage.getItem(clave()))return}catch(e){}
+ armar();ir("1");bv.classList.add("on");document.body.style.overflow="hidden";try{clearTimeout(POPT)}catch(e){}
+ try{reg("vio bienvenida",{sec:"bienvenida",titulo:"",tipo:"bienvenida"})}catch(e){}};
+})();
+</script>
+
+</body>
+</html>
