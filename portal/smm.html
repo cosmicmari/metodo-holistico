@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your holistic SMM assistant</title>
+<meta name="theme-color" content="#130e29">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#2b1d5c;--verde:#2b1d5c;--verde2:#2b1d5c;--claro:#f1ebfb;--oro:#d8b46a;--fondo:#f8f2e7;--gris:#5d5470;--borde:#e3d9c6;--lila:#b9a2f2;--noche:#130e29;--tinta:#2a2140}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--azul);font-family:Montserrat,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--noche),var(--azul));color:#fff;padding:14px 16px calc(14px);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--lila),var(--oro));display:grid;place-items:center;font-size:19px;flex:none}
+header b{font-family:'Cormorant Garamond',serif;font-size:17px;display:block;line-height:1.1}
+header small{opacity:.75;font-size:12px}
+.barra{height:5px;background:#1f1645}.barra i{display:block;height:100%;background:var(--oro);width:0;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+.burbuja{background:#fff;border:1px solid var(--borde);border-radius:4px 18px 18px 18px;padding:14px 16px;margin:6px 0 14px;line-height:1.5;box-shadow:0 1px 2px #0001}
+.burbuja h2{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 6px;color:var(--verde2)}
+.burbuja p{margin:6px 0}
+.tip{background:var(--claro);border-left:4px solid var(--verde);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.tip b{color:var(--verde2)}
+label.q{display:block;font-weight:800;margin:16px 0 6px}
+label.q span{display:block;font-weight:400;color:var(--gris);font-size:14px}
+input[type=text],input[type=email],input[type=number],textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--verde)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--azul);-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.card-op{border:1.5px solid var(--borde);background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;display:block;width:100%;text-align:left;font:inherit;color:var(--azul)}
+.card-op.on{border-color:var(--verde);background:var(--claro);box-shadow:0 0 0 2px var(--verde) inset}
+.card-op b{display:block;font-size:16px}
+.card-op small{display:block;color:var(--gris);font-size:14px;margin-top:3px;line-height:1.4}
+.pie{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--borde);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:6;backdrop-filter:blur(6px)}
+.pie>div{max-width:640px;margin:0 auto;display:flex;gap:10px;width:100%}
+.btn{flex:1;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--azul),#4a3290);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.btn.sec{flex:0 0 auto;background:#fff;color:var(--azul);border:1.5px solid var(--borde)}
+.btn:disabled{opacity:.5}
+.btn.oro{background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:var(--noche)}
+.err{color:#c0392b;font-weight:700;margin:8px 0}
+.oculto{display:none!important}
+/* resultado */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}.tabs{scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:999px;padding:9px 14px;background:#fff;border:1.5px solid var(--borde);font:inherit;font-weight:700;color:var(--azul)}
+.tabs button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.pieza{background:#fff;border:1px solid var(--borde);border-radius:16px;margin:12px 0;overflow:hidden}
+.pieza>summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.pieza>summary::-webkit-details-marker{display:none}
+.pieza .fmt{flex:none;font-size:12px;font-weight:800;border-radius:8px;padding:4px 8px;background:var(--claro);color:var(--verde2);text-transform:uppercase}
+.pieza .fmt.reel{background:#efe7fa;color:var(--lila)}.pieza .fmt.carrusel{background:#fff4d6;color:#8a6500}.pieza .fmt.historias{background:#e6f0ff;color:#2556a8}
+.pieza .tit{font-weight:800;line-height:1.3}.pieza .tit small{display:block;font-weight:600;color:var(--gris);font-size:13px}
+.pieza .cuerpo{padding:0 16px 16px;border-top:1px dashed var(--borde)}
+.bloque{margin-top:14px}
+.bloque h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}
+.copiable{position:relative;background:var(--fondo);border-radius:12px;padding:12px 12px 12px;white-space:pre-wrap;line-height:1.5;font-size:15px}
+.copiar{float:right;margin:-4px -4px 6px 8px;border:0;background:var(--azul);color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
+.plano{border-left:3px solid var(--lila);padding:6px 0 6px 10px;margin:8px 0}
+.plano small{color:var(--gris);display:block}
+.porque{background:#fff8e1;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
+.cargando{text-align:center;padding:40px 10px}
+.orbe{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:conic-gradient(var(--azul),var(--lila),var(--oro),var(--azul));animation:g 1.4s linear infinite;mask:radial-gradient(circle,transparent 52%,#000 54%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%)}
+@keyframes g{to{transform:rotate(1turn)}}
+.frase{min-height:48px;color:var(--gris)}
+.usos{font-size:13px;color:var(--gris);text-align:center;margin:10px 0}
+.mini{font-size:14px;color:var(--gris)}
+a{color:var(--verde2)}
+</style>
+</head>
+<body>
+<header><div class="av">✨</div><div><b>Your holistic SMM assistant</b><small id="sub">Integral Holistic Method</small></div></header>
+<div class="barra"><i id="prog"></i></div>
+<main id="main"></main>
+<div class="pie" id="pie"><div><button class="btn sec" id="atras">Back</button><button class="btn" id="sig">Start</button></div></div>
+
+<script>
+/* ====== CONFIG ====== */
+const API = "https://cm-holistica.soporteibooks.workers.dev"; // worker de Cloudflare
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY = "mhiru_cmh-v1";
+
+/* ====== ESTADO ====== */
+let S = JSON.parse(localStorage.getItem(KEY) || "{}");
+S.r = S.r || {}; S.paso = S.paso || 0;
+const RUP=()=>({...S.r,idioma:"English",pais:(S.r.pais||"")+" — Write ALL content ONLY in English (natural American English, not a translation)",trato:(S.r.trato||"Formal and polite")+" — write only in English"});
+const RUL={"carrusel":"Carousel","historias":"Stories","reel":"Reels","imagen":"Image post","guardados":"Saves","comentarios":"Comments","compartidos":"Shares","seguidores":"New followers","seguidores nuevos":"New followers","consultas":"Session bookings","consultas y ventas":"Bookings and sales","interacción":"Engagement","interacción general":"Engagement","interaccion":"Engagement"};
+const RU=v=>RUL[String(v||"").toLowerCase().trim()]||v;
+const guardar = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ====== PREGUNTAS (la app conversa como una community manager) ====== */
+const PASOS = [
+ {id:"hola", t:"Hi there! I’m your SMM assistant 💜",
+  p:`<p>I’ll ask you some questions, just like a real social media manager would at a first meeting. The more you tell me, the more your content will sound <b>"like you"</b>.</p>
+     <p>At the end, I’ll put together your <b>complete plan for the month</b>: what to post each day, hooks, shot-by-shot Reels scripts, slide-by-slide carousels, captions, Stories, and even how to reply to comments.</p>
+     <div class="tip">This takes about 10 minutes. Everything you write is saved on your phone, so if you get interrupted, you can pick up later.</div>`,
+  campos:[{k:"mail",tipo:"email",l:"The email you use for your student portal",d:"The same one you use to sign in to your student portal."}]},
+
+ {id:"vos", t:"First, about you", p:"<p>Tell me who you are, as if we were chatting over coffee.</p>",
+  campos:[
+   {k:"nombre",l:"What’s your name, or what name do you want to be known by?",d:"For example: Olivia Energy Practitioner, Marina Holistic, Andrew Reiki, or your real name."},
+   {k:"genero",tipo:"uno",l:"How should your content refer to you?",ops:["Feminine (she/her)","Masculine (he/him)","Neutral"]},
+   {k:"pais",l:"What country and city are you in?",d:"That way I can match how people talk where you are."},
+   {k:"trato",tipo:"uno",l:"What tone do you use with your followers?",ops:["Casual and friendly","Formal and polite","More formal and respectful"]},
+   {k:"historia",tipo:"largo",l:"How did you find your way to holistic practices?",d:"The moment that changed everything. It doesn’t have to be perfect. Just write it as it comes."},
+   {k:"distinto",tipo:"largo",l:"What do you have that other practitioners don’t?",d:"Your approach, your story, the things clients often tell you."}]},
+
+ {id:"servicios", t:"What you offer", p:"<p>Now, what you sell. This is what your content will lead clients to book sessions for.</p>",
+  campos:[
+{k:"servicios",tipo:"varios",l:"What services do you offer?",d:"Check all that apply.",ops:["Hebrew pendulum / energy cleansing","Quartz pendulum / questions","Biometers","Chakras","Bach flower remedies","Astrology / birth chart","Lenormand / tarot","Reiki / energy work","Akashic records","Aromatherapy","Guided meditation"],otro:true},
+   {k:"estrella",l:"Which is your main service, the one you most want to sell?"},
+   {k:"modalidad",tipo:"uno",l:"Do you work online, in person, or both?",ops:["Online","In person","Both"]},
+   {k:"precio",l:"About how much is one of your sessions?",d:"Optional. It helps me understand who we’re speaking to."},
+   {k:"contacto",tipo:"uno",l:"Where do people message you to book?",ops:["WhatsApp","DMs","Booking link","Not yet"]}]},
+
+ {id:"clienta", t:"Your ideal client", p:"<p>Content that goes viral speaks to <b>one</b> person. Think about your best client.</p>",
+  campos:[
+   {k:"quien",tipo:"largo",l:"Who is this person?",d:"Age, work, daily life. For example: a woman 40–55 who works a lot and takes care of everyone but herself."},
+   {k:"dolor",tipo:"largo",l:"What brings this person to you?",d:"In their own words: ”It’s like I’m carrying a heavy load,” ”Everything keeps slipping through my fingers.”"},
+   {k:"deseo",tipo:"largo",l:"How does this person want to feel after a session with you?"},
+   {k:"miedo",tipo:"largo",l:"What is your client afraid of or shy about before booking?",d:"For example: that it’s expensive, that it won’t work, what their family will think."},
+   {k:"caso",tipo:"largo",l:"Share a real story that moved you (no names)",d:"Optional, but it’s pure gold for your content."}]},
+
+ {id:"personalidad", t:"Your social media style", p:"<p>This is what makes your content <b>yours</b>, not just one of many.</p>",
+  campos:[
+   {k:"tono",tipo:"varios",l:"How do you want to sound?",d:"Choose up to 3.",max:3,ops:["Gentle and supportive","Fun and playful","Mystical and deep","Direct and to the point","Warm and nurturing","Elegant, premium","Bold / I bust myths","Clear, I explain everything"]},
+   {k:"palabras",l:"Words or phrases you say all the time",d:"For example: ”my dear,” ”let it go,” ”energy.” Optional."},
+   {k:"nunca",l:"How do you definitely NOT want to come across?",d:"For example: like a salesperson, like a movie witch, like a know-it-all guru."},
+   {k:"temas",tipo:"largo",l:"Topics you love talking about",d:"They don’t have to be about work: your plants, your dog, the moon, your morning tea. It makes you more relatable and real."}]},
+
+ {id:"objetivo", t:"What do you want to achieve this month?", p:"<p>Each goal needs its own kind of content. I’ll explain what each one is for. You can pick <b>up to 2</b>.</p>",
+  campos:[{k:"objetivo",tipo:"tarjetas",max:2,ops:[
+   ["Overall engagement","So the algorithm shows you to more people. This is the foundation: without engagement, no one sees you."],
+   ["Comments","The strongest signal for Instagram. Comments start conversations that end in bookings. Questions, opinions, and ”comment X and I’ll send it to you” work well."],
+   ["Saves","They tell Instagram ”this is valuable,” and it keeps showing your post for weeks. Guides, lists, and rituals people want to come back to work well."],
+   ["Shares","The fastest way to reach people who don’t know you yet. Content where people see themselves works well: ”send this to a friend who...”"],
+   ["New followers","Grow your community. Series (parts 1, 2, 3) and content that leaves people wanting more work well."],
+   ["Bookings and sales","Turn followers into clients. Real stories, behind-the-scenes moments, Instagram Stories, and clear calls to action work well."]]}]},
+
+ {id:"formato", t:"How do you like to create content?", p:"<p>There’s no right way, just the one you can stick with.</p>",
+  campos:[
+   {k:"cara",tipo:"tarjetas",max:1,ops:[
+    ["On camera, talking to the viewer","Builds trust faster: people choose people. Ideal if you’re comfortable on camera."],
+    ["Faceless (voiceover + b-roll)","Your hands, pendulum, candles, nature, with your voice or on-screen text. Works great and is easier to film."],
+    ["Both","The best of both worlds: on camera some days, faceless on others."]]},
+   {k:"formatos",tipo:"tarjetas",max:4,l:"Which formats feel most like you?",ops:[
+    ["Reels","They get the most reach. They bring in new people."],
+    ["Carousels","The champions of saves and watch time. They teach and build your expertise."],
+    ["Single-image posts","Quick to make. Perfect for quotes, questions, and announcements."],
+    ["Stories","This is where sessions get booked: a close connection with people who already follow you."]]},
+   {k:"frecuencia",tipo:"uno",l:"How many posts a week can you realistically manage?",d:"A few on a regular basis beats a lot and then quitting.",ops:["2","3","4","5","7"]},
+   {k:"redes",tipo:"varios",l:"Where will you be posting?",ops:["Instagram","TikTok","Facebook"]},
+   {k:"tiempo",tipo:"uno",l:"How much time a week can you set aside for this?",ops:["Less than 1 hour","1–3 hours","3–5 hours","More than 5 hours"]}]},
+
+ {id:"recursos", t:"What you have on hand", p:"<p>This way I’ll write scripts you can film <b>today</b> with what you already have.</p>",
+  campos:[
+   {k:"tengo",tipo:"varios",l:"What do you have for video or photos?",ops:["My practice space / work corner","Pendulums","Crystals","Candles and incense","Cards","Plants / nature","Photos of me","Screenshots of client messages","Just my phone"]},
+   {k:"seguidores",tipo:"uno",l:"How many followers do you have right now?",ops:["Just starting out (under 500)","500–2 000","2 000–10 000","More than 10,000"]},
+   {k:"funciono",tipo:"largo",l:"Which of your posts did best, and which didn’t?",d:"Optional. If you’re not sure, leave it blank."},
+   {k:"fechas",tipo:"largo",l:"Anything special happening this month?",d:"A special offer, a workshop, an important date (full moon, change of season), your birthday."}]}
+];
+
+/* ====== RENDER DEL CUESTIONARIO ====== */
+function campoHTML(c){
+ const v = S.r[c.k];
+ const lab = c.l ? `<label class="q">${c.l}${c.d?`<span>${c.d}</span>`:""}</label>` : "";
+ if(c.tipo==="largo") return lab+`<textarea data-k="${c.k}">${esc(v)}</textarea>`;
+ if(c.tipo==="uno"||c.tipo==="varios"){
+  const sel = [].concat(v||[]);
+  let h = lab+`<div class="chips" data-k="${c.k}" data-t="${c.tipo}" data-max="${c.max||99}">`+c.ops.map(o=>`<button type="button" class="chip ${sel.includes(o)?"on":""}">${o}</button>`).join("")+`</div>`;
+  if(c.otro) h+=`<input type="text" data-k="${c.k}_otro" placeholder="Other (type it in)" value="${esc(S.r[c.k+"_otro"])}" style="margin-top:8px">`;
+  return h;
+ }
+ if(c.tipo==="tarjetas"){
+  const sel=[].concat(v||[]);
+  return lab+`<div data-k="${c.k}" data-t="tarjetas" data-max="${c.max||1}">`+c.ops.map(([a,b])=>`<button type="button" class="card-op ${sel.includes(a)?"on":""}" data-v="${a}"><b>${a}</b><small>${b}</small></button>`).join("")+`</div>`;
+ }
+ return lab+`<input type="${c.tipo||"text"}" data-k="${c.k}" value="${esc(v)}">`;
+}
+function pintarPaso(){
+ const P = PASOS[S.paso];
+ $("#prog").style.width = (S.paso/PASOS.length*100)+"%";
+ $("#main").innerHTML = `<div class="burbuja"><h2>${P.t}</h2>${P.p}</div>`+P.campos.map(campoHTML).join("")+`<div class="err" id="err"></div>`;
+ $("#atras").classList.toggle("oculto", S.paso===0);
+ $("#sig").textContent = S.paso===0 ? "Start" : S.paso===PASOS.length-1 ? "Create my plan ✨" : "Next";
+ $("#sig").disabled=false; $("#sig").onclick = siguiente; $("#atras").onclick=()=>{leer();S.paso--;guardar();pintarPaso();scrollTo(0,0)};
+ document.querySelectorAll("[data-t]").forEach(g=>{
+  g.addEventListener("click",e=>{
+   const b=e.target.closest("button"); if(!b) return;
+   const t=g.dataset.t, max=+g.dataset.max;
+   if(t==="uno"){g.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");}
+   else{ if(!b.classList.contains("on") && g.querySelectorAll(".on").length>=max){ if(max===1){g.querySelectorAll(".on").forEach(x=>x.classList.remove("on"))} else return;} b.classList.toggle("on");}
+   leer(); guardar();
+  });
+ });
+ document.querySelectorAll("input[data-k],textarea[data-k]").forEach(i=>i.addEventListener("input",()=>{leer();guardar()}));
+}
+function leer(){
+ document.querySelectorAll("input[data-k],textarea[data-k]").forEach(i=>S.r[i.dataset.k]=i.value.trim());
+ document.querySelectorAll("[data-t]").forEach(g=>{
+  const on=[...g.querySelectorAll(".on")].map(b=>b.dataset.v||b.textContent);
+  S.r[g.dataset.k] = g.dataset.t==="uno" ? (on[0]||"") : on;
+ });
+}
+function siguiente(){
+ leer(); guardar();
+ const P=PASOS[S.paso];
+ if(P.id==="hola" && !/^[^@\s]+@[^@\s]+\.\w+$/.test(S.r.mail||"")) return $("#err").textContent="To continue, enter the email you use to sign in to your student portal.";
+ if(P.id==="vos" && !S.r.nombre) return $("#err").textContent="Enter at least your name.";
+ if(P.id==="servicios" && !(S.r.servicios||[]).length && !S.r.servicios_otro) return $("#err").textContent="Check at least one service.";
+ if(P.id==="objetivo" && !(S.r.objetivo||[]).length) return $("#err").textContent="Choose at least one goal.";
+ if(P.id==="formato" && (!(S.r.cara||[]).length || !(S.r.formatos||[]).length)) return $("#err").textContent="Choose how you want to create content, and at least one format.";
+if(S.paso<PASOS.length-1){S.paso++;guardar();pintarPaso();scrollTo(0,0);return}
+ generar(1);
+}
+
+/* ====== GENERACIÓN ====== */
+const FRASES=["Reading your story…","Finding what sets you apart…","Thinking like your ideal client…","Writing hooks that stop the scroll…","Mapping out your scripts shot by shot…","Planning your carousels…","Polishing the text so it sounds like you…"];
+async function generar(semana, pieza){
+ $("#pie").classList.add("oculto"); $("#prog").style.width="100%";
+ $("#main").innerHTML=`<div class="cargando"><div class="orbe"></div><h2 style="font-family:'Cormorant Garamond',serif">Creating your content</h2><p class="frase" id="fr">${FRASES[0]}</p><p class="mini">This can take up to a minute. Keep the app open.</p></div>`;
+ let i=0; const iv=setInterval(()=>{const f=$("#fr"); if(f) f.textContent=FRASES[++i%FRASES.length]},3500);
+ try{
+  let data;
+  if(DEMO){ await new Promise(r=>setTimeout(r,1500)); data=demoData(semana); }
+  else{
+   const prev = S.plan ? {estrategia:S.plan.estrategia, titulos:Object.values(S.plan.semanas||{}).flatMap(s=>s.piezas.map(p=>p.titulo))} : null;
+   const res = await fetch(API+"/generar",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mail:S.r.mail,perfil:RUP(),semana,previo:prev,pieza})});
+   data = await res.json();
+   if(!res.ok) throw new Error(data.error||"We couldn’t create it. Please try again in a little while.");
+  }
+  S.usos = data.usos_restantes;
+  if(pieza){ const sem=S.plan.semanas[semana]; sem.piezas[pieza.i]=data.pieza; }
+  else{
+   S.plan = S.plan && semana>1 ? S.plan : {semanas:{}};
+   if(data.estrategia) S.plan.estrategia=data.estrategia;
+   S.plan.semanas[semana]=data.semana;
+  }
+  S.ver = pieza ? S.ver : (semana==1?"est":String(semana)); guardar(); pintarPlan();
+ }catch(e){
+  $("#main").innerHTML=`<div class="burbuja"><h2>Oops, something went wrong</h2><p>${esc(e.message)}</p></div>`;
+  $("#pie").classList.remove("oculto"); $("#atras").classList.add("oculto");
+  $("#sig").textContent= S.plan ? "Back to my plan" : "Try again"; $("#sig").onclick=()=>S.plan?pintarPlan():generar(semana,pieza);
+ }finally{clearInterval(iv)}
+}
+
+/* ====== RENDER DEL PLAN ====== */
+const cp = (t)=>`<div class="copiable"><button class="copiar" data-c="${esc(t)}">Copy</button>${esc(t)}</div>`;
+function piezaHTML(p,i,sem){
+ const f=(p.formato||"").toLowerCase();
+ let h=`<details class="pieza"><summary><span class="fmt ${f}">${esc(RU(p.formato))}</span><span class="tit">${esc(p.dia)} · ${esc(p.titulo)}<small>Goal: ${esc(RU(p.objetivo))} · ${esc(p.horario||"")}</small></span></summary><div class="cuerpo">`;
+ if(p.ganchos?.length) h+=`<div class="bloque"><h4>Hooks (pick one)</h4>${p.ganchos.map(cp).join("<div style='height:6px'></div>")}</div>`;
+ if(p.guion?.length) h+=`<div class="bloque"><h4>Shot-by-shot script</h4>${p.guion.map((g,n)=>`<div class="plano"><small>Frame ${n+1} · ${esc(g.duracion||"")} — ${esc(g.plano)}</small>${g.voz?`<div>🎙️ ${esc(g.voz)}</div>`:""}${g.texto_pantalla?`<div>🔤 <b>${esc(g.texto_pantalla)}</b></div>`:""}</div>`).join("")}${p.audio?`<p class="mini">🎵 ${esc(p.audio)}</p>`:""}</div>`;
+ if(p.slides?.length) h+=`<div class="bloque"><h4>Slide-by-slide carousel</h4>${p.slides.map((s,n)=>`<div class="plano"><small>Slide ${n+1} — ${esc(s.visual)}</small><div><b>${esc(s.texto)}</b></div></div>`).join("")}</div>`;
+ if(p.imagen) h+=`<div class="bloque"><h4>Image</h4><div class="plano"><small>${esc(p.imagen.visual)}</small><div><b>${esc(p.imagen.texto)}</b></div></div></div>`;
+ if(p.secuencia?.length) h+=`<div class="bloque"><h4>Story series</h4>${p.secuencia.map((s,n)=>`<div class="plano"><small>Story ${n+1}</small>${esc(s)}</div>`).join("")}</div>`;
+ if(p.caption) h+=`<div class="bloque"><h4>Caption</h4>${cp(p.caption+(p.hashtags?.length?"\n\n"+p.hashtags.join(" "):""))}</div>`;
+ if(p.como_grabar) h+=`<div class="bloque"><h4>An easy way to film it</h4><p style="margin:0">${esc(p.como_grabar)}</p></div>`;
+ if(p.por_que_funciona) h+=`<div class="porque">💡 <b>Why it’ll work:</b> ${esc(p.por_que_funciona)}</div>`;
+ h+=`<button class="btn sec" style="width:100%;margin-top:12px" data-otra="${sem}|${i}">🔄 Another version of this post</button></div></details>`;
+ return h;
+}
+function pintarPlan(){
+ const P=S.plan, E=P.estrategia||{}, sems=Object.keys(P.semanas).sort();
+ const ver=S.ver||"est";
+ $("#sub").textContent="Plan: "+(S.r.nombre||"your month");
+ let tabs=`<div class="tabs"><button data-v="est" class="${ver==="est"?"on":""}">Strategy</button>`+[1,2,3,4].map(n=>`<button data-v="${n}" class="${ver==n?"on":""}">Week ${n}${P.semanas[n]?"":" 🔒"}</button>`).join("")+`<button data-v="perfil">My info</button></div>`;
+ let c="";
+ if(ver==="est"){
+  c=`<div class="burbuja"><h2>Your strategy for the month</h2><p>${esc(E.resumen)}</p></div>`;
+  if(E.pilares?.length) c+=`<div class="bloque"><h4>Your content pillars</h4>${E.pilares.map(p=>`<div class="plano"><b>${esc(p.nombre)}</b><small>${esc(p.para_que)}</small></div>`).join("")}</div>`;
+  if(E.bio) c+=`<div class="bloque"><h4>Your new bio</h4>${cp(E.bio)}</div>`;
+  if(E.destacadas?.length) c+=`<div class="bloque"><h4>Highlights</h4><p>${E.destacadas.map(esc).join(" · ")}</p></div>`;
+  if(E.respuestas_comentarios?.length) c+=`<div class="bloque"><h4>How to reply to comments so people book a session</h4>${E.respuestas_comentarios.map(cp).join("<div style='height:6px'></div>")}</div>`;
+  if(E.mensaje_privado) c+=`<div class="bloque"><h4>Message for people who DM you</h4>${cp(E.mensaje_privado)}</div>`;
+  if(E.metricas) c+=`<div class="tip"><b>What to check at the end of each week:</b> ${esc(E.metricas)}</div>`;
+ } else if(ver==="perfil"){
+  c=`<div class="burbuja"><h2>Your info</h2><p>If you change anything, your upcoming weeks will reflect the updates.</p></div><button class="btn" style="width:100%" id="editar">Edit my answers</button>`;
+ } else if(P.semanas[ver]){
+  const s=P.semanas[ver];
+  c=`<div class="burbuja"><h2>${/^(week|semana)/i.test(s.foco||"")?esc(s.foco):"Week "+ver+": "+esc(s.foco)}</h2><p class="mini">Tap a post to open it.</p></div>`+s.piezas.map((p,i)=>piezaHTML(p,i,ver)).join("");
+ } else {
+  c=`<div class="burbuja"><h2>Week ${ver}</h2><p>When you finish the last one (or whenever you like), I’ll put it together. I’ll keep track of the ideas you’ve already had so nothing repeats.</p></div><button class="btn oro" style="width:100%" id="gen" data-s="${ver}">Create week ${ver} ✨</button>`;
+ }
+ $("#main").innerHTML=tabs+c+(S.usos!=null?`<p class="usos">Generations left this month: ${S.usos}.</p>`:"");
+ $("#main").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{S.ver=b.dataset.v;guardar();pintarPlan();scrollTo(0,0)});
+ $("#main").querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent="Copied!";setTimeout(()=>b.textContent="Copy",1500)})});
+ $("#main").querySelectorAll("[data-otra]").forEach(b=>b.onclick=()=>{const[s,i]=b.dataset.otra.split("|");generar(s,{i:+i,actual:S.plan.semanas[s].piezas[i]})});
+ const g=$("#gen"); if(g) g.onclick=()=>generar(+g.dataset.s);
+ const ed=$("#editar"); if(ed) ed.onclick=()=>{S.paso=1;guardar();$("#pie").classList.remove("oculto");pintarPaso()};
+ $("#pie").classList.add("oculto");
+}
+
+/* ====== DEMO (para probar la pantalla sin gastar) ====== */
+function demoData(n){return {usos_restantes:29,estrategia:{resumen:"This month, we’re positioning you as a holistic practitioner who explains the unseen simply, with no fluff. Faceless Reels to reach new people, carousels to earn saves, and stories to lead people to book a session.",pilares:[{nombre:"What no one explains to you",para_que:"Saves and expertise"},{nombre:"Stories from practice",para_que:"Trust and session bookings"}],bio:"Holistic practitioner 🌙\nI help you let go of what you’re carrying without realizing it\nHebrew pendulum · Biometers\n👇 Comment “CLEANSE”",destacadas:["Start here","Stories","Sessions"],respuestas_comentarios:["Thank you for having the courage to share! 💜 I’ll send you a private message."],mensaje_privado:"Hi there! Thank you for your comment 💜 ...",metricas:"Saves and comments on each post."},
+ semana:{foco:"So people get to know you",piezas:[{dia:"Monday",formato:"Reel",titulo:"3 signs you’re carrying someone else’s energy",objetivo:"Saves",horario:"20:00",ganchos:["If this happens to you in the evenings, it isn’t tiredness","No one’s told you this, but it isn’t yours"],guion:[{plano:"Hands holding a pendulum in front of a candle",duracion:"0–2 sec",voz:"If this happens to you in the evenings, it isn’t tiredness.",texto_pantalla:"It isn’t tiredness"}],audio:"Calm music, played softly",caption:"Sound familiar? Save this for your next heavy evening 🌙",hashtags:["#holistic"],como_grabar:"Phone propped against a glass, light from a window.",por_que_funciona:"It names something the viewer recognizes and sparks curiosity."},
+{dia:"Wednesday",formato:"Carousel",titulo:"A 5-step cleanse",objetivo:"Saves",horario:"19:00",slides:[{texto:"Do this before bed",visual:"Photo of a candle and pendulum"}],caption:"Save this for later 💾",hashtags:[],por_que_funciona:"It’s the kind of how-to people come back to."}]}}}
+
+/* ====== ARRANQUE ====== */
+if(DEMO && location.hash==="#plan"){const d=demoData(1);S={r:{nombre:"Lu"},paso:0,usos:29,plan:{estrategia:d.estrategia,semanas:{1:d.semana}},ver:"1"};pintarPlan()}
+else if(S.plan){pintarPlan()} else pintarPaso();
+</script>
+</body>
+</html>

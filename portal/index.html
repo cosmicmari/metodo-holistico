@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My Student Portal · Integral Holistic Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#2b1d5c;--verde:#6a4bb8;--verde2:#2b1d5c;--claro:#efe8fb;--oro:#d8b46a;--noche:#130e29;--noche2:#1f1645;--lila:#b9a2f2;--oro2:#f3dfa8;--perg:#f8f2e7;--tinta:#2a2140;--gris:#5d5470}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,sans-serif;background:var(--perg);color:var(--tinta);font-size:15px}
+header{background:linear-gradient(135deg,var(--noche),var(--azul));color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-family:'Cormorant Garamond',serif;font-size:23px;margin:0;color:var(--oro2);line-height:1.1}
+header button{background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.wrap{max-width:620px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(58,24,104,.08);margin-bottom:16px}
+h2{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 10px}
+input{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px}
+.tile.cajita{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#fff4f8,#f3e8ff);border:1.5px solid #e7a9c8}.tile.cajita b{font-size:24px}.tile.cajita small{color:var(--tinta);font-size:13.5px}
+#v-cajita textarea{width:100%;min-height:150px;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px;resize:vertical}
+#v-cajita .tps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}#v-cajita .tps button{border:1.5px solid #d9cdee;background:#fff;color:var(--tinta);border-radius:20px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}#v-cajita .tps button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+#v-cajita .an{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;color:var(--gris);line-height:1.4}#v-cajita .an input{width:20px;height:20px;flex:none;margin-top:1px}#v-cajita .okc{background:var(--claro);border-radius:12px;padding:14px;margin-top:12px;color:var(--azul)}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
+.err{color:#c0392b;margin-top:10px;font-size:14px}
+.sec{scroll-margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;line-height:1.15;margin:24px 0 8px;color:var(--verde2)}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:14px;margin:8px 0;box-shadow:0 1px 6px rgba(58,24,104,.07);cursor:pointer;text-decoration:none;color:inherit}
+.it .ic{font-size:24px;width:34px;text-align:center}
+.it .t{flex:1;font-weight:700}
+.it .s{font-size:13px;color:var(--gris);font-weight:400}
+.media{margin:6px 0 12px}
+.media video,.media audio{width:100%;border-radius:12px}
+/* 4/12 (Mari): bienvenida al Imperio Mistico, arriba de todo, dorada y legible */
+.imperio{text-align:center;margin:4px 0 14px}
+.imperio small{display:block;font:500 11px Montserrat,sans-serif;letter-spacing:4px;color:#b9a2f2;text-transform:uppercase}
+.imperio b{display:block;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(22px,6.6vw,32px);letter-spacing:1.5px;line-height:1.2;margin-top:4px;background:linear-gradient(180deg,#fff6d8 0%,#f3dfa8 35%,#d8b46a 70%,#b8913f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(216,180,106,.45))}
+.imperio i{display:block;font-style:normal;color:#d8b46a;letter-spacing:8px;font-size:11px;margin-top:6px}
+/* 4/12 (Mari): ruleta, una sola vez por alumna */
+#rul .pc{max-width:380px}#rul .rw{position:relative;width:260px;height:260px;margin:6px auto 14px}
+#rul .rd{width:100%;height:100%;border-radius:50%;border:5px solid #d8b46a;box-shadow:0 0 30px rgba(216,180,106,.45);background:conic-gradient(#6a4bb8 0 45deg,#2b1d5c 45deg 90deg,#6a4bb8 90deg 135deg,#2b1d5c 135deg 180deg,#6a4bb8 180deg 225deg,#2b1d5c 225deg 270deg,#6a4bb8 270deg 315deg,#2b1d5c 315deg 360deg);transition:transform 4.6s cubic-bezier(.17,.67,.12,1);position:relative}
+#rul .rd span{position:absolute;left:50%;top:50%;width:110px;margin-left:-55px;text-align:center;font:600 12px Montserrat,sans-serif;color:#f3dfa8;transform-origin:50% 0}
+#rul .rf{position:absolute;top:-10px;left:50%;margin-left:-13px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #f3dfa8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
+#rul .rc{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(#f3dfa8,#d8b46a);box-shadow:0 0 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:22px}
+#premio{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:50;background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:#130e29;border:0;border-radius:999px;padding:10px 16px;font:600 13px Montserrat,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+/* 4/12 (Mari): pop-ups al azar, como mucho 1 por visita y no siempre */
+#pop{position:fixed;inset:0;z-index:9999;background:rgba(10,6,25,.62);display:flex;align-items:center;justify-content:center;padding:18px;animation:popIn .35s ease}
+#pop .pc{position:relative;max-width:360px;width:100%;border-radius:22px;padding:26px 20px 20px;text-align:center;color:#f8f2e7;background:radial-gradient(120% 80% at 50% 0%,#3a2780,#130e29 75%);border:1px solid rgba(216,180,106,.55);box-shadow:0 0 40px rgba(185,162,242,.35)}
+#pop .pi{font-size:38px;line-height:1}#pop h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;color:#f3dfa8;margin:10px 0 6px;line-height:1.15}
+#pop p{font-size:14px;line-height:1.5;margin:0 0 16px;color:#e9e1f7}#pop .pb{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:#130e29;font:600 15px Montserrat,sans-serif;cursor:pointer}
+#pop .px{position:absolute;top:8px;right:12px;background:none;border:0;color:#b9a2f2;font-size:24px;cursor:pointer}#pop .pl{display:block;margin-top:10px;font-size:12.5px;color:#b9a2f2;background:none;border:0;cursor:pointer;width:100%}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#app{position:fixed;inset:0;background:#fff;z-index:9;display:none;flex-direction:column}
+#app .bar{background:var(--azul);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+#app iframe{flex:1;border:0;width:100%}
+.hola{background:var(--claro);border-radius:12px;padding:14px;margin-bottom:6px}
+.ses{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 6px rgba(58,24,104,.09);border-top:4px solid var(--oro)}.ses h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;color:var(--azul)}.ses .d{font-size:14px;color:var(--gris);margin:6px 0 10px;line-height:1.45}.ses .pr{font-weight:700;color:var(--verde2);margin:4px 0 10px}.ses a{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px;margin-top:7px}.ses a.mp{background:#009ee3}.sesint{background:var(--claro);border-radius:12px;padding:14px;font-size:15px;line-height:1.5}
+.lock{background:#fff;border:2px dashed #d9cdee;border-radius:14px;padding:16px;margin:10px 0;position:relative}
+.lock .t{font-weight:700;opacity:.75;padding-right:78px}
+.lock .s{font-size:14px;color:var(--gris);margin:4px 0 10px}
+.lock .p{position:absolute;top:14px;right:14px;background:var(--oro);color:var(--azul);font-weight:700;font-size:13px;border-radius:20px;padding:3px 10px}
+.lock a{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 16px}
+.vista{display:none}.vista.on{display:block}
+body.dentro .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{display:flex;flex-direction:column;gap:3px;min-height:100px;background:#fff;border-radius:16px;padding:15px;text-decoration:none;color:var(--tinta);box-shadow:0 2px 10px rgba(43,29,92,.1);border:1px solid #e6dbf6}
+.tile .ic{font-size:27px;line-height:1.2}.tile b{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1;color:var(--azul)}.tile small{color:var(--gris);font-size:12.5px;line-height:1.35}
+.tile.gratis{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,#fffaf0,var(--oro2));border:1.5px solid var(--oro)}
+.tile.gratis b{font-size:25px}.tile.gratis small{color:var(--tinta);font-size:14px}.tile.gratis em{font:700 12px Montserrat,sans-serif;background:var(--azul);color:#fff;border-radius:20px;padding:4px 10px;vertical-align:middle;white-space:nowrap}
+.tile.tienda{min-height:0;grid-column:1/-1;background:linear-gradient(135deg,var(--noche),var(--azul));border:1.5px solid var(--oro)}
+.tile.ancho{grid-column:1/-1;min-height:0}
+.tile.tienda b{color:var(--oro2);font-size:25px}
+/* 8/12 (Mari): quien compro algo suelto ve el Metodo BLOQUEADO con su link para desbloquear */
+.desbl{display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--noche),var(--verde));border:1.5px solid var(--oro);border-radius:16px;padding:16px;margin:12px 0}
+.desbl b{display:block;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--oro2);line-height:1.15}
+.desbl small{display:block;font-size:14px;margin-top:6px;line-height:1.4}
+.desbl span{display:inline-block;margin-top:10px;background:var(--oro);color:var(--noche);font-weight:700;border-radius:20px;padding:7px 14px;font-size:14px}
+.tile.metodo{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,var(--noche2),var(--verde));border:1.5px dashed var(--oro)}
+.tile.metodo b{color:var(--oro2);font-size:24px}
+.tile.metodo small{color:#fff;font-size:14px}
+.it.bloq{opacity:.62;text-decoration:none;color:inherit}
+.it.bloq .s{color:var(--verde)}
+.ficha .pagar.met{font-size:17px;padding:16px;background:linear-gradient(135deg,var(--verde),var(--azul))}.tile.tienda small{color:#fff;font-size:14px}
+.tile:active,.prod:active{transform:scale(.985)}
+a:focus-visible,button:focus-visible,.it:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.volver{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:700;text-decoration:none}
+.vt{font-family:'Cormorant Garamond',serif;font-size:31px;line-height:1.1;margin:2px 0 6px;color:var(--azul)}
+.prod{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--oro);border-radius:14px;padding:13px;margin:9px 0;text-decoration:none;color:var(--tinta)}
+.prod .ic{font-size:25px;width:32px;text-align:center;flex:none}.prod .t{flex:1;min-width:0;font-weight:700;line-height:1.3}.prod .s{font-size:13px;font-weight:500;color:var(--gris);margin-top:2px}
+.prod .pp{flex:none;text-align:right;font-weight:700;font-size:14px;color:var(--azul);white-space:nowrap}.prod .pp span{display:inline-block;background:var(--oro);color:var(--noche);border-radius:20px;padding:4px 12px;margin-top:5px;font-size:13px}
+.ficha{background:#fff;border-radius:16px;padding:18px;border-top:4px solid var(--oro);box-shadow:0 2px 10px rgba(43,29,92,.1)}
+.ficha .precio{font-size:20px;font-weight:700;color:var(--azul);margin:8px 0 12px}.ficha img{width:100%;border-radius:12px;margin:14px 0 0;display:block}.ficha p{line-height:1.6;margin:16px 0 0}
+.ficha .pagar{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin-top:9px}.ficha .pagar.mp{background:#0072ad}
+.vidriera{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.vidriera a{flex:0 0 46%;scroll-snap-align:start;text-decoration:none;color:#fff;background:linear-gradient(160deg,#2b1d5c,#130e29);border:1.5px solid var(--oro);border-radius:16px;padding:6px 6px 10px;box-shadow:0 4px 16px rgba(19,14,41,.35)}.vidriera video{width:100%;aspect-ratio:9/16;border-radius:11px;display:block;background:#130e29}.vidriera b{display:block;font-size:13px;line-height:1.25;margin:8px 4px 3px}.vidriera span{display:block;font-size:12px;color:var(--oro2,#f0d48f);margin:0 4px;font-weight:700}
+.ficha .vid{width:100%;aspect-ratio:9/16;border-radius:14px;display:block;margin:6px 0 14px;background:#130e29;box-shadow:0 0 0 1.5px var(--oro)}
+.ficha .nota{font-size:13px;color:var(--gris);line-height:1.45;margin-top:10px}
+#nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--noche);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:center}
+body.dentro #nav{display:flex}
+#nav a{flex:1 1 0;min-width:0;max-width:124px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e6dbf6;text-decoration:none;font-size:11.5px;font-weight:600;border-radius:12px}
+#nav a i{font-style:normal;font-size:20px;line-height:1.1}#nav a.on{background:var(--azul);color:#fff}#nav a.nt{background:var(--oro);color:var(--noche);font-weight:700}
+.vertodo{display:block;text-align:center;margin:8px 0 16px;padding:12px;border-radius:12px;background:var(--oro);color:var(--noche);font-weight:700;text-decoration:none}
+/* 13/12: contador del reto de manifestacion (termina 2/1/2027 23:59 AR) */
+#reto{margin:0 0 16px;padding:14px 12px 12px;border-radius:20px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,#3a2a6e 0%,#1b1438 70%);border:1px solid rgba(216,180,106,.55);box-shadow:0 0 24px rgba(185,162,242,.25)}
+#reto small{display:block;font:600 11px Montserrat,sans-serif;letter-spacing:3px;color:#d8b46a;text-transform:uppercase}
+#reto h3{margin:4px 0 10px;font:700 clamp(18px,5vw,24px) "Cormorant Garamond",serif;color:#fff6d8}
+#reto .cr{display:flex;justify-content:center;gap:8px}
+#reto .cr div{min-width:56px;padding:8px 4px;border-radius:12px;background:rgba(255,246,216,.07);border:1px solid rgba(216,180,106,.35)}
+#reto .cr b{display:block;font:700 26px "Cormorant Garamond",serif;background:linear-gradient(180deg,#fff6d8,#d8b46a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#reto .cr span{font:500 10px Montserrat,sans-serif;color:#b9a2f2;letter-spacing:1px;text-transform:uppercase}
+#reto p{margin:10px 0 0;font:500 12px Montserrat,sans-serif;color:#e9e1ff}
+/* 1/12: cartel de novedades */
+#cartel{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:3px;margin:0 0 16px;animation:halo 3.2s ease-in-out infinite}
+#cartel:before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;background:conic-gradient(#d8b46a,#fff6d8,#b9a2f2,#6a4bb8,#d8b46a,#fff6d8,#b9a2f2,#6a4bb8,#d8b46a);animation:gira 9s linear infinite}
+.cie{position:relative;overflow:hidden;border-radius:19px;padding:17px 13px 13px;background:radial-gradient(circle at 88% 0,#7a52cf 0,transparent 42%),radial-gradient(circle at 0 100%,#4b2c93 0,transparent 45%),linear-gradient(160deg,#130e29,#2b1d5c)}
+.cie>*{position:relative}
+.cie .est{position:absolute;inset:0;pointer-events:none}.est i{position:absolute;font-style:normal;color:#fff3cf;text-shadow:0 0 9px #f3dfa8;animation:titila 2.6s ease-in-out infinite}
+.cie .fugaz{position:absolute;top:14px;left:-110px;width:100px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff6d8);transform:rotate(14deg);animation:fugaz 6s ease-in infinite;pointer-events:none}
+.cie h2{font-size:29px;line-height:1.05;text-align:center;margin:0 0 3px;color:#f3dfa8;background:linear-gradient(100deg,#f3dfa8 35%,#fff 50%,#f3dfa8 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:brilla 4.5s linear infinite}
+.cie .ab{text-align:center;color:#e6dbf6;font-size:13.5px;margin:0 0 10px}
+.cie .gr{display:flex;align-items:center;gap:8px;color:#f3dfa8;font-weight:700;font-size:13px;margin:11px 2px 6px}.cie .gr em{font:700 11.5px Montserrat,sans-serif;background:#f3dfa8;color:#130e29;border-radius:20px;padding:3px 10px}
+.nv{display:flex;align-items:center;gap:12px;min-height:86px;background:rgba(255,255,255,.1);border:1px solid rgba(243,223,168,.6);border-radius:15px;padding:9px 11px 9px 9px;margin:7px 0;color:#fff;text-decoration:none}
+.nv:active{transform:scale(.985)}.nv .fo{flex:none;width:68px;height:68px;border-radius:11px;object-fit:cover;box-shadow:0 0 16px rgba(243,223,168,.5)}
+.nv .pl{flex:none;width:52px;height:52px;margin:0 8px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:linear-gradient(135deg,#fff3cf,#d8b46a);color:#2b1d5c;font-size:20px;animation:onda 2.2s ease-out infinite}
+.nv .tx{flex:1;min-width:0}.nv b{display:block;font-size:15px;line-height:1.27}.nv small{display:block;color:#dccff5;font-size:12.5px;line-height:1.35;margin-top:3px}
+/* 2/12: item destacado del cartel, primero y mas grande */
+.nv.dest{min-height:112px;border:2px solid #f3dfa8;background:linear-gradient(135deg,rgba(243,223,168,.28),rgba(185,162,242,.22));box-shadow:0 0 22px rgba(243,223,168,.55)}.nv.dest b{font-size:18px}.nv.dest .pl{width:60px;height:60px;font-size:24px}
+.nv .va{display:block;font-size:12.5px;color:#f3dfa8;font-weight:700;margin-top:5px}
+.nv .nu{display:inline-block;background:#f3dfa8;color:#130e29;font-weight:700;font-size:10.5px;letter-spacing:.06em;border-radius:20px;padding:2px 8px;margin-bottom:4px}
+.nv.visto .nu,.nv.visto .pl{animation:none}.nv.visto .nu{background:none;color:#dccff5;padding:0;letter-spacing:0}
+.irt{display:block;text-align:center;background:linear-gradient(100deg,#d8b46a,#fff3cf,#d8b46a);color:#130e29;font-weight:700;font-size:16px;text-decoration:none;border-radius:13px;padding:14px;margin-top:11px}
+#cinta{display:none;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;margin:0 0 10px;border-radius:13px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#f3dfa8;background:linear-gradient(120deg,#130e29,#4b2c93);border:1.5px solid #d8b46a;animation:halo 3.2s ease-in-out infinite}#cinta.on{display:flex}
+.gancho{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;line-height:1.15;color:var(--azul);margin:0 0 8px}.ficha ul{padding:0;margin:14px 0 0;list-style:none}.ficha li{position:relative;padding-left:27px;margin:10px 0;line-height:1.45}.ficha li:before{content:"✨";position:absolute;left:0}
+.ficha p.sub{margin:0 0 4px}.gratisya{display:inline-block;background:var(--azul);color:#fff;font-weight:700;font-size:12px;border-radius:20px;padding:4px 11px;margin-bottom:10px}
+.oir{display:block;width:100%;border:0;border-radius:14px;padding:16px;margin-top:14px;background:linear-gradient(100deg,#d8b46a,#f3dfa8);color:var(--noche);font:700 17px Montserrat,sans-serif;cursor:pointer}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes halo{0%,100%{box-shadow:0 0 14px rgba(185,162,242,.55)}50%{box-shadow:0 0 30px rgba(216,180,106,.95)}}
+@keyframes titila{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}@keyframes brilla{from{background-position:120% 0}to{background-position:-130% 0}}
+@keyframes fugaz{0%,72%{transform:translateX(0) rotate(14deg);opacity:0}76%{opacity:1}100%{transform:translate(820px,200px) rotate(14deg);opacity:0}}
+@keyframes onda{0%{box-shadow:0 0 0 0 rgba(243,223,168,.75)}80%,100%{box-shadow:0 0 0 15px rgba(243,223,168,0)}}
+@media(prefers-reduced-motion:reduce){#cartel,#cartel *,#cartel:before,#cinta{animation:none!important}.est i{opacity:.8}.fugaz{display:none}}
+/* 1/12 (Mari): aula magica. Cielo suave de fondo, lo que se lee va en perla, y los destellos solo al tocar. */
+html{background:#130e29}body{background:transparent;color:var(--tinta);min-height:100vh}
+#cielo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#171033 0,#2a1d5f 48%,#4a3390 100%)}
+#cielo .aurora{position:absolute;width:150vmax;height:95vmax;left:-35vmax;top:-32vmax;background:radial-gradient(closest-side,rgba(150,112,236,.5),transparent);animation:aurora 34s ease-in-out infinite alternate}
+#cielo .aurora.b{left:auto;right:-65vmax;top:auto;bottom:-42vmax;background:radial-gradient(closest-side,rgba(216,180,106,.26),transparent);animation-duration:46s}
+#cielo .lej,#cielo .cer{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 22px 34px,#fff,transparent),radial-gradient(1px 1px at 118px 92px,#dccff5,transparent),radial-gradient(1.4px 1.4px at 176px 22px,#f3dfa8,transparent),radial-gradient(1px 1px at 64px 168px,#fff,transparent),radial-gradient(1px 1px at 208px 196px,#dccff5,transparent);background-size:240px 230px;opacity:.75}
+#cielo .cer{background-image:radial-gradient(1.8px 1.8px at 70px 60px,#fff6d8,transparent),radial-gradient(1.6px 1.6px at 290px 210px,#fff,transparent),radial-gradient(2px 2px at 180px 350px,#f3dfa8,transparent);background-size:380px 410px;animation:respira 7s ease-in-out infinite}
+header{background:linear-gradient(180deg,rgba(19,14,41,.96),rgba(43,29,92,.55));border-bottom:1px solid rgba(216,180,106,.5);padding:13px 16px;gap:12px}
+header .luna{flex:none;width:58px;height:58px;border-radius:50%;box-shadow:0 0 24px rgba(243,223,168,.5)}header .luna svg{display:block;width:100%;height:100%}
+header .tt{flex:1;min-width:0}header h1{font-size:25px}header .mh{display:block;font:600 10.5px Montserrat,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#dccff5;margin-bottom:3px}
+header .fase{font-size:12.5px;line-height:1.35;color:#eee6fb;margin-top:4px}header .fase b{color:var(--oro2);font-weight:600}
+header button{flex:none;border-color:rgba(243,223,168,.55)}
+.wrap{position:relative}
+.sv{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em;flex:none}.sv .ll{fill:currentColor;stroke:none}
+.sec,.vt{color:var(--oro2)}.vt .sv{margin-right:10px}.sec .sv{margin-right:8px}.volver{color:#e6dbf6}
+.vt:after{content:"✦  ☾  ✦";display:block;font:400 12px Montserrat,sans-serif;letter-spacing:.3em;color:var(--oro);margin-top:9px}
+.hola,.sesint{background:rgba(255,255,255,.09)!important;border:1px solid rgba(185,162,242,.45);color:#f6f1ff!important;border-radius:14px;line-height:1.45}.hola b{color:var(--oro2)}
+.pie{font-size:13px;color:#dccff5;line-height:1.5;text-align:center;margin-top:18px}#aula .err{color:#ffc9c0}
+.card,.it,.ses,.ficha,.prod{background:linear-gradient(160deg,#fffdf8,#f8f2e7)}
+.it{border:1px solid rgba(216,180,106,.65)}.it .ic{font-size:28px;color:#6a4bb8;display:grid;place-items:center;width:36px}
+.prod .ic{font-size:30px;color:#6a4bb8;display:grid;place-items:center;width:34px}
+.tile{position:relative;overflow:hidden;color:#f6f1ff;background:linear-gradient(155deg,rgba(116,83,196,.5),rgba(43,29,92,.72));border:1px solid rgba(216,180,106,.62);box-shadow:0 6px 18px rgba(10,6,28,.35);transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile:before{content:"";position:absolute;right:-70px;top:-70px;width:170px;height:170px;pointer-events:none;color:rgba(243,223,168,.42);background:radial-gradient(circle,transparent 47px,currentColor 48px,transparent 49.2px,transparent 61px,currentColor 62px,transparent 63.2px,transparent 79px,currentColor 80px,transparent 81px);opacity:.75}
+.tile .ic{font-size:36px;color:var(--oro2);filter:drop-shadow(0 0 7px rgba(243,223,168,.5))}.tile b{color:var(--oro2)}.tile small{color:#eee6fb}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);border-color:var(--oro2);box-shadow:0 8px 26px rgba(216,180,106,.3)}}
+.tile.gratis{background:linear-gradient(135deg,#fffaf0,#f3dfa8);border:1.5px solid #fff3cf}.tile.gratis .ic{color:#4b2c93;filter:none}.tile.gratis b{color:var(--azul)}.tile.gratis small{color:var(--tinta)}.tile.gratis:before{color:rgba(75,44,147,.3)}
+.tile.tienda{background:linear-gradient(135deg,#6a4bb8,#2b1d5c);border:1.5px solid var(--oro2)}
+.tile.tienda:after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(100deg,transparent,rgba(255,246,216,.34),transparent);transform:translateX(-130px) skewX(-18deg);animation:pasa 8s ease-in-out infinite}
+.vista.on{animation:aparece .5s ease-out}
+#nav{background:#130e29;border-top:1px solid rgba(216,180,106,.55)}#nav a i{font-size:23px;color:var(--oro2)}#nav a.nt i{color:var(--noche)}#nav a.on{background:#4b2c93}
+#login{border:1px solid var(--oro);box-shadow:0 0 34px rgba(185,162,242,.4);margin-top:26px}#login h2{color:var(--azul);font-size:28px}#login .btn{background:linear-gradient(100deg,#6a4bb8,#2b1d5c)}
+.chispa{position:fixed;z-index:20;pointer-events:none;color:#f3dfa8;text-shadow:0 0 8px #fff3cf,0 0 2px #a67c1e;line-height:1}
+@keyframes aurora{to{transform:translate(9vmax,6vmax) scale(1.08)}}@keyframes respira{0%,100%{opacity:.35}50%{opacity:.95}}
+@keyframes pasa{0%,65%{transform:translateX(-130px) skewX(-18deg)}100%{transform:translateX(760px) skewX(-18deg)}}@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cielo *,.tile:after,.vista.on{animation:none!important}.tile:after{display:none}}
+
+textarea{width:100%;min-height:120px;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px;resize:vertical}
+select{width:100%;padding:13px;border:1.5px solid #d9cdee;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--tinta)}
+.card label{display:block;font-weight:700;margin:14px 0 5px}.ok{color:#2c6e49;font-weight:600;margin-top:10px;font-size:14px}
+.tile.preg{grid-column:1/-1;min-height:0;background:linear-gradient(135deg,var(--noche2),var(--verde));border:1.5px solid var(--oro)}.tile.preg b{color:var(--oro2);font-size:25px}.tile.preg small{color:#fff;font-size:14px}.tile.preg .sv{color:var(--oro2)}
+.pr{background:#fff;border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 1px 6px rgba(58,24,104,.09)}.pr .f{font-size:12.5px;color:var(--gris)}.pr .q{font-weight:600;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.pr .a{background:var(--claro);border-left:4px solid var(--oro);border-radius:10px;padding:12px;margin-top:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.pr .a b{display:block;color:var(--azul);margin-bottom:3px}.pr .e{color:var(--gris);font-size:14px;margin-top:9px}
+.media .nota{color:#e6dbf6;font-size:13px;line-height:1.45}.media>a[target]{color:var(--oro2)!important}.media .err{background:#fff;border-radius:12px;padding:12px}
+#nav a{font-size:10.5px;letter-spacing:-.2px}
+.ficha ul{line-height:1.5;padding-left:20px}.ficha .gancho{font:700 23px/1.2 "Cormorant Garamond",serif;color:var(--azul)}
+</style>
+</head>
+<body>
+<div id="cielo" aria-hidden="true"><div class="aurora"></div><div class="aurora b"></div><div class="lej"></div><div class="cer"></div></div>
+<header><span class="luna" id="luna" aria-hidden="true"></span><div class="tt"><span class="mh">International School of Holistic Therapies</span><h1>My Classroom</h1><div class="fase" id="fase"></div></div><button id="salir" style="display:none" onclick="salir()">Sign out</button></header>
+<div class="wrap">
+ <div class="card" id="login">
+  <h2>Sign in with your email</h2>
+  <p>Enter the email you used when you enrolled.</p>
+  <input id="mail" type="email" placeholder="pochta@mail.com" autocomplete="email" aria-label="Email">
+  <button class="btn" onclick="entrar()">Sign in</button>
+  <div class="err" id="err" role="alert"></div>
+ </div>
+ <a id="cinta" href="#inicio"></a>
+ <div id="aula"></div>
+</div>
+<nav id="nav" aria-label="Classroom menu"><a href="#inicio" data-v="inicio"><i data-sv="inicio"></i>Menu</a><a href="#formacion" data-v="formacion"><i data-sv="formacion"></i>Curriculum</a><a href="#apps" data-v="apps"><i data-sv="apps"></i>Apps</a><a href="#pendulo" data-v="pendulo"><i data-sv="pendulo"></i>Pendulum</a><a href="#preguntas" data-v="preguntas" class="nt"><i data-sv="preguntas"></i>Questions</a></nav>
+<div id="app"><div class="bar"><b id="appTit"></b><button onclick="cerrarApp()" style="background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px">Back to the classroom</button></div><iframe id="appFrame" title="App"></iframe></div>
+<script>
+const DEMO=null,BUZON="",SOPORTE="";
+const E4=(x,y,r)=>`<path class="ll" d="M${x} ${y-r}q${r*.18} ${r*.82} ${r} ${r}q${-r*.82} ${r*.18} ${-r} ${r}q${-r*.18} ${-r*.82} ${-r} ${-r}q${r*.82} ${-r*.18} ${r} ${-r}z"/>`;
+const TRAZO={
+ inicio:'<path d="M4 20V11a8 8 0 0 1 16 0v9M2.5 20h19M9 20v-5a3 3 0 0 1 6 0v5"/>'+E4(12,8,2.4),
+ empeza:'<path d="M15.5 3.5a8.8 8.8 0 1 0 5 12.6A7.6 7.6 0 0 1 15.5 3.5z"/>'+E4(18.5,7.5,2.4),
+ formacion:'<path d="M12 20c-2.4-1.8-5.600-2.300-9-2V7c3.400-.3 6.600.2 9 2 2.400-1.800 5.600-2.300 9-2v11c-3.400-.3-6.600.2-9 2zM12 9v11"/>'+E4(12,4.2,2.6),
+ clases:'<circle cx="12" cy="10" r="7.200"/><path d="M7.500 16.500 6 20.500h12l-1.500-4"/>'+E4(12,10,3.6),
+ apps:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.600"/><path d="M10.700 18.700h2.600"/>'+E4(12,10,3.4),
+ gratis:'<path d="M4 11.500h16V21H4zM3 7.500h18v4H3zM12 7.500V21M12 7.500C9.500 7.500 7.500 6.500 7.500 4.800 7.500 2.500 11 2.700 12 7.500c1-4.800 4.500-5 4.500-2.700 0 1.700-2 2.700-4.500 2.700z"/>',
+ tienda:'<path d="M5 8.500h14l1 12.500H4zM8.500 8.500V7a3.500 3.500 0 0 1 7 0v1.500"/>'+E4(12,14.8,3.2),
+ sesiones:'<path d="M2 12.500c3-5 6.300-7 10-7s7 2 10 7c-3 4.500-6.300 6.500-10 6.500s-7-2-10-6.500z"/><circle cx="12" cy="12.300" r="3.600"/><path d="M12 2.800V1.300M6.500 4 5.700 2.700M17.500 4l.8-1.300"/>'+E4(12,12.3,2),
+ compras:'<path d="M7 4h10l4 5.500L12 21 3 9.500zM3 9.500h18M9 9.500 12 21l3-11.500M9 9.500 12 4l3 5.500"/>',
+ mas:E4(10,13,7.5)+E4(18.5,5.5,3.4)+E4(19,18.5,2.4),
+ consultantes:'<circle cx="8" cy="8" r="4.800"/><path d="m11.500 11.500 9 9M17 17l2.500-2.500M14.300 14.300l1.700-1.700"/>'+E4(8,8,2.2),
+ pendulo:'<circle cx="12" cy="3" r="1.200"/><path d="M12 4.200v7.300M9.800 11.500h4.400l.8 4.500-3 5.500-3-5.500zM3.500 17c1 2 2.500 3.300 4.500 4M20.500 17c-1 2-2.500 3.300-4.500 4"/>',
+ audio:'<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5.500A1.500 1.500 0 0 1 4 18.500zM20 14h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z"/>',
+ video:'<circle cx="12" cy="12" r="9"/><path class="ll" d="m10 8 6.200 4-6.200 4z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/>'};
+TRAZO.pdf=TRAZO.formacion;TRAZO.app=TRAZO.apps;TRAZO.otros=TRAZO.mas;
+const sv=k=>TRAZO[k]?`<svg class="sv" viewBox="0 0 24 24" aria-hidden="true">${TRAZO[k]}</svg>`:"";
+
+TRAZO.preguntas='<path d="M4 5.500h16v10.500H11l-4.500 4v-4H4z"/>'+E4(12,10.700,3.200);
+document.querySelectorAll("[data-sv]").forEach(e=>e.innerHTML=sv(e.dataset.sv));
+function elongLuna(t){const r=Math.PI/180,s=x=>Math.sin(x*r),d=t/864e5-10957.5,D=297.8502+12.19074912*d,M=357.5291+.98560028*d,P=134.9634+13.06499295*d;
+  return ((D+6.289*s(P)-2.1*s(M)+1.274*s(2*D-P)+.658*s(2*D)+.214*s(2*P)+.11*s(D))%360+360)%360}
+function faseLuna(e){const F=[["New Moon","Plant an intention."],["Waxing Crescent","Give strength to what you’ve started."],["First Quarter","Choose, then move forward."],["Waxing Gibbous","Fine-tune the details and trust."],["Full Moon","See how much has bloomed."],["Waning Gibbous","Share what you’ve learned."],["Last Quarter","Let go of what’s no longer yours."],["Waning Crescent","Rest and make room for the new."]];
+  const q=Math.round(e/90)%4,dif=Math.abs(((e-q*90+540)%360)-180);return dif<=12?F[q*2]:F[Math.floor(e/90)*2+1]}
+(function(){
+  const e=elongLuna(Date.now()),f=faseLuna(e),cre=e<180,k=Math.cos(e*Math.PI/180),R=27,rx=Math.abs(k)*R;
+  let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(x){}
+  const sur=/Argentina|Buenos_Aires|Cordoba|Mendoza|Santiago|Punta_Arenas|Montevideo|Asuncion|La_Paz|Lima|Sao_Paulo|Australia|Johannesburg|Auckland/.test(z);
+  // borde iluminado (derecha si crece, vista desde el norte) + terminador; en el sur se ve al reves
+  const p=`M30 3A27 27 0 0 1 30 57A${rx} ${R} 0 0 ${k>0?0:1} 30 3z`,giro=(cre?1:-1)*(sur?-1:1);
+  document.getElementById("luna").innerHTML=`<svg viewBox="0 0 60 60"><defs><radialGradient id="lg" cx=".45" cy=".4"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#ecd9a4"/></radialGradient></defs><circle cx="30" cy="30" r="27" fill="#3a2a73" stroke="#d8b46a" stroke-width=".8"/><g transform="translate(30 0) scale(${giro} 1) translate(-30 0)"><path d="${p}" fill="url(#lg)"/></g><g fill="#8d6b2c" opacity=".16"><circle cx="20" cy="20" r="5"/><circle cx="38" cy="17" r="3"/><circle cx="41" cy="32" r="6"/><circle cx="25" cy="41" r="4"/><circle cx="33" cy="47" r="2.5"/><circle cx="14" cy="32" r="2.5"/></g></svg>`;
+  document.getElementById("fase").innerHTML=`<b>${f[0]}</b> · ${f[1]}`;
+})();
+
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""),enc=new TextEncoder();
+const H=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let DATOS=null,MAIL="",NIV=[],TENGO=new Set(),FICHA=null;
+async function aes(k,iv,buf){const key=await crypto.subtle.importKey("raw",hex(k),"AES-CBC",false,["decrypt"]);return crypto.subtle.decrypt({name:"AES-CBC",iv:hex(iv)},key,buf)}
+async function bajar(r){const x=await fetch(r+"?t="+Date.now(),{cache:"no-store"});if(!x.ok)throw new Error(r);return x.arrayBuffer()}
+async function entrar(guardado,n=0){
+  const m=(guardado||document.getElementById("mail").value).trim().toLowerCase(),e=document.getElementById("err");e.textContent="";
+  if(!/^\S+@\S+\.\S+$/.test(m)){e.textContent="Enter your email.";return}
+  try{
+    DATOS=JSON.parse(new TextDecoder().decode(await bajar("datos.json")));
+    const env=DATOS.a[toHex(await crypto.subtle.digest("SHA-256",enc.encode(DATOS.sal+m)))];
+    if(!env){e.textContent="We couldn’t find an enrollment under that email. Check that it’s the same one, or reply to your enrollment email.";LS.del("kab_mail");return}
+    const base=await crypto.subtle.importKey("raw",enc.encode(m),"PBKDF2",false,["deriveBits"]),l=[];
+    for(const id of Object.keys(env).sort((a,b)=>(b==="base")-(a==="base"))){
+      const d=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(DATOS.sal+id),iterations:DATOS.iter},base,256));
+      const k=toHex(hex(env[id].w).map((x,i)=>x^d[i]));
+      const v=JSON.parse(new TextDecoder().decode(await aes(k,env[id].iv,await bajar("n-"+id+".bin"))));v.id=id;l.push(v)}
+    LS.set("kab_mail",m);MAIL=m;FICHA=l[0].buzon?{clave:l[0].buzon,token:toHex(await crypto.subtle.digest("SHA-256",enc.encode(l[0].buzon+m)))}:null;
+    mostrar(l);if(window.bvMostrar)bvMostrar();
+  }catch(x){console.error(x);if(n<2){e.textContent="Opening your classroom…";await new Promise(r=>setTimeout(r,1500));return entrar(m,n+1)}e.textContent="We couldn’t open your classroom. Check your internet connection and try again."}
+}
+const VISTAS=[["empeza","Start here","Where to begin and what order to follow"],["formacion","Curriculum","8 modules, bonus modules, and your certificate"],["clases","Video lessons","Mari’s lessons with English subtitles"],["apps","Apps","For sessions and calculations"],["pendulo","Hebrew pendulum","Printable labels, biometers, and charts"],["gratis","Practices and gifts","Protection and 20 income ideas"]];
+const CATS=[["formacion","To keep learning"],["consultantes","To find clients"],["pendulo","For your Hebrew pendulum"]];
+function nueva(id,tit,volver="inicio",vt="Menu"){const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;document.getElementById("aula").appendChild(s);return s}
+function mostrar(niveles){
+  NIV=niveles;TENGO=new Set(niveles.map(n=>n.id));
+  document.getElementById("login").style.display="none";document.getElementById("salir").style.display=DEMO?"none":"";document.body.classList.add("dentro");
+  const R=document.getElementById("aula");R.innerHTML="";
+  const base=niveles.find(n=>n.id==="base"),mias=niveles.filter(n=>n.id!=="base"),bloq=Object.entries((DATOS&&DATOS.vitrina)||{}).filter(([n])=>!TENGO.has(n));
+  const tile=(id,t,s,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${sv(id)}</span><b>${t}</b><small>${s}</small></a>`;
+  const ini=nueva("inicio"),hay=VISTAS.filter(v=>base&&base.items.some(i=>i.sec===v[0]));
+  ini.innerHTML=`<div class="imperio"><small>Welcome to the</small><b>Mystic Empire</b><i>✦ ✦ ✦</i></div>${cartel(niveles,TENGO)}<div class="hola"><b>This is your classroom 💜</b><br>Tap what you’d like to open.</div><div class="menu">`+(mias.length?tile("compras","Your extras","Everything you’ve added","ancho"):"")+hay.map((v,i)=>tile(v[0],v[1],v[2],i===hay.length-1&&hay.length%2?"ancho":"")).join("")+(base?tile("preguntas","Ask a question","Write in English. Mari answers personally","preg"):"")+(bloq.length?tile("tienda","School Store","Protocols and apps to support your studies","tienda"):"")+`</div><div class="pie">Save this page to your phone so you can come back anytime.</div>`;
+  hay.forEach(v=>pintar(nueva(v[0],sv(v[0])+v[1]),base.items.filter(i=>i.sec===v[0])));
+  if(mias.length){const s=nueva("compras",sv("compras")+"Your extras");mias.forEach(n=>{s.insertAdjacentHTML("beforeend",`<div class="sec">${H(n.titulo)}</div>`);pintar(s,n.items)})}
+  if(base)buzon();
+  if(bloq.length){const t=nueva("tienda",sv("tienda")+"School Store");CATS.forEach(([c,tit])=>{const x=bloq.filter(([,v])=>v.cat===c);if(x.length)t.insertAdjacentHTML("beforeend",`<div class="sec">${sv(c)}${tit}</div>`+x.map(([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${sv(c)}</span><span class="t">${H(v.titulo)}<div class="s">${H(v.corto)}</div></span><span class="pp">${v.precio?H(v.precio)+"<br>":""}<span>${v.precio?"Watch":"Coming soon"}</span></span></a>`).join(""))});
+    bloq.forEach(([n,v])=>nueva(n,H(v.titulo),"tienda","School Store").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">${H(v.gancho)}</div><ul>${v.puntos.map(p=>`<li>${H(p)}</li>`).join("")}</ul>${v.link?`<div class="precio">${H(v.precio)}</div><a class="pagar" href="${H(v.link)}" target="_blank" rel="noopener">Get access</a><div class="nota">Pay with the same email you use for your classroom. Access will open here within 24 hours.</div>`:`<div class="nota">Available soon.</div>`}</div>`))}
+  ir();
+}
+const SUB={pdf:"Tap to open or download",app:"Tap to open",audio:"Tap to listen",link:"Tap to open the app"};
+function pintar(A,lista){lista.forEach(it=>{const d=document.createElement("button");d.className="it";d.style.cssText="width:100%;border:0;font:inherit;text-align:left";d.innerHTML=`<span class="ic">${sv(it.tipo)}</span><span class="t">${H(it.titulo)}<div class="s">${SUB[it.tipo]}</div></span>`;const z=document.createElement("div");z.className="media";d.onclick=()=>abrir(it,d,z);A.append(d,z)})}
+async function abrir(it,d,zona){
+  const s=d.querySelector(".s"),antes=SUB[it.tipo];s.textContent="Opening…";
+  try{
+    if(it.tipo==="link"){s.textContent=antes;window.open(it.url,"_blank");return}
+    if(it.tipo==="audio"){let u=DEMO?it.demo:URL.createObjectURL(new Blob([await aes(it.k,it.iv,await bajar(it.f))],{type:"audio/mpeg"}));s.textContent=antes;zona.innerHTML=`<audio controls autoplay src="${u}" style="width:100%;margin:6px 0 12px"></audio>`;return}
+    const ap=it.tipo==="app",F=document.getElementById("appFrame");
+    if(ap){document.getElementById("appTit").textContent=it.titulo.split(":")[0]}
+    let url;
+    if(DEMO){url=it.demo;if(ap){F.removeAttribute("srcdoc");F.src=url}}
+    else{const buf=await aes(it.k,it.iv,await bajar(it.f));if(ap)F.srcdoc=new TextDecoder().decode(buf);else url=URL.createObjectURL(new Blob([buf],{type:"application/pdf"}))}
+    s.textContent=antes;
+    if(ap){document.getElementById("app").style.display="flex";return}
+    const nom=it.titulo.split(" · ")[0].replace(/[\\/:*?"<>|]/g,"")+".pdf",dentro=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\//i.test(navigator.userAgent);
+    zona.innerHTML=`<a class="pagar" href="${url}" download="${H(nom)}" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">Download PDF</a><a href="${url}" target="_blank" style="display:block;text-align:center;font-weight:700;color:var(--verde);padding:8px 0 12px">Open to read and print</a>`+(dentro?`<div class="err">You’ve opened your classroom inside another app, and it won’t let you download files. Tap the three dots at the top → <b>Open in browser</b>, sign in with your email, and download it from there.</div>`:`<div class="nota">On iPhone, the file will open: tap "Share" → <b>"Save to Files"</b> or "Print."</div>`);
+  }catch(x){console.error(x);s.textContent="That didn’t open. Please try again."}
+}
+// ——— Ask a question: the student writes in English, Mari reads it in Spanish, and the answer comes back in English ———
+async function pedir(o){if(DEMO){await new Promise(r=>setTimeout(r,200));return DEMOB(o)}
+  const r=await fetch(BUZON,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...o,...FICHA,mail:MAIL})});const j=await r.json();if(!j.ok)throw new Error(j.error||"?");return j}
+const DEM=[{fecha:"2026-12-10T12:00:00",tema:"Hebrew pendulum",texto:"My pendulum started spinning the other way in the middle of a cleansing. Did I do something wrong?",resp:"No, you’re doing fine. If the direction changes, stop, ask whether the cleansing is complete, and pick up from the step you were on."}];
+function DEMOB(o){if(o.accion==="preguntar")DEM.unshift({fecha:new Date().toISOString(),tema:o.tema,texto:o.texto,resp:""});return{ok:true,mias:DEM,otras:[]}}
+const TEMAS=["General question","Channeling","Tarot","Lenormand","Akashic records","Hebrew pendulum","Chinese medicine","My practice and clients","Apps and access"];
+function buzon(){
+  const s=nueva("preguntas",sv("preguntas")+"Ask a question"),activo=DEMO||(BUZON&&FICHA);
+  s.insertAdjacentHTML("beforeend",`<div class="hola">Write in English, in your own words. Mari reads your question in Spanish and answers it personally, and the translation of her answer appears here. That’s why it takes a little while. We’ll email you when it’s ready.</div>`+(activo?`<form class="card" id="fp"><label for="ptema" style="margin-top:0">What’s your question about?</label><select id="ptema">${TEMAS.map(t=>`<option>${t}</option>`).join("")}</select><label for="ptxt">Your question</label><textarea id="ptxt" maxlength="1500" required></textarea><button class="btn" type="submit">Send question</button><div id="pmsg" role="status"></div><p class="nota" style="font-size:13px;color:var(--gris);line-height:1.45">Please don’t include clients’ names, addresses, or phone numbers. For health concerns, see a doctor.</p></form>`:`<div class="card">This section is opening soon.</div>`)+`<div id="plista"></div>`);
+  if(!activo)return;
+  s.querySelector("#fp").onsubmit=async e=>{e.preventDefault();const t=s.querySelector("#ptxt"),b=s.querySelector(".btn"),m=s.querySelector("#pmsg"),v=t.value.trim();m.className="err";if(v.length<5){m.textContent="Tell us a little more in your question.";return}
+    b.disabled=true;b.textContent="Sending…";m.textContent="";
+    try{lista(await pedir({accion:"preguntar",tema:s.querySelector("#ptema").value,texto:v}));t.value="";m.className="ok";m.textContent="Your question is on its way. The answer will appear here."}
+    catch(x){console.error(x);m.textContent=x.message==="limite"?"That’s enough questions for today. Write again tomorrow.":"That didn’t send. Your text is still here, so please try again."}
+    b.disabled=false;b.textContent="Send question"};
+  pedir({accion:"lista"}).then(lista).catch(x=>{console.error(x);document.getElementById("plista").innerHTML='<div class="err">We couldn’t load your questions. Refresh the page in a little while.</div>'});
+}
+function lista(j){const f=d=>{const x=new Date(d);return isNaN(x)?"":x.toLocaleDateString("en-US",{day:"numeric",month:"long"})};
+  const c=(p,o)=>`<div class="pr"><div class="f">${H(p.tema)}${o?"":" · "+f(p.fecha)}</div><div class="q">${H(p.texto)}</div>${p.resp?`<div class="a"><b>Mari’s answer</b>${H(p.resp)}</div>`:`<div class="e">Mari hasn’t answered yet.</div>`}</div>`;
+  document.getElementById("plista").innerHTML=(j.mias.length?`<div class="sec">Your questions</div>`+j.mias.map(p=>c(p)).join(""):"")+(j.otras.length?`<div class="sec">Others have asked</div>`+j.otras.map(p=>c(p,1)).join(""):"")}
+
+// 20/12 (pedido de Mari): novedades, igual que el aula en castellano. Se carga en contenido.py -> CARTEL (viaja dentro del nivel base).
+let CARTEL=null;
+const vistos=()=>{try{return JSON.parse(localStorage.getItem("kab_nov")||"{}")}catch(e){return {}}};
+const yaVio=x=>(vistos()[CARTEL.clave]||[]).includes(x);
+function marcar(x){if(yaVio(x))return;try{localStorage.setItem("kab_nov",JSON.stringify({[CARTEL.clave]:[...(vistos()[CARTEL.clave]||[]),x]}))}catch(e){}}
+const hashDe=x=>x.tipo==="clase"?"clases":x.id;
+const tituloCartel=()=>new Date().toLocaleDateString("sv-SE")<=CARTEL.hasta?"New this week":"Latest in your classroom";
+function cartel(niveles,tengo){
+  const base=niveles.find(n=>n.id==="base");CARTEL=base&&base.cartel&&(base.cartel.items||[]).length?base.cartel:null;
+  if(!CARTEL)return "";
+  const V=(DATOS&&DATOS.vitrina)||{},et=x=>`<span class="nu">${yaVio(hashDe(x))?"✓ Watched":"NEW"}</span>`;
+  const tarj=x=>{
+    const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
+    if(x.tipo==="clase")return `<a ${cl}><span class="pl" aria-hidden="true">🎬</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">Watch lesson ›</span></span></a>`;
+    const v=V[x.id];if(!v)return "";
+    return `<a ${cl}><span class="pl">${v.ic||"✨"}</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">${tengo.has(x.id)?"Already yours 💜 Open ›":`Learn more${v.precio?" · "+H(v.precio):""}&nbsp;›`}</span></span></a>`};
+  const de=t=>CARTEL.items.filter(x=>x.tipo===t).map(tarj).join(""),c=de("clase"),p=de("producto");
+  const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
+  return `<section id="cartel" aria-label="What’s new"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Tap whatever interests you 💜</div>${c?`<div class="gr">🎬 New lesson from Mari</div>${c}`:""}${p?`<div class="gr">🔮 To round out your program</div>${p}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Full store</a>`:""}</div></section>`;
+}
+document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(a&&CARTEL){marcar(a.dataset.nov);a.classList.add("visto")}});
+function ir(){if(!document.body.classList.contains("dentro"))return;cerrarApp();let id=location.hash.slice(1)||"inicio";if(!document.getElementById("v-"+id))id=TENGO.has(id)?"compras":"inicio";if(!document.getElementById("v-"+id))id="inicio";
+  document.querySelectorAll(".vista").forEach(s=>s.classList.toggle("on",s.id==="v-"+id));
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id;a.classList.toggle("on",on&&!a.classList.contains("nt"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  if(CARTEL){const nov=CARTEL.items.map(hashDe),pedido=location.hash.slice(1);if(nov.includes(pedido)&&(id===pedido||id==="compras"))marcar(pedido);
+    document.querySelectorAll("a[data-nov]").forEach(a=>{if(yaVio(a.dataset.nov)){a.classList.add("visto");const n=a.querySelector(".nu");if(n)n.textContent="✓ Watched"}});
+    const c=document.getElementById("cinta"),f=nov.filter(x=>!yaVio(x)).length;c.textContent=f?`✨ New for you: ${f} ›`:`✨ ${tituloCartel()} ›`;
+    c.classList.toggle("on",id!=="inicio"&&!nov.includes(id)&&!((DATOS&&DATOS.vitrina)||{})[id])}
+  scrollTo(0,0)}
+addEventListener("hashchange",ir);
+function cerrarApp(){document.getElementById("app").style.display="none"}
+function salir(){LS.del("kab_mail");location.hash="";location.reload()}
+document.getElementById("mail").addEventListener("keydown",e=>{if(e.key==="Enter")entrar()});
+if(DEMO){DATOS={vitrina:DEMO.vitrina};mostrar(DEMO.niveles)}else{const g=LS.get("kab_mail");if(g)entrar(g)}
+</script>
+<!-- BIENVENIDA + TEST RU (18/12/2026): sale una sola vez por mail -->
+<style>
+#bv{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#3a2780 0%,#2b1d5c 35%,#130e29 80%);color:#f4efff;font:16px/1.55 Montserrat,sans-serif}
+#bv.on{display:block}
+#bv .bvc{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bv .bvc i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:bvtw 3s infinite ease-in-out}
+@keyframes bvtw{50%{opacity:.2}}
+#bv main{position:relative;max-width:560px;margin:0 auto;padding:28px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+#bv .pant{display:none;flex:1;flex-direction:column;justify-content:center;animation:bvin .7s ease both}
+#bv .pant.on{display:flex}
+@keyframes bvin{from{opacity:0;transform:translateY(14px)}}
+#bv h1,#bv h2{font-family:'Cormorant Garamond',serif;color:#f3dfa8;line-height:1.05;margin:0 0 14px}
+#bv h1{font-size:40px}#bv h2{font-size:32px}
+#bv .mh{color:#b9a2f2;font-weight:600;font-size:14px;margin-bottom:8px}
+#bv p{margin:0 0 14px;color:#f4efff}
+#bv .luna{width:110px;height:110px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 35%,#fff8e1,#f3dfa8 40%,#d8b46a 75%);box-shadow:0 0 60px #f3dfa880,0 0 140px #b9a2f250;animation:bvlat 4s infinite ease-in-out}
+@keyframes bvlat{50%{box-shadow:0 0 90px #f3dfa8b0,0 0 180px #b9a2f270}}
+#bv .b1{display:block;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#f3dfa8,#d8b46a);color:#2a1a05;font:inherit;font-weight:700;font-size:17px;margin-top:18px;cursor:pointer}
+#bv .b2{display:block;width:100%;min-height:44px;background:none;border:0;color:#c9bfe3;text-decoration:underline;margin-top:8px;font:inherit;cursor:pointer}
+#bv .cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+#bv .cifra{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+#bv .cifra b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;color:#f3dfa8;line-height:1}
+#bv .cifra span{font-size:14px;color:#c9bfe3}
+#bv .cifra.ancha{grid-column:1/-1}
+#bv .tecs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+#bv .tec{padding:8px 13px;border-radius:20px;border:1px solid #ffffff30;color:#c9bfe3;font-size:14px;opacity:.25;transition:all .5s}
+#bv .tec.on{opacity:1;color:#2a1a05;background:#f3dfa8;border-color:#f3dfa8;box-shadow:0 0 18px #f3dfa880}
+#bv .camino{list-style:none;padding:0;margin:8px 0;position:relative}
+#bv .camino:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(#f3dfa8,#ffffff20)}
+#bv .camino li{position:relative;padding:0 0 18px 52px}
+#bv .camino li:before{content:attr(data-n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#130e29;border:2px solid #ffffff40;font-weight:700;color:#c9bfe3}
+#bv .camino li.aca:before{background:#f3dfa8;border-color:#f3dfa8;color:#2a1a05;box-shadow:0 0 20px #f3dfa8}
+#bv .camino b{display:block;color:#f3dfa8}
+#bv .camino small{color:#c9bfe3;font-size:14px}
+#bv .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:10px;background:#b9a2f230;color:#b9a2f2;margin-left:6px;font-weight:600}
+#bv .barra{height:6px;background:#ffffff20;border-radius:6px;margin:0 0 22px;overflow:hidden}
+#bv .barra i{display:block;height:100%;background:#f3dfa8;transition:width .4s}
+#bv .op{display:block;width:100%;text-align:left;min-height:52px;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f4efff;font:inherit;font-size:16px;cursor:pointer}
+#bv .op:hover{background:#ffffff1c;border-color:#f3dfa8}
+#bv .res{background:#ffffff10;border:1px solid #f3dfa860;border-radius:20px;padding:20px;margin:6px 0}
+#bv .res h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:#f3dfa8;margin:0 0 8px;line-height:1.05}
+#bv .mix div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:6px 0;color:#c9bfe3}
+#bv .mix em{display:block;height:8px;border-radius:6px;background:#ffffff20;overflow:hidden}
+#bv .mix em i{display:block;height:100%;background:#b9a2f2}
+#bv .mix div.top{color:#f3dfa8;font-weight:700}#bv .mix div.top em i{background:#f3dfa8}
+#bv .paso{margin:16px 0 0}#bv .paso b{color:#f3dfa8}#bv .paso ul{margin:6px 0 0;padding-left:20px}
+@media(prefers-reduced-motion:reduce){#bv *{animation:none!important;transition:none!important}}
+</style>
+<div id="bv" aria-modal="true" role="dialog"><div class="bvc" id="bvCielo"></div><main>
+ <section class="pant on" data-p="1"><div class="luna"></div><div class="mh">International School of Holistic Therapies</div>
+  <h1>Welcome to the International School of Holistic Therapies</h1>
+  <p>What you just opened isn’t just a course. It’s a whole school, and starting today, it’s yours.</p>
+  <button class="b1" data-ir="2">Show me everything I have</button></section>
+ <section class="pant" data-p="2"><h2>Here’s what’s inside</h2><div class="cifras">
+  <div class="cifra"><b data-c="24">0</b><span>programs and protocols</span></div>
+  <div class="cifra"><b data-c="30">0</b><span>PDF resources</span></div>
+  <div class="cifra"><b data-c="16">0</b><span>video lessons with Mari</span></div>
+  <div class="cifra"><b data-c="13">0</b><span>audio tracks</span></div>
+  <div class="cifra ancha"><b data-c="2">0</b><span>languages, with students worldwide</span></div></div>
+  <button class="b1" data-ir="3">Next</button></section>
+ <section class="pant" data-p="3"><h2>Your school’s techniques</h2><div class="tecs" id="bvTecs"></div><p>And something new is added every month.</p>
+  <button class="b1" data-ir="4">My path</button></section>
+ <section class="pant" data-p="4"><h2>Your path as a practitioner</h2><ol class="camino">
+  <li class="aca" data-n="1"><b>Learn <span class="pill">You are here</span></b><small>The complete 8-module program, at your own pace.</small></li>
+  <li data-n="2"><b>Practice</b><small>The apps guide you step by step through every pendulum session.</small></li>
+  <li data-n="3"><b>See clients</b><small>Ready-to-use tools for calculations and social media.</small></li>
+  <li data-n="4"><b>Earn your certificate</b><small>A certificate from the school when you complete the program.</small></li>
+  <li data-n="5"><b>Clients come to you <span class="pill">Coming soon</span></b><small>A directory of practitioners who hold the school’s certificate.</small></li></ol>
+  <button class="b1" data-ir="5">Next</button></section>
+ <section class="pant" data-p="5"><div class="luna" style="width:80px;height:80px"></div><h2>Before you begin: what kind of practitioner are you?</h2>
+  <p>7 questions, 2 minutes. At the end, you’ll discover your gift and the best place to start in the school.</p>
+  <button class="b1" id="bvArr">Find out</button><button class="b2" data-fin="1">Not now, go to my classroom</button></section>
+ <section class="pant" data-p="t"><div class="barra"><i id="bvProg"></i></div><div class="mh" id="bvNum"></div><h2 id="bvPreg"></h2><div id="bvOps"></div></section>
+ <section class="pant" data-p="r"><div class="mh">Your result</div><div class="res" id="bvRes"></div>
+  <button class="b1" data-fin="1">Go to my classroom</button><button class="b2" data-tienda="1">See add-ons in the store</button></section>
+</main></div>
+<script>
+(()=>{
+const TECS=["Hebrew pendulum","Dowsing","Biomagnetism","Biomagnetopuncture","Anatomy labels","Biometers","Tarot","Numerology","Bach flower remedies","Astrology","Sacred geometry","Chakras","Flower labels","Tikkun","Gift activation","Manifesting wishes","Abundance","Human Design coaching","Wellness protocols"];
+const PERF={
+ pendulo:{n:"Dowsing Practitioner",c:"Dowser",d:"Your gift is finding the root no one else sees. Precision and intuition together: the pendulum is an extension of your hand.",ini:["Program: Hebrew pendulum modules","Printable labels and biometers"],ext:["Anatomy labels","Biomagnetopuncture atlas","Chakra Biometer and Percentage Biometer"]},
+ oraculo:{n:"Oracle Practitioner",c:"Oracle",d:"Your gift is reading what lies ahead. Cards, numbers, and symbols speak to you, and you know how to translate them.",ini:["Video lessons with Mari","Program: 8 modules"],ext:["Numerology in the Tarot","Human Design coaching","Level 2 · Bach flower remedies and astrology"]},
+ abundancia:{n:"Abundance Alchemist",c:"Abundance",d:"Your gift is clearing blocks. Where things feel stuck, you open the way to prosperity, for yourself and your clients.",ini:["Program: working protocols","Practices and gifts"],ext:["Abundance Magnet","Abundance and Prosperity Protocol","Tikkun Protocol","Sacred geometry"]},
+ cuerpo:{n:"Wellness Practitioner",c:"Wellness",d:"Your gift is caring for the body as a temple. You see the whole picture of well-being: what a person eats, what they feel, and what they leave unsaid.",ini:["Program: wellness protocols","Session apps"],ext:["My flower formula","Protocols: gut wellness, menopause, skin glow, weight balance","Beauty Protocol"]},
+ alma:{n:"Soul Guide",c:"Soul",d:"Your gift is helping people release what they’ve carried for years. Your sensitivity is your tool: people feel at ease around you.",ini:["Training: chakras and cleansing","Practices and gifts"],ext:["Gift activation","Flower labels","Protocol: releasing attachments"]}
+};
+const Q=[
+ ["When someone tells you about a problem, what do you do first?",[["Dowse for the root cause","pendulo"],["Pull a card","oraculo"],["Think about their body and nutrition","cuerpo"],["Feel their energy and emotions","alma"],["Ask what they want to achieve","abundancia"]]],
+ ["What would you love to hear from your clients?",[["You found what no one else could","pendulo"],["You read my soul","oraculo"],["You changed how I care for my body and well-being","cuerpo"],["You freed me from what I’d carried for years","alma"],["After our session, everything started looking up","abundancia"]]],
+ ["Which tool draws you in most?",[["Pendulum","pendulo"],["A deck of cards","oraculo"],["Plants and flowers","cuerpo"],["Crystals and colors","alma"],["Candles and intentions","abundancia"]]],
+ ["It’s a free Sunday. What are you doing?",[["Studying a topic down to the last detail","pendulo"],["Reading about symbols and astrology","oraculo"],["Cooking healthy food or getting some movement","cuerpo"],["Meditating in silence","alma"],["Visualizing and making plans","abundancia"]]],
+ ["What draws you to holistic practice?",[["Wanting to understand why things happen","pendulo"],["Helping others make decisions","oraculo"],["Seeing people thrive","cuerpo"],["Tending to emotional wounds","alma"],["A better life for me and for others","abundancia"]]],
+ ["Which side of yourself do you want to awaken?",[["Precision","pendulo"],["Intuition","oraculo"],["Caring for others","cuerpo"],["Sensitivity","alma"],["The power to manifest","abundancia"]]],
+ ["How do you picture your practice space?",[["A desk with charts and labels","pendulo"],["A tablecloth, cards, and a candle","oraculo"],["A treatment table and bottles of essences","cuerpo"],["A room with singing bowls and silence","alma"],["An intention altar filled with light","abundancia"]]]
+];
+const bv=document.getElementById("bv"),$=i=>document.getElementById(i);
+const clave=()=>"kab_bienvenida_"+(MAIL||"");
+let pts={},k=0,armado=false;
+function armar(){if(armado)return;armado=true;
+ $("bvCielo").innerHTML=Array.from({length:80},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;opacity:${.3+Math.random()*.7}"></i>`).join("");
+ $("bvTecs").innerHTML=TECS.map(t=>`<span class="tec">${t}</span>`).join("");}
+function ir(p){bv.querySelectorAll(".pant").forEach(s=>s.classList.toggle("on",s.dataset.p===p));bv.scrollTop=0;
+ if(p==="2")bv.querySelectorAll("[data-c]").forEach(b=>{const f=+b.dataset.c;let n=0;const t=setInterval(()=>{n++;b.textContent=n;if(n>=f)clearInterval(t)},900/f)});
+ if(p==="3")bv.querySelectorAll(".tec").forEach((t,i)=>{t.classList.remove("on");setTimeout(()=>t.classList.add("on"),150*i)});}
+function pintar(){const [p,ops]=Q[k];$("bvNum").textContent=`Question ${k+1} of ${Q.length}`;$("bvPreg").textContent=p;$("bvProg").style.width=(k/Q.length*100)+"%";
+ $("bvOps").innerHTML=[...ops].sort(()=>Math.random()-.5).map(([t,v])=>`<button class="op" data-v="${v}">${t}</button>`).join("");}
+function final(){const tot=Object.values(pts).reduce((a,b)=>a+b,0);const orden=Object.keys(PERF).sort((a,b)=>(pts[b]||0)-(pts[a]||0));const g=PERF[orden[0]];
+ $("bvRes").innerHTML=`<h3>${g.n}</h3><p>${g.d}</p><div class="mix">${orden.map((o,i)=>{const pc=Math.round((pts[o]||0)/tot*100);return `<div class="${i?"":"top"}"><span>${PERF[o].c}</span><em><i style="width:${pc}%"></i></em><span>${pc} %</span></div>`}).join("")}</div>
+ <div class="paso"><b>Start here (you already have this)</b><ul>${g.ini.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="paso"><b>What will unlock your gift the most</b><ul>${g.ext.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ try{localStorage.setItem("kab_perfil",orden[0])}catch(e){}
+ try{reg("test terapeuta",{sec:"test",titulo:g.n,tipo:"test"})}catch(e){}
+ ir("r");}
+function cerrar(){bv.classList.remove("on");document.body.style.overflow="";try{localStorage.setItem(clave(),"1")}catch(e){}
+ try{clearTimeout(POPT);POPT=setTimeout(popup,22000)}catch(e){}}
+bv.addEventListener("click",e=>{const t=e.target;
+ const a=t.closest("[data-ir]");if(a)ir(a.dataset.ir);
+ if(t.closest("[data-fin]"))cerrar();
+ if(t.closest("[data-tienda]")){cerrar();location.hash="#tienda";}
+ const o=t.closest(".op");if(o){pts[o.dataset.v]=(pts[o.dataset.v]||0)+1;k++;k<Q.length?pintar():final();}});
+$("bvArr").onclick=()=>{pts={};k=0;pintar();ir("t");try{reg("empezo test",{sec:"test",titulo:"",tipo:"test"})}catch(e){}};
+window.bvMostrar=function(forzar){try{if(!forzar&&localStorage.getItem(clave()))return}catch(e){}
+ armar();ir("1");bv.classList.add("on");document.body.style.overflow="hidden";try{clearTimeout(POPT)}catch(e){}
+ try{reg("vio bienvenida",{sec:"bienvenida",titulo:"",tipo:"bienvenida"})}catch(e){}};
+})();
+</script>
+
+</body>
+</html>
