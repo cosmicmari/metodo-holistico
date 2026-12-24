@@ -1,0 +1,37 @@
+{
+ "name": "Интегральный холистический метод",
+ "short_name": "Моя школа",
+ "id": "../kabinet/",
+ "start_url": "../kabinet/",
+ "scope": "../kabinet/",
+ "display": "standalone",
+ "background_color": "#130e29",
+ "theme_color": "#130e29",
+ "lang": "ru",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
