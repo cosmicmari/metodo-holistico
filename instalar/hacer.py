@@ -1,16 +1,14 @@
 import json,pathlib
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image
 D=pathlib.Path(__file__).parent
-N=1024
-im=Image.new("RGB",(N,N)); d=ImageDraw.Draw(im)
-for r in range(760,0,-4):
-    t=r/760; d.ellipse([N/2-r,N*.42-r,N/2+r,N*.42+r],fill=tuple(int(a+(b-a)*t) for a,b in zip((82,52,150),(19,14,41))))
-d.ellipse([152,152,872,872],outline=(216,180,106),width=16); d.ellipse([188,188,836,836],outline=(243,223,168),width=4)
-f=ImageFont.truetype("/System/Library/Fonts/Supplemental/Georgia Bold.ttf",400)
-d.text((N/2,N/2+8),"M",font=f,fill=(243,223,168),anchor="mm")
-for s in (512,192,180): im.resize((s,s),Image.LANCZOS).save(D/f"icono-{s}.png")
+E=Image.open(pathlib.Path.home()/"Desktop/logo-escuela/logo-escudo-transparente.png").convert("RGBA").crop((138,46,942,1094))
+def icono(s,alto,nombre):
+    N=2048; im=Image.new("RGB",(N,N),(243,238,228)); h=int(N*alto); e=E.resize((E.width*h//E.height,h),Image.LANCZOS)
+    im.paste(e,((N-e.width)//2,(N-h)//2),e); im.resize((s,s),Image.LANCZOS).save(D/nombre)
+for s in (512,192,180): icono(s,.88,f"icono-{s}.png")
+for s in (512,192): icono(s,.70,f"recorte-{s}.png")   # Android recorta en circulo
 for l,(c,n,corto) in {"es":("aula","Método Holístico Integral","Mi Escuela"),"ru":("kabinet","Интегральный холистический метод","Моя школа"),
     "en":("portal","Integral Holistic Method","My School"),"he":("kita","השיטה ההוליסטית","בית הספר")}.items():
     (D/f"{l}.webmanifest").write_text(json.dumps({"name":n,"short_name":corto,"id":f"../{c}/","start_url":f"../{c}/","scope":f"../{c}/",
       "display":"standalone","background_color":"#130e29","theme_color":"#130e29","lang":l,
-      "icons":[{"src":f"icono-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":p} for s in (192,512) for p in ("any","maskable")]},ensure_ascii=False,indent=1))
+      "icons":[{"src":f"{f}-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":p} for s in (192,512) for p,f in (("any","icono"),("maskable","recorte"))]},ensure_ascii=False,indent=1))
