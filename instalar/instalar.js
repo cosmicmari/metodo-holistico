@@ -1,10 +1,10 @@
 (()=>{
 const URL_AV="https://script.google.com/macros/s/AKfycbyRmOtIMnR0uycVZSTSm3ol31oldZ9byqWVxOCw2rjskGMb0AEV7MOkdhMiTuRS7O13Hg/exec",CLAVE="BCVSkhwVbf2akL_5cjs6cRHSNp9zb6-phROs3u1elmQomtmRbvYXRhaQcALHBh8DEJfJw3iUPJVtJk2Quq6xok0";
 const base=new URL(".",document.currentScript.src),lang=(document.documentElement.lang||"es").slice(0,2);
-const T={es:{t:"Tené tu escuela en el celu",i:"Instalar la app",ios:"En Safari: tocá <b>Compartir</b> (el cuadradito con la flecha) y después <b>Agregar a inicio</b>.",and:"Abrí el menú <b>⋮</b> del navegador y tocá <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.",in:"Para instalarla, abrí esta página en <b>Safari</b> o <b>Chrome</b> (menú ⋯ → Abrir en el navegador).",a:"Enterate primero de cada clase nueva",b:"🔔 Activar avisos",ok:"¡Listo! Los avisos quedaron activados.",no:"Los avisos están bloqueados. Activalos desde los ajustes del celu.",x:"Ahora no"},
-ru:{t:"Ваша школа — прямо в телефоне",i:"Установить приложение",ios:"В Safari нажмите <b>Поделиться</b> (квадрат со стрелкой), затем <b>На экран «Домой»</b>.",and:"Откройте меню <b>⋮</b> браузера и нажмите <b>Установить приложение</b> или <b>Добавить на главный экран</b>.",in:"Чтобы установить, откройте эту страницу в <b>Safari</b> или <b>Chrome</b> (меню ⋯ → Открыть в браузере).",a:"Узнавайте о новых уроках первыми",b:"🔔 Включить уведомления",ok:"Готово! Уведомления включены.",no:"Уведомления заблокированы. Включите их в настройках телефона.",x:"Не сейчас"},
-en:{t:"Keep your school on your phone",i:"Install the app",ios:"In Safari, tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>.",and:"Open your browser menu <b>⋮</b> and tap <b>Install app</b> or <b>Add to Home screen</b>.",in:"To install it, open this page in <b>Safari</b> or <b>Chrome</b> (⋯ menu → Open in browser).",a:"Be the first to hear about new classes",b:"🔔 Turn on notifications",ok:"You're all set! Notifications are on.",no:"Notifications are blocked. You can turn them on in your phone settings.",x:"Not now"},
-he:{t:"בית הספר שלך בטלפון",i:"התקנת האפליקציה",ios:"ב-Safari לוחצים על <b>שיתוף</b> (הריבוע עם החץ) ואז על <b>הוספה למסך הבית</b>.",and:"פותחים את תפריט הדפדפן <b>⋮</b> ולוחצים על <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b>.",in:"כדי להתקין, פותחים את העמוד ב-<b>Safari</b> או ב-<b>Chrome</b> (תפריט ⋯ ← פתיחה בדפדפן).",a:"לשמוע ראשונים על כל שיעור חדש",b:"🔔 הפעלת התראות",ok:"מעולה! ההתראות הופעלו.",no:"ההתראות חסומות. אפשר להפעיל אותן בהגדרות הטלפון.",x:"לא עכשיו"}}[lang];
+const T={es:{t:"Tené tu escuela en el celu",i:"Instalar la app",ios:"En Safari: tocá <b>Compartir</b> (el cuadradito con la flecha) y después <b>Agregar a inicio</b>.",and:"Abrí el menú <b>⋮</b> del navegador y tocá <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.",in:"Para instalarla, abrí esta página en <b>Safari</b> o <b>Chrome</b> (menú ⋯ → Abrir en el navegador).",a:"Enterate primero de cada clase nueva",b:"🔔 Activar avisos",ok:"¡Listo! Los avisos quedaron activados.",no:"Los avisos están bloqueados. Activalos desde los ajustes del celu.",x:"Ahora no",tit:"Avisos del aula",pr:"Probar mis avisos",cer:"Cerrar",ver:"Te mandé un aviso de prueba. Si no lo ves ahora, activá las notificaciones del navegador o de la app en los ajustes del celu."},
+ru:{t:"Ваша школа — прямо в телефоне",i:"Установить приложение",ios:"В Safari нажмите <b>Поделиться</b> (квадрат со стрелкой), затем <b>На экран «Домой»</b>.",and:"Откройте меню <b>⋮</b> браузера и нажмите <b>Установить приложение</b> или <b>Добавить на главный экран</b>.",in:"Чтобы установить, откройте эту страницу в <b>Safari</b> или <b>Chrome</b> (меню ⋯ → Открыть в браузере).",a:"Узнавайте о новых уроках первыми",b:"🔔 Включить уведомления",ok:"Готово! Уведомления включены.",no:"Уведомления заблокированы. Включите их в настройках телефона.",x:"Не сейчас",tit:"Уведомления",pr:"Проверить уведомления",cer:"Закрыть",ver:"Мы отправили пробное уведомление. Если вы его не видите, разрешите уведомления для браузера или приложения в настройках телефона."},
+en:{t:"Keep your school on your phone",i:"Install the app",ios:"In Safari, tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>.",and:"Open your browser menu <b>⋮</b> and tap <b>Install app</b> or <b>Add to Home screen</b>.",in:"To install it, open this page in <b>Safari</b> or <b>Chrome</b> (⋯ menu → Open in browser).",a:"Be the first to hear about new classes",b:"🔔 Turn on notifications",ok:"You're all set! Notifications are on.",no:"Notifications are blocked. You can turn them on in your phone settings.",x:"Not now",tit:"Notifications",pr:"Test my notifications",cer:"Close",ver:"We sent you a test notification. If you can't see it, allow notifications for your browser or the app in your phone settings."},
+he:{t:"בית הספר שלך בטלפון",i:"התקנת האפליקציה",ios:"ב-Safari לוחצים על <b>שיתוף</b> (הריבוע עם החץ) ואז על <b>הוספה למסך הבית</b>.",and:"פותחים את תפריט הדפדפן <b>⋮</b> ולוחצים על <b>התקנת אפליקציה</b> או <b>הוספה למסך הבית</b>.",in:"כדי להתקין, פותחים את העמוד ב-<b>Safari</b> או ב-<b>Chrome</b> (תפריט ⋯ ← פתיחה בדפדפן).",a:"לשמוע ראשונים על כל שיעור חדש",b:"🔔 הפעלת התראות",ok:"מעולה! ההתראות הופעלו.",no:"ההתראות חסומות. אפשר להפעיל אותן בהגדרות הטלפון.",x:"לא עכשיו",tit:"התראות",pr:"בדיקת ההתראות",cer:"סגירה",ver:"שלחנו התראת בדיקה. אם היא לא מופיעה, צריך לאשר התראות לדפדפן או לאפליקציה בהגדרות הטלפון."}}[lang];
 if(!T)return;
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),movil=ios||/Android/.test(ua);
 const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -27,6 +27,15 @@ function cartel(titulo,boton,accion){
   const decir=h=>{p.innerHTML=h;p.style.display="block";a.style.display="none"};
   a.onclick=()=>accion(decir);x.onclick=()=>{put("esc_no",Date.now());caja.remove()};
   document.body.appendChild(caja)}
+async function probar(decir){
+  try{if(await Notification.requestPermission()!=="granted")return decir(T.no);await suscribir();
+    const r=await registro();await r.showNotification(T.tit+" ✓",{body:T.ok,icon:new URL("icono-512.png",base).href,data:{url:location.href}});decir(T.ver)}catch(e){decir(T.no)}}
+function campana(){
+  if(!puede&&!(ios&&!app))return;
+  const b=document.createElement("button");b.id="campana";b.textContent="🔔";b.setAttribute("aria-label",T.tit);
+  b.style.cssText="position:fixed;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1.5px solid #d8b46a;background:#130e29;font-size:21px;z-index:99998;box-shadow:0 4px 14px #0006";
+  b.onclick=()=>{if(!puede)return instalar();cartel(T.tit,T.pr,probar);caja.querySelectorAll("button")[1].textContent=T.cer;caja.querySelectorAll("button")[1].onclick=()=>caja.remove()};
+  document.body.appendChild(b)}
 function mostrar(){
   const lejos=Date.now()-(+get("esc_no")||0)>3*864e5;
   if(puede&&Notification.permission==="granted"){suscribir().catch(()=>{});if(app||!movil)return}
@@ -40,5 +49,5 @@ function instalar(){
     if(pedido){pedido.prompt();const r=await pedido.userChoice;pedido=null;
       if(r.outcome==="accepted"&&puede&&Notification.permission==="default")return cartel(T.a,T.b,activar);return caja.remove()}
     decir(/FBAN|FBAV|Instagram|WhatsApp|; wv\)/.test(ua)?T.in:ios?T.ios:T.and)})}
-addEventListener("load",()=>setTimeout(mostrar,6000));
+addEventListener("load",()=>{campana();setTimeout(mostrar,6000)});
 })();
