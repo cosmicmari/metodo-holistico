@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פורמולת הפרחים שלי · השיטה ההוליסטית המשולבת</title>
+<meta name="description" content="עני על כמה שאלות על המטופלת, והאפליקציה תתאים תערובת פרחי באך עם מתכון לבקבוקון.">
+<meta name="theme-color" content="#1c1530">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Assistant:wght@400;500;600;700&display=swap">
+<style>
+:root{--noche:#1c1530;--noche2:#2a1f45;--violeta:#5b3a8e;--lila:#b99bea;--lila-s:#efe8f8;--oro:#c9a43a;--oro-s:#f6eedc;--perg:#fbf7ef;--tinta:#2a1f3d;--gris:#6c5f80;--linea:#e6ddf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--perg);color:var(--tinta);font-family:Assistant,system-ui,sans-serif;font-size:15px;line-height:1.5}
+header{background:radial-gradient(ellipse at 15% 0%,#6b3fa0 0%,var(--noche2) 45%,var(--noche) 100%);color:#fff;padding:22px 20px 26px;position:relative;overflow:hidden}
+header:after{content:"✦";position:absolute;inset-inline-end:18px;top:10px;font-size:46px;color:var(--oro);opacity:.5}
+header small{letter-spacing:.08em;font-size:11px;font-weight:700;color:#e9dcf7}
+header h1{font-family:Rubik,sans-serif;font-size:30px;margin:6px 0 4px;line-height:1.15}
+header p{margin:0;color:#e9dcf7;font-size:13.5px;max-width:520px}
+main{max-width:640px;margin:0 auto;padding:0 16px 120px}
+.pasos{display:flex;gap:6px;margin:16px 0 6px}
+.pasos span{flex:1;height:5px;border-radius:9px;background:var(--linea)}
+.pasos span.on{background:linear-gradient(270deg,var(--violeta),var(--lila))}
+.etq{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);font-weight:700;margin:14px 0 2px}
+h2{font-family:Rubik,sans-serif;font-size:24px;color:var(--violeta);margin:0 0 6px;line-height:1.2}
+.sub{color:var(--gris);font-size:13.5px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(60,30,100,.05)}
+label.f{display:block;font-weight:600;font-size:13.5px;margin:10px 0 5px}
+input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--linea);border-radius:11px;padding:11px 12px;font:inherit;background:var(--perg);color:var(--tinta)}
+textarea{min-height:70px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--linea);background:#fff;border-radius:99px;padding:8px 13px;font-size:13.5px;cursor:pointer;user-select:none}
+.chip.on{background:var(--violeta);border-color:var(--violeta);color:#fff}
+.grupo{border-radius:16px;margin:12px 0;background:#fff;border:1px solid var(--linea);overflow:hidden}
+.grupo>button{all:unset;display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;cursor:pointer;box-sizing:border-box}
+.grupo .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.grupo .gt{flex:1;font-weight:700;font-size:15px}
+.grupo .gt small{display:block;font-weight:400;color:var(--gris);font-size:12.5px}
+.grupo .cnt{background:var(--oro-s);color:#8a6418;border-radius:99px;font-size:12px;font-weight:700;padding:2px 9px}
+.grupo .flecha{color:var(--gris);transition:.2s;display:inline-block;direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}
+.grupo.abierto .flecha{transform:rotate(-90deg) scaleX(-1)}
+.grupo .cuerpo{display:none;padding:0 12px 12px}
+.grupo.abierto .cuerpo{display:block}
+.sen{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:11px;cursor:pointer}
+.sen+.sen{border-top:1px dashed var(--linea)}
+.sen .box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--lila);margin-top:1px;display:grid;place-items:center;font-size:13px;color:#fff}
+.sen.on{background:var(--lila-s)}
+.sen.on .box{background:var(--violeta);border-color:var(--violeta)}
+.sen.on .box:after{content:"✓"}
+.sen .txt{flex:1;font-size:14px}
+.estrella{flex:none;border:0;background:none;font-size:20px;color:#d8cde6;cursor:pointer;padding:0 2px;display:none}
+.sen.on .estrella{display:block}
+.estrella.on{color:var(--oro)}
+.ayuda{font-size:12.5px;color:var(--gris);background:var(--oro-s);border-radius:11px;padding:9px 12px;margin:8px 0}
+.barra{position:fixed;left:0;right:0;bottom:0;background:rgba(251,247,239,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:5}
+.btn{border:0;border-radius:99px;padding:13px 22px;font:600 15px Assistant,sans-serif;cursor:pointer;background:linear-gradient(270deg,var(--violeta),#7a52b8);color:#fff;flex:1;max-width:330px}
+.btn.sec{background:#fff;color:var(--violeta);border:1px solid var(--lila);flex:0 0 auto}
+.btn:disabled{opacity:.45}
+.flor{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--linea);background:#fff;margin:9px 0}
+.flor.fuera{opacity:.55;background:var(--perg)}
+.flor .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--noche);color:var(--oro);display:grid;place-items:center;font-family:Rubik,sans-serif;font-weight:700;font-size:17px}
+.flor h3{margin:0;font-size:15.5px}
+.flor h3 small{font-weight:500;color:var(--gris)}
+.flor p{margin:3px 0 0;font-size:13px;color:var(--gris)}
+.flor .hacia{color:var(--violeta);font-weight:600}
+.flor .tg{flex:none;border:1px solid var(--lila);background:#fff;color:var(--violeta);border-radius:99px;padding:6px 11px;font:600 12px Assistant,sans-serif;cursor:pointer}
+.flor.fuera .tg{background:var(--violeta);color:#fff}
+.base{background:linear-gradient(225deg,var(--noche2),var(--noche));color:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.base b{color:var(--oro)}
+.base .btn{margin-top:10px;max-width:none;width:100%;background:var(--oro);color:var(--noche)}
+.receta td{padding:7px 4px;border-bottom:1px solid var(--linea);font-size:14px;vertical-align:top}
+.receta td:first-child{color:var(--gris);width:52%}
+.receta td:last-child{font-weight:600}
+.receta{width:100%;border-collapse:collapse}
+.aviso{background:#fbe9df;color:#8c3d12;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.contador{text-align:center;font-weight:700;color:var(--violeta);margin:6px 0}
+.hist{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--linea);font-size:14px}
+.hist button{border:0;background:none;color:var(--violeta);font-weight:600;cursor:pointer}
+.oculto{display:none!important}
+.buscar{margin:10px 0}
+footer{text-align:center;color:var(--gris);font-size:11.5px;padding:20px}
+@media print{.barra,.noimp,header:after{display:none!important}body{background:#fff}main{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header>
+ <small>השיטה ההוליסטית המשולבת</small>
+ <h1>פורמולת הפרחים שלי</h1>
+ <p>סמני את מה שאת רואה אצל המטופלת, וקבלי תערובת של פרחי באך: בין פרח אחד ל-7 פרחים, כולל מתכון לבקבוקון.</p>
+</header>
+<main>
+ <div class="pasos noimp" id="pasos"><span></span><span></span><span></span><span></span></div>
+
+ <!-- PASO 1 -->
+ <section id="p1">
+  <div class="etq">שלב 1 מתוך 4</div>
+  <h2>למי התערובת?</h2>
+  <p class="sub">לפי זה נקבעים החומר המשמר והאזהרות.</p>
+  <div class="card">
+   <label class="f" for="nombre">שם או ראשי תיבות</label>
+   <input type="text" id="nombre" placeholder="למשל: אנה מ׳" autocomplete="off">
+   <label class="f">בשביל מי התמציות?</label>
+   <div class="chips" data-campo="quien">
+    <span class="chip on" data-v="adulto">מבוגרים</span>
+    <span class="chip" data-v="chico">ילדים</span>
+    <span class="chip" data-v="bebe">תינוקות</span>
+    <span class="chip" data-v="embarazo">בהיריון</span>
+    <span class="chip" data-v="mascota">חיית מחמד</span>
+   </div>
+   <label class="f">יש נטילת תרופות או הימנעות מאלכוהול?</label>
+   <div class="chips" data-campo="medic">
+    <span class="chip on" data-v="no">לא</span>
+    <span class="chip" data-v="si">כן</span>
+   </div>
+   <label class="f" for="motivo">עם מה הגיעה הפנייה? (במילים של המטופלת)</label>
+   <textarea id="motivo" placeholder="למשל: אין לי שינה מאז הפרידה, יש לי רגשות אשמה…"></textarea>
+  </div>
+ </section>
+
+ <!-- PASO 2 -->
+ <section id="p2" class="oculto">
+  <div class="etq">שלב 2 מתוך 4</div>
+  <h2>קרה לאחרונה משהו מטלטל?</h2>
+  <p class="sub">סמני אם יש עכשיו משבר, או אם הייתה לאחרונה מכה קשה.</p>
+  <div class="card">
+   <div class="sen" data-ag="rescue"><span class="box"></span><span class="txt"><b>רגע חריף ממש עכשיו:</b> בשורה רעה, בהלה, תאונה, אובדן, מבחן או התמוטטות עצבים.</span></div>
+   <div class="sen" data-ag="shock"><span class="box"></span><span class="txt"><b>היה הלם או טראומה</b> (לאחרונה או מזמן), וזה עדיין כואב: אובדן, ניתוח, תאונה, משהו ש״שבר״.</span></div>
+  </div>
+<div class="ayuda">אם תסמני שמדובר ברגע חריף, יתווסף Rescue Remedy (נחשב לפרח אחד, 4 טיפות).</div>
+ </section>
+
+ <!-- PASO 3 -->
+ <section id="p3" class="oculto">
+  <div class="etq">שלב 3 מתוך 4</div>
+  <h2>אילו רגשות את רואה?</h2>
+  <p class="sub">פתחי כל קבוצה וסמני את כל מה שמוכר לך. בכוכבית <span style="color:var(--oro)">★</span> סמני את מה שהכי כבד היום.</p>
+  <input class="buscar noimp" type="text" id="buscar" placeholder="חיפוש רגש: אשמה, פחד, נדודי שינה…">
+  <div id="grupos"></div>
+  <div class="contador" id="cont"></div>
+ </section>
+
+ <!-- PASO 4 -->
+ <section id="p4" class="oculto">
+  <div class="etq">שלב 4 מתוך 4</div>
+  <h2 id="tituloRes">התערובת שלך</h2>
+  <p class="sub" id="subRes"></p>
+  <div id="baseBox"></div>
+  <div id="lista"></div>
+  <div class="contador" id="cont2"></div>
+  <div class="ayuda">בדקי כל פרח במטוטלת רגילה על לוח שבע הקבוצות. עדיף בין 3 ל־5 פרחים, המקסימום הוא 7, וגם פרח אחד מתאים. בכפתורים ״הסרה״ ו״הוספה״ אפשר לתקן הכול.</div>
+  <div class="card" id="recetaBox"></div>
+  <div class="card noimp">
+   <label class="f" for="notas">הערות על המפגש</label>
+   <textarea id="notas" placeholder="מה ראית, מה המטוטלת אישרה, מתי המפגש הבא…"></textarea>
+  </div>
+  <div class="chips noimp" style="justify-content:center;margin:14px 0">
+   <span class="chip" id="bGuardar">💾 שמירה במפגשים שלי</span>
+   <span class="chip" id="bCompartir">📲 שליחה למטופלת</span>
+   <span class="chip" id="bImprimir">🖨️ הדפסה</span>
+  </div>
+ </section>
+
+ <!-- HISTORIAL -->
+ <section id="ph" class="oculto">
+  <div class="etq">המפגשים שלי</div>
+  <h2>תערובות שמורות</h2>
+  <p class="sub">נשמרות רק בטלפון הזה.</p>
+  <div class="card" id="histLista"></div>
+ </section>
+
+ <footer class="noimp">פרחי באך הם תמיכה רגשית. הם לא מחליפים טיפול אצל רופא או עבודה עם פסיכולוג. אם עולות אצל מישהו מחשבות לפגוע בעצמו, נדרשת עזרה מקצועית דחופה.<br>השיטה ההוליסטית המשולבת · Cosmic Astral</footer>
+</main>
+
+<div class="barra noimp">
+ <button class="btn sec" id="bAtras">→</button>
+ <button class="btn" id="bSig">המשך</button>
+ <button class="btn sec" id="bHist" title="המפגשים שלי">☰</button>
+</div>
+
+<script>
+const G=[
+ {n:1,t:"פחד",d:"למי שחווים פחד",c:"#e8968a"},
+ {n:2,t:"חוסר ביטחון",d:"ספקות, נפילת רוח, קושי למצוא את הדרך",c:"#eab47a"},
+ {n:3,t:"מעט עניין בהווה",d:"בריחה לחלומות או לעבר, עייפות, מחשבות במעגלים",c:"#e9cf7c"},
+ {n:4,t:"בדידות",d:"הסתגרות מפני כולם או קושי להיות לבד",c:"#b5d68f"},
+ {n:5,t:"רגישות להשפעות",d:"למחשבות, למצבי רוח וללחץ של אחרים",c:"#8fd1b4"},
+ {n:6,t:"דכדוך או ייאוש",d:"אשמה, עומס יתר, הלם, עלבון, מועקה",c:"#8fbde8"},
+ {n:7,t:"דאגת יתר לאחרים",d:"שליטה, קנאות, כוחניות, ביקורתיות, נוקשות",c:"#b9a1e3"}
+];
+const F={
+RockRose:{es:"שמשון",en:"Rock Rose",g:1,c:1,h:"אומץ ורוגע",s:["פאניקה או אימה, פחד משתק", "סיוטים בלילה, יקיצה בבהלה", "ציפייה לגרוע מכול אחרי טלטלה קשה"]},
+Mimulus:{es:"מימולוס",en:"Mimulus",g:1,c:1,h:"ביטחון לפגוש את הפחד",s:["פחדים מוגדרים: ממחלה, מלהישאר בלי זוגיות או בלי כסף, מדיבור מול אנשים…", "ביישנות: הסמקה, גמגום, קול רועד", "העולם שבחוץ מרגיש מאיים"]},
+CherryPlum:{es:"שזיף הדובדבן",en:"Cherry Plum",g:1,h:"רוגע ושליטה עצמית",s:["תחושה שעוד רגע מאבדים שליטה או יוצאים מהדעת", "דחפים לפגוע בעצמם, להתפוצץ או ללכת לקיצוניות", "התמכרויות, אכילת יתר או משהו שלא מצליחים להפסיק"]},
+Aspen:{es:"צפצפה רועדת",en:"Aspen",g:1,h:"משענת פנימית",s:["פחדים בלי שם, תחושה שמשהו רע עומד לקרות", "פחד מהחושך, מהעל־טבעי, מהלא נודע", "אי־שקט פתאומי בלי סיבה, בעיקר בלילה"]},
+RedChestnut:{es:"ערמון אדום",en:"Red Chestnut",g:1,h:"אמון באחרים",s:["פחד מתמיד שיקרה משהו לאנשים הקרובים", "כשמישהו מתעכב, המחשבה רצה מיד לגרוע מכול", "קשר הדוק מדי: קושי להיפרד מהילדים, מבן או בת הזוג או מההורים"]},
+Cerato:{es:"צרטוסטיגמה",en:"Cerato",g:2,c:1,h:"אמון באינטואיציה",s:["חוסר אמון בדעה האישית, התייעצות עם כולם לפני כל החלטה", "פעולה לפי מה שאחרים אמרו, ואחר כך חרטה", "לימוד וצבירת ידע, בלי להעז ליישם"]},
+Scleranthus:{es:"סקלרנתוס",en:"Scleranthus",g:2,c:1,h:"החלטיות ואיזון",s:["התנדנדות בין שתי אפשרויות בלי יכולת לבחור", "מצב רוח שמתהפך כמה פעמים ביום: פעם בעננים, פעם בתחתית", "סחרחורות או תחושות שבאות והולכות"]},
+Gentian:{es:"גנציאנה",en:"Gentian",g:2,c:1,h:"התמדה",s:["הרמת ידיים כבר במכשול הראשון", "פסימיות: ״בשביל מה, זה ממילא לא יצליח״", "עצב מסיבה ברורה או נסיגה לאחור"]},
+Gorse:{es:"אולקס",en:"Gorse",g:2,h:"תקווה",s:["תחושה שכבר אין מה לעשות, שאין תקווה", "מחלה ממושכת, והשלמה איתה", "״בשבילי זה כבר מאוחר מדי״ בתחום כלשהו בחיים"]},
+Hornbeam:{es:"קרפינוס",en:"Hornbeam",g:2,h:"כוח להתחיל",s:["עייפות מנטלית של ״יום ראשון בבוקר״, קושי להניע", "השגרה מתישה, אבל מספיק לעבור לעיסוק אחר והכוחות חוזרים"]},
+WildOat:{es:"שיבולת שועל בר",en:"Wild Oat",g:2,h:"מטרה ברורה",s:["קושי למצוא את הדרך או את הייעוד", "החלפה תכופה של עבודה, לימודים או מקום, ושום דבר לא ממלא", "תחושה שצריך לעשות משהו משמעותי, בלי לדעת מה"]},
+Clematis:{es:"זלזלת",en:"Clematis",g:3,c:1,h:"נוכחות כאן ועכשיו",s:["ראש בעננים, פיזור, חלומות על העתיד", "קושי להתרכז או לזכור, נטייה להירדם בקלות", "המון רעיונות ותוכניות, שלא מגיעים לביצוע"]},
+Honeysuckle:{es:"יערה",en:"Honeysuckle",g:3,h:"לחיות את ההווה",s:["חיים בעבר, בנוסטלגיה", "געגועים למי שמת, לבית, לארץ או לחיים הקודמים", "קושי לקבל את החדש, כי ״פעם היה יותר טוב״"]},
+WildRose:{es:"ורד הבר",en:"Wild Rose",g:3,h:"עניין בחיים",s:["אדישות והשלמה: הכול אותו דבר", "אין יותר חשק לאכול, לצאת מהבית, ליהנות"]},
+Olive:{es:"זית",en:"Olive",g:3,h:"החזרת הכוחות",s:["תשישות מוחלטת, בגוף ובנפש, אפס כוחות", "אחרי תקופה של טיפול באדם חולה, מחלה או עומס עצום"]},
+WhiteChestnut:{es:"ערמון לבן",en:"White Chestnut",g:3,h:"ראש שקט",s:["מחשבות שמסתובבות במעגלים ולא נותנות מנוח", "נדודי שינה, כי הראש לא נכבה", "לסתות קפוצות או חריקת שיניים"]},
+Mustard:{es:"חרדל",en:"Mustard",g:3,h:"שמחה",s:["עצב עמוק שנוחת פתאום ובלי סיבה", "ירידות במצב הרוח שקשורות להורמונים: אחרי לידה, לפני המחזור, בגיל המעבר"]},
+ChestnutBud:{es:"ניצן ערמון",en:"Chestnut Bud",g:3,h:"ללמוד מהניסיון",s:["חזרה על אותן טעויות (למשל, תמיד אותו טיפוס של בן או בת זוג)", "קושי ללמוד או לזכור, או תמימות רבה"]},
+WaterViolet:{es:"סיגלית המים",en:"Water Violet",g:4,c:1,h:"קרבה לאחרים",s:["הסתגרות, איפוק ושמירה על מרחק", "לפעמים נראה מבחוץ כמו גאווה או תחושת עליונות", "קושי לשאת המון ופלישה למרחב האישי"]},
+Impatiens:{es:"אימפטיינס",en:"Impatiens",g:4,c:1,h:"סבלנות",s:["חוסר סבלנות ועצבנות: הכול צריך לקרות עכשיו", "הכול נעשה מהר, כולל להשלים לאחרים את המשפטים", "שרירים תפוסים, כיווצים או מתח תמידי"]},
+Heather:{es:"אברש",en:"Heather",g:4,h:"יכולת להקשיב",s:["דיבור בלי סוף על עצמם, בלי להקשיב", "קושי להיות לבד, וחיפוש חברה בכל מחיר"]},
+Agrimony:{es:"אבגר",en:"Agrimony",g:5,c:1,h:"כנות עם הרגשות",s:["חיוך מבחוץ וסבל מבפנים", "הסתרת רגשות כדי לא להפריע ולא לריב", "השתקת המועקה באוכל, באלכוהול, בסיגריות או במסכים"]},
+Centaury:{es:"ערבז",en:"Centaury",g:5,c:1,h:"גבולות",s:["קושי להגיד ״לא״", "תמיד בשירות האחרים, והצרכים האישיים בסוף התור", "מצב שבו אחרים שולטים: בזוגיות, במשפחה או בעבודה"]},
+Walnut:{es:"אגוז מלך",en:"Walnut",g:5,h:"הסתגלות והגנה",s:["תקופה של שינוי: מעבר דירה, פרידה, היריון, גיל המעבר, עבודה חדשה", "מושפעים בקלות או סופגים אנרגיה של אחרים", "תחושה שאי אפשר להתנתק ממשהו מהעבר"]},
+Holly:{es:"צינית",en:"Holly",g:5,h:"אהבה",s:["קנאה, צרות עין, כעס או שנאה", "חוסר אמון באנשים או רצון לנקום"]},
+Larch:{es:"ארזית",en:"Larch",g:6,h:"ביטחון עצמי",s:["תחושת נחיתות מול אחרים: ״זה לא בשבילי״", "לא מעזים לנסות, מפחד להיכשל"]},
+Pine:{es:"אורן",en:"Pine",g:6,h:"קבלה עצמית",s:["רגשות אשמה, גם בלי שום אשמה", "התנצלויות כל הזמן ואף פעם לא שביעות רצון מעצמם"]},
+Elm:{es:"בוקיצה",en:"Elm",g:6,h:"אמונה בכוחות שלך",s:["האחריות מציפה וגדולה מדי", "תחושה שהפעם זה גדול עליהם"]},
+SweetChestnut:{es:"ערמון מתוק",en:"Sweet Chestnut",g:6,h:"אמונה והקלה",s:["מצוקה בקצה גבול היכולת: תחושה של הגעה לתחתית", "תחושה שאי אפשר לשאת יותר"]},
+Star:{es:"כוכב בית לחם",en:"Star of Bethlehem",g:6,h:"נחמה",s:["היה הלם, טראומה, אובדן או בשורה רעה", "מאז אותה מכה, זה כבר ״לא אותו אדם״"]},
+Willow:{es:"ערבה",en:"Willow",g:6,h:"אחריות וסליחה",s:["תחושת עלבון: ״למה דווקא לי?״", "האשמה של אחרים או של המזל הרע בכל דבר", "הרבה תלונות, וקושי להודות על הטוב"]},
+Oak:{es:"אלון",en:"Oak",g:6,h:"לדעת לנוח",s:["המאבק נמשך גם כשכבר אין כוחות, בלי לוותר אף פעם", "אין רשות לנוח, להיות חולים או לבקש עזרה"]},
+CrabApple:{es:"תפוח בר",en:"Crab Apple",g:6,h:"היטהרות וקבלה",s:["תחושת ״לכלוך״ או בושה בגוף", "אובססיה לניקיון, לפרט מסוים במראה או לעור", "חוסר שביעות רצון מהעור או פחד להידבק"]},
+Chicory:{es:"עולש",en:"Chicory",g:7,c:1,h:"אהבה משחררת",s:["אהבה שמצפה למשהו בתמורה ודורשת תשומת לב", "שליטה בקרובים או הגנת יתר עליהם", "קשה שהילדים גדלים ועוזבים את הבית (הקן המתרוקן)"]},
+Vervain:{es:"ורבנה",en:"Vervain",g:7,c:1,h:"מידתיות",s:["התלהבות יתר ורצון לשכנע את כולם", "חוסר צדק מוציא מהכלים", "בלי לעצור: מעט שינה ומאה דברים במקביל"]},
+Vine:{es:"גפן",en:"Vine",g:7,h:"מנהיגות אצילית",s:["שתלטנות: צורך לפקד ושהכול ייעשה רק בדרך שלהם", "אין סבלנות להתנגדות"]},
+Beech:{es:"אשור",en:"Beech",g:7,h:"סובלנות",s:["ביקורת על הכול ועל כולם, חוסר סובלנות", "שוני, רעש והרגלים של אחרים מעצבנים", "אלרגיה או לסת מתוחה"]},
+RockWater:{es:"מי סלע",en:"Rock Water",g:7,h:"גמישות",s:["נוקשות וחומרה רבה כלפי עצמם", "ויתור על הנאות כדי להגיע ל״שלמות״ או לשמש דוגמה", "קושי לשאת שינויים"]}
+};
+// curador -> derivaciones (capitulo de derivaciones)
+const DER={Impatiens:["Beech","Holly","WhiteChestnut","Olive","CherryPlum","ChestnutBud"],Mimulus:["CrabApple","Walnut","Larch","Gorse","Willow"],Clematis:["Aspen","WildRose","Walnut","Elm","Star","CherryPlum"],Agrimony:["SweetChestnut","Willow","WhiteChestnut","CherryPlum"],Chicory:["Heather","Holly","Willow","Vine","RockWater","RedChestnut","Mustard"],Vervain:["WhiteChestnut","Elm","Olive","Vine","Beech","CherryPlum"],Centaury:["Olive","RedChestnut","Pine","Larch","Gorse","ChestnutBud","Vine"],Cerato:["WhiteChestnut","WildOat","Larch","Elm","Beech","CherryPlum"],Scleranthus:["WhiteChestnut","Pine","WildOat"],Gentian:["Honeysuckle","Willow","Gorse","WildRose","Hornbeam"],RockRose:["Star","SweetChestnut","CherryPlum","Walnut","RockWater"],WaterViolet:["Beech","Elm","RockWater","Mustard"]};
+
+const st={paso:1,quien:"adulto",medic:"no",marcas:{},fuerte:{},ag:{},fuera:{},sumadas:{},base:null};
+const $=s=>document.querySelector(s);
+// chips de un solo valor
+document.querySelectorAll(".chips[data-campo]").forEach(cs=>cs.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;cs.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");st[cs.dataset.campo]=c.dataset.v;}));
+document.querySelectorAll("[data-ag]").forEach(el=>el.addEventListener("click",()=>{el.classList.toggle("on");st.ag[el.dataset.ag]=el.classList.contains("on");}));
+
+// armar grupos
+function armarGrupos(){
+ const cont=$("#grupos");cont.innerHTML="";
+ G.forEach(g=>{
+  const d=document.createElement("div");d.className="grupo";d.dataset.g=g.n;
+  let h=`<button><span class="dot" style="background:${g.c}"></span><span class="gt">${g.n}. ${g.t}<small>${g.d}</small></span><span class="cnt oculto">0</span><span class="flecha">›</span></button><div class="cuerpo">`;
+  Object.entries(F).filter(([k,f])=>f.g===g.n).forEach(([k,f])=>f.s.forEach((s,i)=>{
+   h+=`<div class="sen" data-k="${k}" data-i="${i}"><span class="box"></span><span class="txt">${s}</span><button class="estrella" title="מה שהכי מכביד">★</button></div>`;
+  }));
+  d.innerHTML=h+"</div>";
+  d.querySelector("button").onclick=()=>d.classList.toggle("abierto");
+  cont.appendChild(d);
+ });
+ cont.addEventListener("click",e=>{
+  const sen=e.target.closest(".sen");if(!sen)return;
+  const id=sen.dataset.k+":"+sen.dataset.i;
+  if(e.target.classList.contains("estrella")){e.target.classList.toggle("on");st.fuerte[id]=e.target.classList.contains("on");return;}
+  sen.classList.toggle("on");st.marcas[id]=sen.classList.contains("on");
+  if(!st.marcas[id]){st.fuerte[id]=false;sen.querySelector(".estrella").classList.remove("on");}
+  contar();
+ });
+}
+function contar(){
+ let tot=0;
+ document.querySelectorAll(".grupo").forEach(g=>{const n=g.querySelectorAll(".sen.on").length;tot+=n;const c=g.querySelector(".cnt");c.textContent=n;c.classList.toggle("oculto",!n);});
+ $("#cont").textContent=tot?`סומנו: ${tot}`:"";
+}
+$("#buscar").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+ document.querySelectorAll(".grupo").forEach(g=>{
+  let vis=0;g.querySelectorAll(".sen").forEach(s=>{const t=s.textContent.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");const ok=!q||t.includes(q);s.classList.toggle("oculto",!ok);if(ok)vis++;});
+  g.classList.toggle("oculto",!vis);if(q&&vis)g.classList.add("abierto");
+ });
+});
+
+// calcular
+function puntajes(){
+ const p={};
+ for(const id in st.marcas){if(!st.marcas[id])continue;const k=id.split(":")[0];p[k]=(p[k]||0)+1+(st.fuerte[id]?2:0);}
+ if(st.ag.shock)p.Star=(p.Star||0)+3;
+ return p;
+}
+function baseSugerida(sel){
+ let mejor=null,max=1;
+ for(const c in DER){const m=DER[c].filter(x=>sel.includes(x)).length;if(m>max||(m===max&&mejor&&sel.includes(c)&&!sel.includes(mejor))){max=m;mejor=c;}}
+ return mejor&&max>=2?{k:mejor,m:max}:null;
+}
+function calcular(){
+ const p=puntajes();
+ let orden=Object.keys(p).sort((a,b)=>p[b]-p[a]||(F[b].c?1:0)-(F[a].c?1:0));
+ for(const k in st.sumadas)if(st.sumadas[k]&&!orden.includes(k))orden.push(k);
+ return {p,orden};
+}
+function formula(){
+ const {p,orden}=calcular();
+ const lim=st.ag.rescue?6:7;
+ const dentro=[],fuera=[];
+ orden.forEach(k=>{(st.fuera[k]||dentro.length>=lim)?fuera.push(k):dentro.push(k);});
+ return {p,dentro,fuera,lim};
+}
+function render(){
+ const {p,dentro,fuera,lim}=formula();
+ const nom=$("#nombre").value.trim();
+ $("#tituloRes").textContent=nom?`תערובת · ${nom}`:"התערובת שלך";
+ const tot=dentro.length+(st.ag.rescue?1:0);
+ $("#subRes").textContent=tot?`בבקבוקון: ${tot}. הסדר: מהחזק ביותר לעדין ביותר.`:"חזרי לשלב 3 וסמני לפחות רגש אחד.";
+ // base
+ const b=baseSugerida(dentro.concat(fuera.filter(k=>!st.fuera[k])));
+ st.base=b?b.k:null;
+ $("#baseBox").innerHTML=b?`<div class="base">✦ <b>פרח בסיס אפשרי: ${F[b.k].en} (${F[b.k].es})</b><br><span style="font-size:13.5px;color:#e9dcf7">כמה מהפרחים שיצאו (${b.m}) נגזרים מה״פרח המוביל״ הזה. אם המטוטלת מאשרת, השאירי אותו לאורך כל התהליך, גם כשפרחים אחרים מתחלפים.</span>${dentro.includes(b.k)?"":`<button class="btn" id="bBase">להוסיף את ${F[b.k].en} לתערובת</button>`}</div>`:"";
+ const bb=$("#bBase");if(bb)bb.onclick=()=>{st.sumadas[b.k]=true;st.fuera[b.k]=false;render();};
+ // lista
+ let h="";let n=0;
+ if(st.ag.rescue){n++;h+=`<div class="flor"><span class="n">${n}</span><div style="flex:1"><h3>Rescue Remedy <small>· תערובת חירום</small></h3><p>לרגעים חריפים. נחשבת כפרח אחד: <b>4 טיפות</b>.</p></div><button class="tg" id="bSinRescue">להוציא</button></div>`;}
+ dentro.forEach(k=>{n++;h+=fichaFlor(k,n,p,false);});
+ if(fuera.length){h+=`<p class="sub" style="margin-top:16px">יצאו גם (אבל לא נכנסו לבקבוקון: המקסימום הוא ${lim===6?"7 יחד עם Rescue":"7"}, או שהוצאת אותם):</p>`;fuera.forEach(k=>h+=fichaFlor(k,"·",p,true));}
+ $("#lista").innerHTML=h;
+ const sr=$("#bSinRescue");if(sr)sr.onclick=()=>{st.ag.rescue=false;document.querySelector('[data-ag=rescue]').classList.remove("on");render();};
+ document.querySelectorAll(".flor .tg[data-k]").forEach(bt=>bt.onclick=()=>{const k=bt.dataset.k;if(bt.dataset.fuera==="1"){const lleno=formula().dentro.length>=(st.ag.rescue?6:7);if(lleno){alert("בבקבוקון כבר יש 7. הוציאי אחד לפני שתוסיפי אחר.");return;}st.fuera[k]=false;st.sumadas[k]=true;}else{st.fuera[k]=true;}render();});
+ $("#cont2").textContent=tot>7?"יותר משבעה: הוציאי את המיותר":"";
+ receta(dentro);
+}
+function fichaFlor(k,n,p,fuera){
+ const f=F[k];
+ const marcadas=f.s.filter((s,i)=>st.marcas[k+":"+i]);
+ const por=marcadas.length?marcadas.join(" · "):(k==="Star"&&st.ag.shock?"היה הלם או טראומה":"הוספת בעצמך");
+ return `<div class="flor${fuera?" fuera":""}"><span class="n">${n}</span><div style="flex:1"><h3>${f.en} <small>· ${f.es}${f.c?" · ״פרח מוביל״":""}</small></h3><p>${por}</p><p class="hacia">לאן זה מוביל: ${f.h}</p></div><button class="tg" data-k="${k}" data-fuera="${fuera?1:0}">${fuera?"להוסיף":"להוציא"}</button></div>`;
+}
+function receta(dentro){
+ const q=st.quien;
+ const sinAlc=q==="bebe"||q==="embarazo"||q==="mascota"||st.medic==="si";
+ let filas=dentro.map(k=>`<tr><td>${F[k].en}</td><td>2 טיפות</td></tr>`).join("");
+if(st.ag.rescue)filas=`<tr><td>Rescue Remedy</td><td>4 טיפות</td></tr>`+filas;
+ const cons=sinAlc?"10% גליצרין צמחי או חומץ תפוחים (אפשר גם בלי חומר משמר: במקרה כזה שומרים במקרר ולא נוגעים בפה עם הטפטפת)":"25% ברנדי (בערך 7 מ״ל)";
+ const agua=sinAlc?"כל השאר: מים מינרליים ללא גזים":"75% מים מינרליים ללא גזים";
+ const dosis=q==="mascota"?"4 טיפות 4 פעמים ביום, בתוך המים או האוכל":"4 טיפות 4 פעמים ביום, מתחת ללשון או בקצת מים";
+ let h=`<div class="etq" style="margin-top:0">המתכון</div><h2 style="font-size:23px">בקבוקון מזכוכית כהה עם טפטפת, 30 מ״ל</h2><table class="receta">${filas}<tr><td>חומר משמר</td><td>${cons}</td></tr><tr><td>מים</td><td>${agua}</td></tr><tr><td>איך לוקחים</td><td>${dosis}</td></tr>${st.ag.rescue?`<tr><td>ברגע חריף</td><td>4 טיפות כל 5–10 דקות, עד שמרגישים הקלה</td></tr>`:""}<tr><td>תוקף</td><td>עד חודשיים (עם 25% ברנדי); הבקבוקון מספיק לכ־3 שבועות</td></tr></table>
+ <p style="font-size:13px;color:var(--gris);margin:10px 0 0"><b>רוצים להרגיש את התמיכה מהר יותר?</b> בשעה הראשונה לוקחים כל 10 דקות, בשעה השנייה כל 20 דקות, אחר כך פעם בשעה במשך יומיים, ומשם ממשיכים כרגיל. מה שחשוב הוא התדירות, לא מספר הטיפות.</p>
+ <p style="font-size:13px;color:var(--gris);margin:8px 0 0"><b>אחסון:</b> הרחק ממיקרוגל וממסכים; לא להעביר בשיקוף רנטגן.</p>`;
+ if(st.medic==="si"||q==="embarazo")h+=`<div class="aviso">אם האדם נוטל תרופות, או שמדובר בהיריון, כדאי להתייעץ קודם עם הרופא המטפל, במיוחד בגלל האלכוהול שבחומר המשמר.</div>`;
+ if(st.marcas["CherryPlum:1"])h+=`<div class="aviso"><b>חשוב:</b> אם יש מחשבות על פגיעה עצמית, הפרחים לא מספיקים. צריך עזרה של רופא או פסיכולוג כבר היום. אין להשאיר את האדם לבד.</div>`;
+ $("#recetaBox").innerHTML=h;
+}
+function textoFormula(){
+ const {dentro}=formula();const nom=$("#nombre").value.trim();
+ const lista=(st.ag.rescue?["Rescue Remedy (4 טיפות)"]:[]).concat(dentro.map(k=>`${F[k].en} · ${F[k].es} (2 טיפות)`));
+ return `🌸 תערובת הפרחים שלך${nom?" · "+nom:""}\n\n${lista.map((x,i)=>`${i+1}. ${x}`).join("\n")}\n\nאיך לוקחים: 4 טיפות 4 פעמים ביום, מתחת ללשון או בקצת מים. ברגע חריף אפשר כל 10 דקות, עד שמרגישים הקלה.\nלשמור הרחק ממיקרוגל וממסכים.\n\nהפרחים מעניקים תמיכה רגשית ואינם תחליף לטיפול רפואי.`;
+}
+// navegacion
+function ir(n){
+ st.paso=n;["p1","p2","p3","p4","ph"].forEach((id,i)=>$("#"+id).classList.toggle("oculto",id!==(n==="h"?"ph":"p"+n)));
+ document.querySelectorAll("#pasos span").forEach((s,i)=>s.classList.toggle("on",n!=="h"&&i<n));
+ $("#bAtras").disabled=n===1;
+ $("#bSig").textContent=n===3?"להרכבת התערובת ✦":n===4?"מפגש חדש":n==="h"?"חזרה":"להמשך";
+ if(n===4)render();if(n==="h")historial();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#bSig").onclick=()=>{
+ if(st.paso==="h")return ir(1);
+ if(st.paso===3){const hay=Object.values(st.marcas).some(Boolean)||st.ag.rescue||st.ag.shock;if(!hay){alert("סמני לפחות רגש אחד או מצב אחד.");return;}}
+ if(st.paso===4){if(confirm("להתחיל מפגש חדש? (אם תרצי לשמור את הנוכחי, שמרי אותו קודם)"))location.reload();return;}
+ ir(st.paso+1);
+};
+$("#bAtras").onclick=()=>{if(st.paso==="h")return ir(1);if(st.paso>1)ir(st.paso-1);};
+$("#bHist").onclick=()=>ir("h");
+$("#bImprimir").onclick=()=>window.print();
+$("#bCompartir").onclick=async()=>{const t=textoFormula();if(navigator.share){try{await navigator.share({text:t});}catch(e){}}else{await navigator.clipboard.writeText(t);alert("הועתק. אפשר להדביק בהודעה או במייל.");}};
+$("#bGuardar").onclick=()=>{
+ const {dentro}=formula();
+ const h=JSON.parse(localStorage.getItem("mff-hist")||"[]");
+ h.unshift({f:new Date().toLocaleDateString("he-IL"),nom:$("#nombre").value.trim()||"ללא שם",motivo:$("#motivo").value,notas:$("#notas").value,rescue:!!st.ag.rescue,flores:dentro,base:st.base});
+ localStorage.setItem("mff-hist",JSON.stringify(h.slice(0,200)));alert("נשמר ב\"המפגשים שלי\" ✓");
+};
+function historial(){
+ const h=JSON.parse(localStorage.getItem("mff-hist")||"[]");
+ $("#histLista").innerHTML=h.length?h.map((x,i)=>`<div class="hist"><div><b>${x.nom}</b> · ${x.f}<br><span style="color:var(--gris);font-size:13px">${(x.rescue?["Rescue"]:[]).concat(x.flores.map(k=>F[k].en)).join(", ")}${x.base?` · פרח בסיס: ${F[x.base].en}`:""}</span>${x.notas?`<br><span style="font-size:12.5px">${x.notas.replace(/</g,"&lt;")}</span>`:""}</div><button data-i="${i}">מחיקה</button></div>`).join(""):`<p class="sub">עדיין לא שמרת אף תערובת.</p>`;
+ document.querySelectorAll(".hist button").forEach(b=>b.onclick=()=>{if(!confirm("למחוק את המפגש הזה?"))return;h.splice(+b.dataset.i,1);localStorage.setItem("mff-hist",JSON.stringify(h));historial();});
+}
+armarGrupos();ir(1);
+</script>
+</body>
+</html>
