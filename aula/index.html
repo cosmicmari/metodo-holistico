@@ -272,6 +272,28 @@ const VISTAS=[
  ["gratis","🎁","Prácticas y material","Audios de Mari, prácticas y láminas para imprimir",/Audios|Pr[aá]cticas|gratuito|Regalito/i], // 1/12 Mari: sin NADA pago adentro
  ["sesiones","💜","Sesiones con Mari","Reservá la tuya",/Reserv[aá]/i],
  ["mas","✨","Más material","Más contenido para vos",/./]];
+// 1/1/2027 (Mari): packs de 5 (-10 %) y 10 (-20 %) protocolos a elección. Lo comparten el aula en castellano y la rusa.
+// Se muestran SOLO cuando los dos links de tarjeta (card) están cargados. La elección va a la planilla y altas.py la lee al cobrar.
+const PACK={ids:["dones","belleza","manifestacion","adicciones","intestino","abundancia","menopausia","acne","tikun","adelgazar","artritis","edema","drenaje","canas","colores","anatomia"],
+ op:{5:{usd:45,ars:"AR$ 62.990",mp:"https://mpago.li/2fpaFMm",card:""},10:{usd:80,ars:"AR$ 111.990",mp:"https://mpago.li/2ACg82f",card:""}}};
+const packActivo=()=>!!(PACK.op[5].card&&PACK.op[10].card);
+function packArmar(sec,ops,tx,enviar){
+  const d=document.createElement("div");d.className="ficha";let n=5;const sel=new Set();
+  d.innerHTML=`<div class="gancho">${tx.gancho}</div><div class="pk-t">${[5,10].filter(x=>ops.length>=x).map(x=>`<button type="button" data-n="${x}">${tx.opcion(x,PACK.op[x])}</button>`).join("")}</div><div class="pk-l">${ops.map(([id,t])=>`<label><input type="checkbox" value="${id}"><span>${t}</span></label>`).join("")}</div><div class="precio" aria-live="polite"></div><div class="pk-p"></div><div class="nota">${tx.nota}</div>`;
+  const $=q=>d.querySelector(q);
+  const pintar=()=>{const o=PACK.op[n],ok=sel.size===n;
+    d.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
+    d.querySelectorAll(".pk-l input").forEach(i=>{i.disabled=!i.checked&&sel.size>=n});
+    $(".precio").textContent=ok?tx.total(o):tx.faltan(n-sel.size,sel.size,n);
+    const a=(l,cl,t)=>`<a class="pagar ${cl}" ${ok?`href="${l}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>${t}</a>`;
+    $(".pk-p").innerHTML=a(o.card,"",tx.tarjeta(o))+(tx.mp?a(o.mp,"mp",tx.mp(o)):"")};
+  d.addEventListener("change",e=>{const i=e.target;i.checked?sel.add(i.value):sel.delete(i.value);pintar()});
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-n]");
+    if(b){n=+b.dataset.n;[...sel].slice(n).forEach(v=>{sel.delete(v);$(`input[value="${v}"]`).checked=false});pintar();return}
+    if(e.target.closest("a.pagar[href]"))enviar(n,[...sel])});
+  pintar();sec.appendChild(d)}
+(()=>{const s=document.createElement("style");s.textContent=".pk-t{display:flex;gap:8px;margin:10px 0}.pk-t button{flex:1;font:inherit;font-weight:700;padding:12px 6px;border-radius:12px;border:2px solid #2b1d5c;background:#fff;color:#2b1d5c}.pk-t button[aria-pressed=true]{background:#2b1d5c;color:#fff}.pk-l label{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid #eee;font-weight:600;line-height:1.3}.pk-l input{width:22px;height:22px;flex:none}.pk-l input:disabled+span{opacity:.4}.ficha .pagar[aria-disabled=true]{opacity:.4}";document.head.appendChild(s)})();
+
 const CATS=[["apps","Apps"],["formacion","Para seguir formándote"],["consultantes","Para conseguir consultantes"],["pendulo","Material exclusivo de Péndulo Hebreo"],["otros","Más opciones"]];
 const CRUCE={apps:"apps",formacion:"formacion",pendulo:"pendulo"};const PEND=VISTAS.find(v=>v[0]==="pendulo")[4]; // nunca en "gratis"
 const catDe=v=>CATS.some(c=>c[0]===v.cat)?v.cat:"otros";
@@ -320,6 +342,14 @@ function mostrar(niveles,tengo){
   const conV=bloq.filter(([,v])=>v.video);
   if(conV.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">✨ Mirá por dentro</div><div class="vidriera">${conV.map(([n,v])=>`<a href="#${n}"><video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto"></video><b>${v.titulo.split(" · ")[0]}</b><span>${v.precio} · Ver</span></a>`).join("")}</div>`);
   CATS.forEach(([id,tit])=>{const x=bloq.filter(([,v])=>catDe(v)===id);if(x.length)ti.insertAdjacentHTML("beforeend",`<div class="sec">${sv(id)}${tit}</div>`+x.map(fila).join(""))});
+  const po=bloq.filter(([n])=>PACK.ids.includes(n)).map(([n,v])=>[n,v.titulo.split(" · ")[0]]);
+  if(packActivo()&&po.length>=5){
+    packArmar(nueva("pack","🎁 Armá tu pack de protocolos","tienda","Tienda"),po,{gancho:"Elegí los protocolos que vos quieras y pagás menos",
+      opcion:(n,o)=>`${n} protocolos<br><small>US$ ${o.usd} · ${n===5?10:20} % menos</small>`,total:o=>`Tu pack: US$ ${o.usd} · ${o.ars}`,
+      faltan:(f,t,n)=>`Elegiste ${t} de ${n}`,tarjeta:o=>`Tarjeta (US$ ${o.usd})`,mp:o=>`Mercado Pago (${o.ars})`,
+      nota:"Pagá con el mismo mail de tu aula. Los protocolos que elegiste se abren solos acá, en menos de 24 horas."},
+      (n,ids)=>reg("armó pack",{sec:"pack"+n,titulo:ids.join(","),tipo:"pack"}));
+    [ti,document.getElementById("v-pendulo")].forEach(s=>s&&s.querySelector("h2").insertAdjacentHTML("afterend",`<a class="desbl" href="#pack"><b>🎁 Armá tu pack</b><small>5 protocolos con 10 % menos o 10 con 20 % menos. Los elegís vos.</small><span>Elegir ›</span></a>`))}
   bloq.forEach(([n,v])=>{nueva(n,v.titulo,"tienda","Tienda").insertAdjacentHTML("beforeend",`<div class="ficha">${v.gancho?`<div class="gancho">${v.gancho}</div>`:""}${v.sub?`<p class="sub">${v.sub}</p>`:""}${v.video?`<video class="vid" src="${v.video}" autoplay muted loop playsinline preload="auto" aria-label="Así es por dentro"></video>`:""}<div class="precio">Comprar · ${v.precio}${v.precio2?" · "+v.precio2:""}</div><a class="pagar" data-l="${n}" href="${v.link}" target="_blank">Tarjeta (${v.precio.replace(" ","&nbsp;")})</a>${v.link2?`<a class="pagar mp" data-l="${n}" href="${v.link2}" target="_blank">Mercado Pago (${v.precio2.replace(" ","&nbsp;")})</a>`:""}<div class="nota">Pagá con el mismo mail de tu aula. Se habilita dentro de las 24 h (casi siempre en minutos).</div>${v.img?`<img src="${v.img}" alt="${v.alt||'Opinión de un alumno'}">`:""}${v.puntos?`<ul>${v.puntos.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}<p>${v.desc}</p></div>`)});
   // 1/12: cada audio con "id" tiene su pagina propia (aula/#oir-ID), para el cartel y el mail
   (niveles.find(n=>n.id==="base")||{items:[]}).items.filter(it=>it.id&&it.f&&it.tipo!=="pdf").forEach(it=>{
