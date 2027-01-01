@@ -275,7 +275,7 @@ const VISTAS=[
 // 1/1/2027 (Mari): packs de 5 (-10 %) y 10 (-20 %) protocolos a elección. Lo comparten el aula en castellano y la rusa.
 // Se muestran SOLO cuando los dos links de tarjeta (card) están cargados. La elección va a la planilla y altas.py la lee al cobrar.
 const PACK={ids:["dones","belleza","manifestacion","adicciones","intestino","abundancia","menopausia","acne","tikun","adelgazar","artritis","edema","drenaje","canas","colores","anatomia"],
- op:{5:{usd:45,ars:"AR$ 62.990",mp:"https://mpago.li/2fpaFMm",card:""},10:{usd:80,ars:"AR$ 111.990",mp:"https://mpago.li/2ACg82f",card:""}}};
+ op:{5:{usd:45,ars:"AR$ 62.990",mp:"https://mpago.li/2fpaFMm",card:"https://whop.com/marifitness2-gmail-com/pack-de-5-protocolos-pendulo-hebreo/"},10:{usd:80,ars:"AR$ 111.990",mp:"https://mpago.li/2ACg82f",card:"https://whop.com/marifitness2-gmail-com/pack-de-10-protocolos-pendulo-hebreo/"}}};
 const packActivo=()=>!!(PACK.op[5].card&&PACK.op[10].card);
 function packArmar(sec,ops,tx,enviar){
   const d=document.createElement("div");d.className="ficha";let n=5;const sel=new Set();
