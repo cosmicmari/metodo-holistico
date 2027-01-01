@@ -360,9 +360,10 @@ function cartel(niveles,tengo){
   const tarj=x=>{
     const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
     if(x.tipo==="clase")return `<a ${cl}><span class="pl" aria-hidden="true">🎬</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">Смотреть урок ›</span></span></a>`;
+    if(x.tipo==="pack")return packActivo()?`<a ${cl}><span class="pl">🎁</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">Выбрать&nbsp;›</span></span></a>`:"";
     const v=V[x.id];if(!v)return "";
     return `<a ${cl}><span class="pl">${v.ic||"✨"}</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">${tengo.has(x.id)?"Уже ваше 💜 Открыть ›":`Узнать больше${v.precio?" · "+H(v.precio):""}&nbsp;›`}</span></span></a>`};
-  const de=t=>CARTEL.items.filter(x=>x.tipo===t).map(tarj).join(""),c=de("clase"),p=de("producto");
+  const de=t=>CARTEL.items.filter(x=>(x.tipo===t||t==="producto"&&x.tipo==="pack")).map(tarj).join(""),c=de("clase"),p=de("producto");
   const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
   return `<section id="cartel" aria-label="Новинки"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">Нажмите на то, что вам интересно 💜</div>${c?`<div class="gr">🎬 Новый урок Мари</div>${c}`:""}${p?`<div class="gr">🔮 Чтобы дополнить обучение</div>${p}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ Весь магазин</a>`:""}</div></section>`;
 }
