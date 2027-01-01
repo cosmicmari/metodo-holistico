@@ -262,6 +262,28 @@ async function entrar(guardado,n=0){
 const VISTAS=[["empeza","Начните здесь","С чего начать и в каком порядке"],["formacion","Обучение","8 модулей, бонусы и сертификат"],["clases","Видеоуроки","Уроки Мари с русскими субтитрами"],["apps","Приложения","Для сессий и расчётов"],["pendulo","Еврейский маятник","Этикетки, биометры и схемы для печати"],["gratis","Практики и подарки","Защита и 20 идей дохода"]];
 const CATS=[["formacion","Чтобы учиться дальше"],["consultantes","Чтобы находить клиентов"],["pendulo","Для еврейского маятника"]];
 function nueva(id,tit,volver="inicio",vt="Меню"){const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;document.getElementById("aula").appendChild(s);return s}
+// 1/1/2027 (Mari): packs de 5 (-10 %) y 10 (-20 %) protocolos a elección. Lo comparten el aula en castellano y la rusa.
+// Se muestran SOLO cuando los dos links de tarjeta (card) están cargados. La elección va a la planilla y altas.py la lee al cobrar.
+const PACK={ids:["dones","belleza","manifestacion","adicciones","intestino","abundancia","menopausia","acne","tikun","adelgazar","artritis","edema","drenaje","canas","colores","anatomia"],
+ op:{5:{usd:45,ars:"AR$ 62.990",mp:"https://mpago.li/2fpaFMm",card:""},10:{usd:80,ars:"AR$ 111.990",mp:"https://mpago.li/2ACg82f",card:""}}};
+const packActivo=()=>!!(PACK.op[5].card&&PACK.op[10].card);
+function packArmar(sec,ops,tx,enviar){
+  const d=document.createElement("div");d.className="ficha";let n=5;const sel=new Set();
+  d.innerHTML=`<div class="gancho">${tx.gancho}</div><div class="pk-t">${[5,10].filter(x=>ops.length>=x).map(x=>`<button type="button" data-n="${x}">${tx.opcion(x,PACK.op[x])}</button>`).join("")}</div><div class="pk-l">${ops.map(([id,t])=>`<label><input type="checkbox" value="${id}"><span>${t}</span></label>`).join("")}</div><div class="precio" aria-live="polite"></div><div class="pk-p"></div><div class="nota">${tx.nota}</div>`;
+  const $=q=>d.querySelector(q);
+  const pintar=()=>{const o=PACK.op[n],ok=sel.size===n;
+    d.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
+    d.querySelectorAll(".pk-l input").forEach(i=>{i.disabled=!i.checked&&sel.size>=n});
+    $(".precio").textContent=ok?tx.total(o):tx.faltan(n-sel.size,sel.size,n);
+    const a=(l,cl,t)=>`<a class="pagar ${cl}" ${ok?`href="${l}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>${t}</a>`;
+    $(".pk-p").innerHTML=a(o.card,"",tx.tarjeta(o))+(tx.mp?a(o.mp,"mp",tx.mp(o)):"")};
+  d.addEventListener("change",e=>{const i=e.target;i.checked?sel.add(i.value):sel.delete(i.value);pintar()});
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-n]");
+    if(b){n=+b.dataset.n;[...sel].slice(n).forEach(v=>{sel.delete(v);$(`input[value="${v}"]`).checked=false});pintar();return}
+    if(e.target.closest("a.pagar[href]"))enviar(n,[...sel])});
+  pintar();sec.appendChild(d)}
+(()=>{const s=document.createElement("style");s.textContent=".pk-t{display:flex;gap:8px;margin:10px 0}.pk-t button{flex:1;font:inherit;font-weight:700;padding:12px 6px;border-radius:12px;border:2px solid #2b1d5c;background:#fff;color:#2b1d5c}.pk-t button[aria-pressed=true]{background:#2b1d5c;color:#fff}.pk-l label{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid #eee;font-weight:600;line-height:1.3}.pk-l input{width:22px;height:22px;flex:none}.pk-l input:disabled+span{opacity:.4}.ficha .pagar[aria-disabled=true]{opacity:.4}";document.head.appendChild(s)})();
+
 function mostrar(niveles){
   NIV=niveles;TENGO=new Set(niveles.map(n=>n.id));
   document.getElementById("login").style.display="none";document.getElementById("salir").style.display=DEMO?"none":"";document.body.classList.add("dentro");
@@ -274,6 +296,14 @@ function mostrar(niveles){
   if(mias.length){const s=nueva("compras",sv("compras")+"Ваши покупки");mias.forEach(n=>{s.insertAdjacentHTML("beforeend",`<div class="sec">${H(n.titulo)}</div>`);pintar(s,n.items)})}
   if(base)buzon();
   if(bloq.length){const t=nueva("tienda",sv("tienda")+"Магазин");CATS.forEach(([c,tit])=>{const x=bloq.filter(([,v])=>v.cat===c);if(x.length)t.insertAdjacentHTML("beforeend",`<div class="sec">${sv(c)}${tit}</div>`+x.map(([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${sv(c)}</span><span class="t">${H(v.titulo)}<div class="s">${H(v.corto)}</div></span><span class="pp">${v.precio?H(v.precio)+"<br>":""}<span>${v.precio?"Смотреть":"Скоро"}</span></span></a>`).join(""))});
+    const po=bloq.filter(([n])=>PACK.ids.includes(n)).map(([n,v])=>[n,H(v.titulo)]);
+    if(packActivo()&&po.length>=5){
+      packArmar(nueva("pack","🎁 Соберите свой пакет","tienda","Магазин"),po,{gancho:"Выберите любые протоколы и платите меньше",
+        opcion:(n,o)=>`${n} протоколов<br><small>${o.usd} $ · скидка ${n===5?10:20} %</small>`,total:o=>`Ваш пакет: ${o.usd} $`,
+        faltan:(f,t,n)=>`Выбрано ${t} из ${n}`,tarjeta:o=>`Купить за ${o.usd} $`,
+        nota:"Оплатите с той же почтой, что и ваш кабинет. Выбранные протоколы откроются здесь в течение 24 часов."},
+        (n,ids)=>{try{fetch("https://script.google.com/macros/s/AKfycbxTUhFcG8-E1N6R5CV5rZnP1bVrb6BoUUhqZgcH_2t9axYM0H7soJaRiqfqFTcLU6Wfug/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({mail:MAIL,accion:"armó pack",sec:"pack"+n,titulo:ids.join(","),tipo:"pack"})})}catch(e){}});
+      t.querySelector("h2").insertAdjacentHTML("afterend",`<a class="prod" href="#pack"><span class="ic">🎁</span><span class="t">Соберите свой пакет<div class="s">5 протоколов со скидкой 10 % или 10 со скидкой 20 %</div></span><span class="pp"><span>Выбрать</span></span></a>`)}
     bloq.forEach(([n,v])=>nueva(n,H(v.titulo),"tienda","Магазин").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">${H(v.gancho)}</div>${n=="graficos"?`<video src="video-graficos.mp4" autoplay muted loop playsinline style="width:100%;border-radius:12px;margin:10px 0"></video>`:""}<ul>${v.puntos.map(p=>`<li>${H(p)}</li>`).join("")}</ul>${v.link?`<div class="precio">${H(v.precio)}</div><a class="pagar" href="${H(v.link)}" target="_blank" rel="noopener">Купить</a><div class="nota">Оплатите с той же почтой, что и ваш кабинет. Доступ откроется здесь в течение 24 часов.</div>`:`<div class="nota">Скоро в продаже.</div>`}</div>`))}
   ir();
 }
