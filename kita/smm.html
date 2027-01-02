@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>העוזר ההוליסטי שלך לרשתות החברתיות</title>
+<meta name="theme-color" content="#130e29">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#2b1d5c;--verde:#2b1d5c;--verde2:#2b1d5c;--claro:#f1ebfb;--oro:#d8b46a;--fondo:#f8f2e7;--gris:#5d5470;--borde:#e3d9c6;--lila:#b9a2f2;--noche:#130e29;--tinta:#2a2140}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--azul);font-family:Montserrat,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--noche),var(--azul));color:#fff;padding:14px 16px calc(14px);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--lila),var(--oro));display:grid;place-items:center;font-size:19px;flex:none}
+header b{font-family:'Cormorant Garamond',serif;font-size:17px;display:block;line-height:1.1}
+header small{opacity:.75;font-size:12px}
+.barra{height:5px;background:#1f1645}.barra i{display:block;height:100%;background:var(--oro);width:0;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+.burbuja{background:#fff;border:1px solid var(--borde);border-radius:4px 18px 18px 18px;padding:14px 16px;margin:6px 0 14px;line-height:1.5;box-shadow:0 1px 2px #0001}
+.burbuja h2{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 6px;color:var(--verde2)}
+.burbuja p{margin:6px 0}
+.tip{background:var(--claro);border-left:4px solid var(--verde);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.tip b{color:var(--verde2)}
+label.q{display:block;font-weight:800;margin:16px 0 6px}
+label.q span{display:block;font-weight:400;color:var(--gris);font-size:14px}
+input[type=text],input[type=email],input[type=number],textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--borde);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--verde)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--azul);-webkit-tap-highlight-color:transparent}
+.chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.card-op{border:1.5px solid var(--borde);background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;display:block;width:100%;text-align:start;font:inherit;color:var(--azul)}
+.card-op.on{border-color:var(--verde);background:var(--claro);box-shadow:0 0 0 2px var(--verde) inset}
+.card-op b{display:block;font-size:16px}
+.card-op small{display:block;color:var(--gris);font-size:14px;margin-top:3px;line-height:1.4}
+.pie{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--borde);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:6;backdrop-filter:blur(6px)}
+.pie>div{max-width:640px;margin:0 auto;display:flex;gap:10px;width:100%}
+.btn{flex:1;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--azul),#4a3290);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.btn.sec{flex:0 0 auto;background:#fff;color:var(--azul);border:1.5px solid var(--borde)}
+.btn:disabled{opacity:.5}
+.btn.oro{background:linear-gradient(135deg,#d8b46a,#f3dfa8);color:var(--noche)}
+.err{color:#c0392b;font-weight:700;margin:8px 0}
+.oculto{display:none!important}
+/* resultado */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}.tabs{scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:999px;padding:9px 14px;background:#fff;border:1.5px solid var(--borde);font:inherit;font-weight:700;color:var(--azul)}
+.tabs button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.pieza{background:#fff;border:1px solid var(--borde);border-radius:16px;margin:12px 0;overflow:hidden}
+.pieza>summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.pieza>summary::-webkit-details-marker{display:none}
+.pieza .fmt{flex:none;font-size:12px;font-weight:800;border-radius:8px;padding:4px 8px;background:var(--claro);color:var(--verde2);text-transform:uppercase}
+.pieza .fmt.reel{background:#efe7fa;color:var(--lila)}.pieza .fmt.carrusel{background:#fff4d6;color:#8a6500}.pieza .fmt.historias{background:#e6f0ff;color:#2556a8}
+.pieza .tit{font-weight:800;line-height:1.3}.pieza .tit small{display:block;font-weight:600;color:var(--gris);font-size:13px}
+.pieza .cuerpo{padding:0 16px 16px;border-top:1px dashed var(--borde)}
+.bloque{margin-top:14px}
+.bloque h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}
+.copiable{position:relative;background:var(--fondo);border-radius:12px;padding:12px 12px 12px;white-space:pre-wrap;line-height:1.5;font-size:15px}
+.copiar{float:right;margin:-4px -4px 6px 8px;border:0;background:var(--azul);color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
+.plano{border-left:3px solid var(--lila);padding:6px 0 6px 10px;margin:8px 0}
+.plano small{color:var(--gris);display:block}
+.porque{background:#fff8e1;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:14px}
+.cargando{text-align:center;padding:40px 10px}
+.orbe{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:conic-gradient(var(--azul),var(--lila),var(--oro),var(--azul));animation:g 1.4s linear infinite;mask:radial-gradient(circle,transparent 52%,#000 54%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%)}
+@keyframes g{to{transform:rotate(1turn)}}
+.frase{min-height:48px;color:var(--gris)}
+.usos{font-size:13px;color:var(--gris);text-align:center;margin:10px 0}
+.mini{font-size:14px;color:var(--gris)}
+a{color:var(--verde2)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet"><style id="rtl-he">html{direction:rtl}body,button,input,select,textarea{font-family:Assistant,"Noto Sans Hebrew",Arial,sans-serif!important}
+h1,h2,h3,.titulo,.tit{font-family:Rubik,Assistant,sans-serif!important}input[type=email],input[type=url],input[type=tel],input[type=number],input[type=date],input[type=time]{direction:ltr;text-align:right}</style></head>
+<body>
+<header><div class="av">✨</div><div><b>העוזר ההוליסטי שלך לרשתות החברתיות</b><small id="sub">השיטה ההוליסטית המשולבת</small></div></header>
+<div class="barra"><i id="prog"></i></div>
+<main id="main"></main>
+<div class="pie" id="pie"><div><button class="btn sec" id="atras">חזרה</button><button class="btn" id="sig">להתחלה</button></div></div>
+
+<script>
+/* ====== CONFIG ====== */
+const API = "https://cm-holistica.soporteibooks.workers.dev"; // worker de Cloudflare
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY = "mhihe_cmh-v1";
+
+/* ====== ESTADO ====== */
+let S = JSON.parse(localStorage.getItem(KEY) || "{}");
+S.r = S.r || {}; S.paso = S.paso || 0;
+const RUP=()=>({...S.r,idioma:"ruso",pais:(S.r.pais||"")+" — את כל התוכן יש לכתוב אך ורק בעברית (עברית טבעית, לא תרגום)",trato:(S.r.trato||"בפנייה מכובדת")+" — לכתוב בעברית בלבד"});
+const RUL={"carrusel":"קרוסלה","historias":"סטורי","reel":"Reels","imagen":"פוסט עם תמונה","guardados":"שמירות","comentarios":"תגובות","compartidos":"שיתופים","seguidores":"עוקבות חדשות","seguidores nuevos":"עוקבות חדשות","consultas":"קביעת פגישות ייעוץ","consultas y ventas":"פגישות ומכירות","interacción":"מעורבות","interacción general":"מעורבות","interaccion":"מעורבות"};
+const RU=v=>RUL[String(v||"").toLowerCase().trim()]||v;
+const guardar = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ====== PREGUNTAS (la app conversa como una community manager) ====== */
+const PASOS = [
+ {id:"hola", t:"היי! אני העוזר שלך לרשתות החברתיות 💜",
+  p:`<p>אשאל אותך כמה שאלות, כמו שמנהלת סושיאל אמיתית שואלת בפגישה ראשונה. ככל שתספרי יותר, כך התוכן יישמע יותר <b>״כמוך״</b>.</p>
+     <p>בסוף אכין לך <b>תוכנית מלאה לחודש</b>: מה לפרסם בכל יום, משפטי פתיחה, תסריטי Reels שוט אחר שוט, קרוסלות שקופית אחר שקופית, טקסטים, סטוריז ואפילו איך לענות לתגובות.</p>
+     <div class="tip">זה ייקח בערך 10 דקות. כל מה שתכתבי נשמר בטלפון שלך: אם תצטרכי לעצור, אפשר להמשיך אחר כך.</div>`,
+  campos:[{k:"mail",tipo:"email",l:"האימייל שלך באזור האישי",d:"אותו אימייל שאיתו את נכנסת לאזור האישי שלך."}]},
+
+ {id:"vos", t:"קודם כול, עלייך", p:"<p>ספרי לי מי את, כאילו אנחנו יושבות על קפה.</p>",
+  campos:[
+   {k:"nombre",l:"איך קוראים לך, או באיזה שם את רוצה שיכירו אותך?",d:"למשל: נועה מטפלת באנרגיה, מיכל הוליסטית, יונתן רייקי, או השם האמיתי שלך."},
+   {k:"genero",tipo:"uno",l:"באיזה לשון לכתוב עלייך בתוכן?",ops:["בלשון נקבה (״אני מטפלת״, ״מוכנה לעזור״)","בלשון זכר (״אני מטפל״, ״מוכן לעזור״)","ניסוח ניטרלי"]},
+   {k:"pais",l:"מאיזו מדינה ועיר את?",d:"ככה אתאים את עצמי לאופן שבו מדברים אצלך."},
+   {k:"trato",tipo:"uno",l:"איך את פונה לעוקבות שלך?",ops:["בפנייה אישית וקלילה","בפנייה מכובדת","בפנייה רשמית, בדגש על כבוד"]},
+   {k:"historia",tipo:"largo",l:"איך הגעת לעולם ההוליסטי?",d:"הרגע ששינה הכול. לא צריך להיות מושלם, פשוט כתבי כמו שיוצא."},
+   {k:"distinto",tipo:"largo",l:"מה יש לך שאין למטפלות אחרות?",d:"הגישה שלך לעבודה, הסיפור שלך, מה שלקוחות אומרות לך הרבה."}]},
+
+ {id:"servicios", t:"מה את מציעה", p:"<p>עכשיו על מה שאת מוכרת. לשם בדיוק התוכן יוביל את הלקוחות: לפגישות איתך.</p>",
+  campos:[
+{k:"servicios",tipo:"varios",l:"אילו שירותים את מציעה?",d:"סמני את כל מה שמתאים.",ops:["מטוטלת עברית / ניקויים","מטוטלת קוורץ / שאלות","ביומטרים","צ׳אקרות","פרחי באך","אסטרולוגיה / מפת לידה","קלפי לנורמן / טארוט","רייקי / אנרגיה","רשומות האקאשה","ארומתרפיה","מדיטציה מודרכת"],otro:true},
+   {k:"estrella",l:"מה השירות המרכזי שלך, זה שאת הכי רוצה למכור?"},
+   {k:"modalidad",tipo:"uno",l:"את עובדת אונליין, פנים אל פנים או גם וגם?",ops:["אונליין","פנים אל פנים","גם וגם"]},
+   {k:"precio",l:"כמה בערך עולה מפגש אצלך?",d:"לא חובה. זה עוזר לי להבין למי אנחנו פונות."},
+   {k:"contacto",tipo:"uno",l:"לאן פונים אלייך כדי לקבוע?",ops:["WhatsApp","הודעה פרטית","קישור לקביעת פגישה","עדיין אין"]}]},
+
+ {id:"clienta", t:"הלקוחה האידיאלית שלך", p:"<p>תוכן ויראלי פונה אל אדם <b>אחד</b> בלבד. חשבי על הלקוחה הכי טובה שלך.</p>",
+  campos:[
+   {k:"quien",tipo:"largo",l:"מי זו?",d:"גיל, במה היא עוסקת, איך היא חיה. למשל: אישה בת 40–55, עובדת הרבה, דואגת לכולם חוץ מלעצמה."},
+   {k:"dolor",tipo:"largo",l:"עם מה היא מגיעה אלייך?",d:"במילים שלה: ״כאילו אני סוחבת משא כבד״, ״הכול נופל לי מהידיים״."},
+   {k:"deseo",tipo:"largo",l:"מה היא רוצה להרגיש אחרי המפגש איתך?"},
+   {k:"miedo",tipo:"largo",l:"ממה הלקוחה חוששת או מתביישת לפני שהיא קובעת?",d:"למשל: שזה יקר, שזה לא יעבוד, מה המשפחה תחשוב."},
+   {k:"caso",tipo:"largo",l:"ספרי מקרה אמיתי שנגע בך (בלי שמות)",d:"לא חובה, אבל לתוכן זה זהב טהור."}]},
+
+ {id:"personalidad", t:"הסגנון שלך ברשתות", p:"<p>זה בדיוק מה שהופך את התוכן <b>לשלך</b>, ולא לעוד אחד מני רבים.</p>",
+  campos:[
+   {k:"tono",tipo:"varios",l:"איך את רוצה להישמע?",d:"בחרי עד 3.",max:3,ops:["ברכות ובתמיכה","בכיף ובהומור","בעומק ובמיסטיקה","ישר ולעניין","בחום אימהי","באלגנטיות, ברמת פרימיום","בחוצפה / מנפצת מיתוסים","ברור, מסבירה הכול"]},
+   {k:"palabras",l:"מילים או ביטויים שאת אומרת כל הזמן",d:"למשל: ״נשמה שלי״, ״לשחרר״, ״אנרגיה״. לא חובה."},
+   {k:"nunca",l:"איך את בטוח לא רוצה להיראות?",d:"למשל: כמו אשת מכירות, כמו מכשפה מהסרטים, כמו גורו שיודעת הכול."},
+   {k:"temas",tipo:"largo",l:"נושאים שאת מתה לדבר עליהם",d:"גם לא על העבודה: הצמחים שלך, הכלבה, הירח, התה של הבוקר. זה עושה אותך קרובה וחיה יותר."}]},
+
+ {id:"objetivo", t:"מה את רוצה להשיג החודש?", p:"<p>לכל מטרה צריך תוכן אחר. אסביר למה כל אחת טובה. אפשר לבחור <b>עד 2</b>.</p>",
+  campos:[{k:"objetivo",tipo:"tarjetas",max:2,ops:[
+   ["מעורבות כללית","כדי שהאלגוריתם יציג אותך ליותר אנשים. זה הבסיס: בלי מעורבות לא רואים אותך."],
+   ["תגובות","הסיגנל הכי חזק לאינסטגרם. תגובות פותחות שיחות שמסתיימות בקביעת פגישה. מה שעובד: שאלות, דעות ו-״כתבי X בתגובות ואשלח לך״."],
+   ["שמירות","אומרות לאינסטגרם: ״זה שווה״, והוא ממשיך להציג את הפוסט עוד שבועות. מה שעובד: מדריכים, רשימות וטקסים שרוצים לחזור אליהם."],
+   ["שיתופים","הדרך הכי מהירה אל אנשים שעוד לא מכירים אותך. מה שעובד: תוכן שאנשים מזהים בו את עצמם: ״שלחי לחברה ש...״."],
+   ["עוקבות חדשות","להגדיל את הקהילה. מה שעובד: סדרות (חלק 1, 2, 3) ותוכן שאחריו רוצים להמשיך לצפות."],
+   ["פגישות ומכירות","להפוך עוקבות ללקוחות. מה שעובד: מקרים אמיתיים, מאחורי הקלעים, סטוריז וקריאות ברורות לפעולה."]]}]},
+
+ {id:"formato", t:"איך את אוהבת ליצור תוכן?", p:"<p>אין דרך נכונה אחת, יש את הדרך שתוכלי להתמיד בה לאורך זמן.</p>",
+  campos:[
+   {k:"cara",tipo:"tarjetas",max:1,ops:[
+    ["עם הפנים, מדברת למצלמה","האמון נבנה מהר יותר: אנשים קונים מאנשים. אידיאלי אם נוח לך מול המצלמה."],
+    ["בלי פנים (קריינות + b-roll)","הידיים שלך, המטוטלת, נרות, טבע, עם הקול שלך או טקסט. עובד מצוין, וגם קל יותר לצלם."],
+    ["גם וגם","הטוב משני העולמות: יש ימים מול המצלמה ויש ימים בלי פנים."]]},
+   {k:"formatos",tipo:"tarjetas",max:4,l:"אילו פורמטים הכי מתאימים לך?",ops:[
+    ["Reels","מגיעים להכי הרבה אנשים. מביאים קהל חדש."],
+    ["קרוסלות","המלכות של השמירות וזמן הצפייה. מלמדות ומחזקות את המומחיות שלך."],
+    ["פוסטים עם תמונה אחת","מכינים אותם מהר. מושלמים לציטוטים, לשאלות ולהודעות."],
+    ["סטורי","כאן מוכרים מפגשים: קרבה למי שכבר עוקבות אחרייך."]]},
+   {k:"frecuencia",tipo:"uno",l:"כמה פרסומים בשבוע באמת תצליחי להעלות?",d:"עדיף מעט ובקביעות מאשר הרבה ואז להפסיק.",ops:["2","3","4","5","7"]},
+   {k:"redes",tipo:"varios",l:"איפה תפרסמי?",ops:["Instagram","TikTok","Facebook"]},
+   {k:"tiempo",tipo:"uno",l:"כמה זמן בשבוע את יכולה להקדיש לזה?",ops:["פחות משעה","1–3 שעות","3–5 שעות","יותר מ-5 שעות"]}]},
+
+ {id:"recursos", t:"מה יש לך בהישג יד", p:"<p>כך אכתוב לך תסריטים שאפשר לצלם <b>כבר היום</b> עם מה שיש.</p>",
+  campos:[
+   {k:"tengo",tipo:"varios",l:"מה יש לך לצילום וידאו או סטילס?",ops:["הקליניקה שלי / פינת העבודה שלי","מטוטלות","קריסטלים","נרות וקטורת","קלפים","צמחים / טבע","תמונות שלי","צילומי מסך של הודעות מלקוחות","רק טלפון"]},
+   {k:"seguidores",tipo:"uno",l:"כמה עוקבים יש לך עכשיו?",ops:["רק מתחילה (פחות מ-500)","500–2 000","2 000–10 000","יותר מ-10,000"]},
+   {k:"funciono",tipo:"largo",l:"איזה פרסום שלך עבד הכי טוב, ואיזה לא?",d:"לא חובה. אם את לא יודעת, אפשר להשאיר ריק."},
+   {k:"fechas",tipo:"largo",l:"יש משהו מיוחד החודש?",d:"מבצע, סדנה, תאריך חשוב (ירח מלא, חילופי עונות), יום ההולדת שלך."}]}
+];
+
+/* ====== RENDER DEL CUESTIONARIO ====== */
+function campoHTML(c){
+ const v = S.r[c.k];
+ const lab = c.l ? `<label class="q">${c.l}${c.d?`<span>${c.d}</span>`:""}</label>` : "";
+ if(c.tipo==="largo") return lab+`<textarea data-k="${c.k}">${esc(v)}</textarea>`;
+ if(c.tipo==="uno"||c.tipo==="varios"){
+  const sel = [].concat(v||[]);
+  let h = lab+`<div class="chips" data-k="${c.k}" data-t="${c.tipo}" data-max="${c.max||99}">`+c.ops.map(o=>`<button type="button" class="chip ${sel.includes(o)?"on":""}">${o}</button>`).join("")+`</div>`;
+  if(c.otro) h+=`<input type="text" data-k="${c.k}_otro" placeholder="אחר (כתבי)" value="${esc(S.r[c.k+"_otro"])}" style="margin-top:8px">`;
+  return h;
+ }
+ if(c.tipo==="tarjetas"){
+  const sel=[].concat(v||[]);
+  return lab+`<div data-k="${c.k}" data-t="tarjetas" data-max="${c.max||1}">`+c.ops.map(([a,b])=>`<button type="button" class="card-op ${sel.includes(a)?"on":""}" data-v="${a}"><b>${a}</b><small>${b}</small></button>`).join("")+`</div>`;
+ }
+ return lab+`<input type="${c.tipo||"text"}" data-k="${c.k}" value="${esc(v)}">`;
+}
+function pintarPaso(){
+ const P = PASOS[S.paso];
+ $("#prog").style.width = (S.paso/PASOS.length*100)+"%";
+ $("#main").innerHTML = `<div class="burbuja"><h2>${P.t}</h2>${P.p}</div>`+P.campos.map(campoHTML).join("")+`<div class="err" id="err"></div>`;
+ $("#atras").classList.toggle("oculto", S.paso===0);
+ $("#sig").textContent = S.paso===0 ? "להתחלה" : S.paso===PASOS.length-1 ? "בני לי תוכנית ✨" : "הבא";
+ $("#sig").disabled=false; $("#sig").onclick = siguiente; $("#atras").onclick=()=>{leer();S.paso--;guardar();pintarPaso();scrollTo(0,0)};
+ document.querySelectorAll("[data-t]").forEach(g=>{
+  g.addEventListener("click",e=>{
+   const b=e.target.closest("button"); if(!b) return;
+   const t=g.dataset.t, max=+g.dataset.max;
+   if(t==="uno"){g.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");}
+   else{ if(!b.classList.contains("on") && g.querySelectorAll(".on").length>=max){ if(max===1){g.querySelectorAll(".on").forEach(x=>x.classList.remove("on"))} else return;} b.classList.toggle("on");}
+   leer(); guardar();
+  });
+ });
+ document.querySelectorAll("input[data-k],textarea[data-k]").forEach(i=>i.addEventListener("input",()=>{leer();guardar()}));
+}
+function leer(){
+ document.querySelectorAll("input[data-k],textarea[data-k]").forEach(i=>S.r[i.dataset.k]=i.value.trim());
+ document.querySelectorAll("[data-t]").forEach(g=>{
+  const on=[...g.querySelectorAll(".on")].map(b=>b.dataset.v||b.textContent);
+  S.r[g.dataset.k] = g.dataset.t==="uno" ? (on[0]||"") : on;
+ });
+}
+function siguiente(){
+ leer(); guardar();
+ const P=PASOS[S.paso];
+ if(P.id==="hola" && !/^[^@\s]+@[^@\s]+\.\w+$/.test(S.r.mail||"")) return $("#err").textContent="כדי להמשיך, כתבי את המייל שאיתו את נכנסת לאזור האישי שלך.";
+ if(P.id==="vos" && !S.r.nombre) return $("#err").textContent="כתבי לפחות איך קוראים לך.";
+ if(P.id==="servicios" && !(S.r.servicios||[]).length && !S.r.servicios_otro) return $("#err").textContent="סמני לפחות שירות אחד.";
+ if(P.id==="objetivo" && !(S.r.objetivo||[]).length) return $("#err").textContent="בחרי לפחות מטרה אחת.";
+ if(P.id==="formato" && (!(S.r.cara||[]).length || !(S.r.formatos||[]).length)) return $("#err").textContent="בחרי איך תרצי ליצור תוכן, ולפחות פורמט אחד.";
+if(S.paso<PASOS.length-1){S.paso++;guardar();pintarPaso();scrollTo(0,0);return}
+ generar(1);
+}
+
+/* ====== GENERACIÓN ====== */
+const FRASES=["קוראת את הסיפור שלך…","מחפשת מה מייחד אותך…","חושבת כמו הלקוחה האידיאלית שלך…","כותבת הוקים שעוצרים את האצבע…","כותבת תסריטים פריים אחר פריים…","מתכננת את הקרוסלות שלך…","מלטשת את הטקסטים כדי שיישמעו כמוך…"];
+async function generar(semana, pieza){
+ $("#pie").classList.add("oculto"); $("#prog").style.width="100%";
+ $("#main").innerHTML=`<div class="cargando"><div class="orbe"></div><h2 style="font-family:'Cormorant Garamond',serif">יוצרת את התוכן שלך</h2><p class="frase" id="fr">${FRASES[0]}</p><p class="mini">זה יכול לקחת עד דקה. לא לסגור את האפליקציה.</p></div>`;
+ let i=0; const iv=setInterval(()=>{const f=$("#fr"); if(f) f.textContent=FRASES[++i%FRASES.length]},3500);
+ try{
+  let data;
+  if(DEMO){ await new Promise(r=>setTimeout(r,1500)); data=demoData(semana); }
+  else{
+   const prev = S.plan ? {estrategia:S.plan.estrategia, titulos:Object.values(S.plan.semanas||{}).flatMap(s=>s.piezas.map(p=>p.titulo))} : null;
+   const res = await fetch(API+"/generar",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mail:S.r.mail,perfil:RUP(),semana,previo:prev,pieza})});
+   data = await res.json();
+   if(!res.ok) throw new Error(data.error||"היצירה לא הצליחה. נסי שוב קצת יותר מאוחר.");
+  }
+  S.usos = data.usos_restantes;
+  if(pieza){ const sem=S.plan.semanas[semana]; sem.piezas[pieza.i]=data.pieza; }
+  else{
+   S.plan = S.plan && semana>1 ? S.plan : {semanas:{}};
+   if(data.estrategia) S.plan.estrategia=data.estrategia;
+   S.plan.semanas[semana]=data.semana;
+  }
+  S.ver = pieza ? S.ver : (semana==1?"est":String(semana)); guardar(); pintarPlan();
+ }catch(e){
+  $("#main").innerHTML=`<div class="burbuja"><h2>אופס, משהו השתבש</h2><p>${esc(e.message)}</p></div>`;
+  $("#pie").classList.remove("oculto"); $("#atras").classList.add("oculto");
+  $("#sig").textContent= S.plan ? "חזרה לתוכנית שלי" : "לנסות שוב"; $("#sig").onclick=()=>S.plan?pintarPlan():generar(semana,pieza);
+ }finally{clearInterval(iv)}
+}
+
+/* ====== RENDER DEL PLAN ====== */
+const cp = (t)=>`<div class="copiable"><button class="copiar" data-c="${esc(t)}">העתקה</button>${esc(t)}</div>`;
+function piezaHTML(p,i,sem){
+ const f=(p.formato||"").toLowerCase();
+ let h=`<details class="pieza"><summary><span class="fmt ${f}">${esc(RU(p.formato))}</span><span class="tit">${esc(p.dia)} · ${esc(p.titulo)}<small>מטרה: ${esc(RU(p.objetivo))} · ${esc(p.horario||"")}</small></span></summary><div class="cuerpo">`;
+ if(p.ganchos?.length) h+=`<div class="bloque"><h4>הוקים (בחרי אחד)</h4>${p.ganchos.map(cp).join("<div style='height:6px'></div>")}</div>`;
+ if(p.guion?.length) h+=`<div class="bloque"><h4>תסריט לפי פריימים</h4>${p.guion.map((g,n)=>`<div class="plano"><small>פריים ${n+1} · ${esc(g.duracion||"")} — ${esc(g.plano)}</small>${g.voz?`<div>🎙️ ${esc(g.voz)}</div>`:""}${g.texto_pantalla?`<div>🔤 <b>${esc(g.texto_pantalla)}</b></div>`:""}</div>`).join("")}${p.audio?`<p class="mini">🎵 ${esc(p.audio)}</p>`:""}</div>`;
+ if(p.slides?.length) h+=`<div class="bloque"><h4>קרוסלה לפי שקופיות</h4>${p.slides.map((s,n)=>`<div class="plano"><small>שקופית ${n+1} — ${esc(s.visual)}</small><div><b>${esc(s.texto)}</b></div></div>`).join("")}</div>`;
+ if(p.imagen) h+=`<div class="bloque"><h4>תמונה</h4><div class="plano"><small>${esc(p.imagen.visual)}</small><div><b>${esc(p.imagen.texto)}</b></div></div></div>`;
+ if(p.secuencia?.length) h+=`<div class="bloque"><h4>רצף סטוריז</h4>${p.secuencia.map((s,n)=>`<div class="plano"><small>סטורי ${n+1}</small>${esc(s)}</div>`).join("")}</div>`;
+ if(p.caption) h+=`<div class="bloque"><h4>טקסט הפרסום</h4>${cp(p.caption+(p.hashtags?.length?"\n\n"+p.hashtags.join(" "):""))}</div>`;
+ if(p.como_grabar) h+=`<div class="bloque"><h4>איך לצלם את זה בקלות</h4><p style="margin:0">${esc(p.como_grabar)}</p></div>`;
+ if(p.por_que_funciona) h+=`<div class="porque">💡 <b>למה זה יעבוד:</b> ${esc(p.por_que_funciona)}</div>`;
+ h+=`<button class="btn sec" style="width:100%;margin-top:12px" data-otra="${sem}|${i}">🔄 גרסה אחרת לפרסום הזה</button></div></details>`;
+ return h;
+}
+function pintarPlan(){
+ const P=S.plan, E=P.estrategia||{}, sems=Object.keys(P.semanas).sort();
+ const ver=S.ver||"est";
+ $("#sub").textContent="התוכנית: "+(S.r.nombre||"החודש שלך");
+ let tabs=`<div class="tabs"><button data-v="est" class="${ver==="est"?"on":""}">אסטרטגיה</button>`+[1,2,3,4].map(n=>`<button data-v="${n}" class="${ver==n?"on":""}">שבוע ${n}${P.semanas[n]?"":" 🔒"}</button>`).join("")+`<button data-v="perfil">הפרטים שלי</button></div>`;
+ let c="";
+ if(ver==="est"){
+  c=`<div class="burbuja"><h2>האסטרטגיה החודשית שלך</h2><p>${esc(E.resumen)}</p></div>`;
+  if(E.pilares?.length) c+=`<div class="bloque"><h4>עמודי התוכן שלך</h4>${E.pilares.map(p=>`<div class="plano"><b>${esc(p.nombre)}</b><small>${esc(p.para_que)}</small></div>`).join("")}</div>`;
+  if(E.bio) c+=`<div class="bloque"><h4>ביו חדש לפרופיל</h4>${cp(E.bio)}</div>`;
+  if(E.destacadas?.length) c+=`<div class="bloque"><h4>היילייטס</h4><p>${E.destacadas.map(esc).join(" · ")}</p></div>`;
+  if(E.respuestas_comentarios?.length) c+=`<div class="bloque"><h4>איך לענות לתגובות כדי שאנשים יגיעו למפגש</h4>${E.respuestas_comentarios.map(cp).join("<div style='height:6px'></div>")}</div>`;
+  if(E.mensaje_privado) c+=`<div class="bloque"><h4>הודעה למי שכותבות לך בפרטי</h4>${cp(E.mensaje_privado)}</div>`;
+  if(E.metricas) c+=`<div class="tip"><b>על מה להסתכל בסוף כל שבוע:</b> ${esc(E.metricas)}</div>`;
+ } else if(ver==="perfil"){
+  c=`<div class="burbuja"><h2>הפרטים שלך</h2><p>אם תשני משהו, השבועות הבאים כבר ייבנו לפי המידע החדש.</p></div><button class="btn" style="width:100%" id="editar">לשנות את התשובות שלי</button>`;
+ } else if(P.semanas[ver]){
+  const s=P.semanas[ver];
+  c=`<div class="burbuja"><h2>${/^(שבוע|semana)/i.test(s.foco||"")?esc(s.foco):"שבוע "+ver+": "+esc(s.foco)}</h2><p class="mini">לחצי על פרסום כדי לפתוח אותו.</p></div>`+s.piezas.map((p,i)=>piezaHTML(p,i,ver)).join("");
+ } else {
+  c=`<div class="burbuja"><h2>שבוע ${ver}</h2><p>כשתסיימי את השבוע הקודם (או מתי שתרצי), אבנה אותו. אתחשב ברעיונות שכבר הוצעו כדי לא לחזור עליהם.</p></div><button class="btn oro" style="width:100%" id="gen" data-s="${ver}">לבנות את השבוע ${ver} ✨</button>`;
+ }
+ $("#main").innerHTML=tabs+c+(S.usos!=null?`<p class="usos">יצירות שנותרו החודש: ${S.usos}.</p>`:"");
+ $("#main").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{S.ver=b.dataset.v;guardar();pintarPlan();scrollTo(0,0)});
+ $("#main").querySelectorAll(".copiar").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent="הועתק!";setTimeout(()=>b.textContent="העתקה",1500)})});
+ $("#main").querySelectorAll("[data-otra]").forEach(b=>b.onclick=()=>{const[s,i]=b.dataset.otra.split("|");generar(s,{i:+i,actual:S.plan.semanas[s].piezas[i]})});
+ const g=$("#gen"); if(g) g.onclick=()=>generar(+g.dataset.s);
+ const ed=$("#editar"); if(ed) ed.onclick=()=>{S.paso=1;guardar();$("#pie").classList.remove("oculto");pintarPaso()};
+ $("#pie").classList.add("oculto");
+}
+
+/* ====== DEMO (para probar la pantalla sin gastar) ====== */
+function demoData(n){return {usos_restantes:29,estrategia:{resumen:"החודש נמצב אותך כמטפלת הוליסטית שמסבירה את הבלתי נראה בפשטות ובלי מריחות. Reels בלי פנים כדי להביא קהל חדש, קרוסלות בשביל שמירות, וסטוריז כדי להוביל לקביעת מפגש.",pilares:[{nombre:"מה שאף אחד לא מסביר לך",para_que:"שמירות ומומחיות"},{nombre:"סיפורים מהקליניקה",para_que:"אמון וקביעת מפגשים"}],bio:"מטפלת הוליסטית 🌙\nעוזרת לך לשחרר את מה שאת סוחבת בלי בכלל לשים לב\nמטוטלת עברית · ביומטרים\n👇 כתבי ״ניקוי״",destacadas:["התחילי כאן","מקרים","מפגשים"],respuestas_comentarios:["תודה ששיתפת! 💜 אכתוב לך בפרטי."],mensaje_privado:"היי! תודה על התגובה שלך 💜 ...",metricas:"שמירות ותגובות בכל פרסום."},
+ semana:{foco:"כדי שיכירו אותך",piezas:[{dia:"יום שני",formato:"Reel",titulo:"3 סימנים לכך שאת סוחבת אנרגיה של מישהו אחר",objetivo:"שמירות",horario:"20:00",ganchos:["אם זה קורה לך בערבים, זו לא עייפות","אף אחד לא אמר לך את זה, אבל זה לא שלך"],guion:[{plano:"ידיים מחזיקות מטוטלת מול נר",duracion:"0–2 שנ׳",voz:"אם זה קורה לך בערבים, זו לא עייפות.",texto_pantalla:"זו לא עייפות"}],audio:"מוזיקה רגועה, בווליום נמוך",caption:"מוכר לך? שמרי לערב הקשה הבא 🌙",hashtags:["#הוליסטי"],como_grabar:"הטלפון שעון על כוס, אור מהחלון.",por_que_funciona:"נותן שם למשהו שהצופה מכירה, ומעורר סקרנות."},
+{dia:"יום רביעי",formato:"קרוסלה",titulo:"ניקוי ב-5 צעדים",objetivo:"שמירות",horario:"19:00",slides:[{texto:"עשי את זה לפני השינה",visual:"תמונה של נר ומטוטלת"}],caption:"שמרי לעצמך 💾",hashtags:[],por_que_funciona:"להוראות כאלה כיף לחזור."}]}}}
+
+/* ====== ARRANQUE ====== */
+if(DEMO && location.hash==="#plan"){const d=demoData(1);S={r:{nombre:"Lu"},paso:0,usos:29,plan:{estrategia:d.estrategia,semanas:{1:d.semana}},ver:"1"};pintarPlan()}
+else if(S.plan){pintarPlan()} else pintarPaso();
+</script>
+</body>
+</html>

@@ -190,14 +190,15 @@ h1,h2,h3,.titulo,.tit{font-family:Rubik,Assistant,sans-serif!important}input[typ
 <div class="wrap">
  <div class="card" id="login">
   <h2>כניסה עם המייל</h2>
-  <p>הזיני את המייל שבו השתמשת ברכישה.</p>
+  <p>הזינו את המייל שמסרתם בזמן הרכישה.</p>
   <input id="mail" type="email" placeholder="pochta@mail.com" autocomplete="email" aria-label="מייל">
   <button class="btn" onclick="entrar()">כניסה</button>
   <div class="err" id="err" role="alert"></div>
  </div>
+ <a id="cinta" href="#inicio"></a>
  <div id="aula"></div>
 </div>
-<nav id="nav" aria-label="תפריט האזור האישי"><a href="#inicio" data-v="inicio"><i data-sv="inicio"></i>תפריט</a><a href="#formacion" data-v="formacion"><i data-sv="formacion"></i>הכשרה</a><a href="#apps" data-v="apps"><i data-sv="apps"></i>אפליקציות</a><a href="#pendulo" data-v="pendulo"><i data-sv="pendulo"></i>מטוטלת</a><a href="#preguntas" data-v="preguntas" class="nt"><i data-sv="preguntas"></i>שאלות</a></nav>
+<nav id="nav" aria-label="תפריט האזור האישי"><a href="#inicio" data-v="inicio"><i data-sv="inicio"></i>תפריט</a><a href="#formacion" data-v="formacion"><i data-sv="formacion"></i>לימודים</a><a href="#apps" data-v="apps"><i data-sv="apps"></i>אפליקציות</a><a href="#pendulo" data-v="pendulo"><i data-sv="pendulo"></i>מטוטלת</a><a href="#preguntas" data-v="preguntas" class="nt"><i data-sv="preguntas"></i>שאלות</a></nav>
 <div id="app"><div class="bar"><b id="appTit"></b><button onclick="cerrarApp()" style="background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px">חזרה לאזור האישי</button></div><iframe id="appFrame" title="אפליקציה"></iframe></div>
 <script>
 const DEMO=null,BUZON="",SOPORTE="";
@@ -245,11 +246,11 @@ async function aes(k,iv,buf){const key=await crypto.subtle.importKey("raw",hex(k
 async function bajar(r){const x=await fetch(r+"?t="+Date.now(),{cache:"no-store"});if(!x.ok)throw new Error(r);return x.arrayBuffer()}
 async function entrar(guardado,n=0){
   const m=(guardado||document.getElementById("mail").value).trim().toLowerCase(),e=document.getElementById("err");e.textContent="";
-  if(!/^\S+@\S+\.\S+$/.test(m)){e.textContent="הזיני את המייל שלך.";return}
+  if(!/^\S+@\S+\.\S+$/.test(m)){e.textContent="הזינו את המייל שלכם.";return}
   try{
     DATOS=JSON.parse(new TextDecoder().decode(await bajar("datos.json")));
     const env=DATOS.a[toHex(await crypto.subtle.digest("SHA-256",enc.encode(DATOS.sal+m)))];
-    if(!env){e.textContent="לא מצאנו את המייל הזה ברכישות. בדקי שזה אותו מייל, או השיבי למייל אישור הרכישה.";LS.del("kita_mail");return}
+    if(!env){e.textContent="המייל הזה לא נמצא ברכישות. בדקו שזה אותו מייל, או השיבו להודעה שקיבלתם על הרכישה.";LS.del("kita_mail");return}
     const base=await crypto.subtle.importKey("raw",enc.encode(m),"PBKDF2",false,["deriveBits"]),l=[];
     for(const id of Object.keys(env).sort((a,b)=>(b==="base")-(a==="base"))){
       const d=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(DATOS.sal+id),iterations:DATOS.iter},base,256));
@@ -257,11 +258,33 @@ async function entrar(guardado,n=0){
       const v=JSON.parse(new TextDecoder().decode(await aes(k,env[id].iv,await bajar("n-"+id+".bin"))));v.id=id;l.push(v)}
     LS.set("kita_mail",m);MAIL=m;FICHA=l[0].buzon?{clave:l[0].buzon,token:toHex(await crypto.subtle.digest("SHA-256",enc.encode(l[0].buzon+m)))}:null;
     mostrar(l);if(window.bvMostrar)bvMostrar();
-  }catch(x){console.error(x);if(n<2){e.textContent="פותחים את האזור האישי שלך…";await new Promise(r=>setTimeout(r,1500));return entrar(m,n+1)}e.textContent="לא הצלחנו לפתוח את האזור האישי. בדקי את החיבור לאינטרנט ונסי שוב."}
+  }catch(x){console.error(x);if(n<2){e.textContent="פותחים את האזור האישי שלכם…";await new Promise(r=>setTimeout(r,1500));return entrar(m,n+1)}e.textContent="לא הצלחנו לפתוח את האזור האישי. בדקו את החיבור לאינטרנט ונסו שוב."}
 }
-const VISTAS=[["empeza","מתחילים כאן","מאיפה להתחיל ובאיזה סדר"],["formacion","הכשרה","8 מודולים, בונוסים ותעודת סיום"],["clases","שיעורי וידאו","השיעורים של מארי עם כתוביות בעברית"],["apps","אפליקציות","למפגשים ולחישובים"],["pendulo","מטוטלת עברית","תוויות, לוחות מדידה ותרשימים להדפסה"],["gratis","תרגולים ומתנות","הגנה ו-20 רעיונות לפרנסה"]];
-const CATS=[["formacion","כדי להמשיך ללמוד"],["consultantes","כדי למצוא לקוחות"],["pendulo","למטוטלת העברית"]];
-function nueva(id,tit,volver="inicio",vt="תפריט"){const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">‹ ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;document.getElementById("aula").appendChild(s);return s}
+const VISTAS=[["empeza","מתחילים כאן","מאיפה להתחיל ובאיזה סדר"],["formacion","לימודים","8 מודולים, בונוסים ותעודת סיום"],["clases","שיעורי וידאו","השיעורים של מארי עם כתוביות בעברית"],["apps","אפליקציות","למפגשים ולחישובים"],["pendulo","מטוטלת עברית","תוויות, ביומטרים ולוחות להדפסה"],["gratis","תרגולים ומתנות","הגנה ו-20 רעיונות להכנסה"]];
+const CATS=[["formacion","להמשך הלמידה"],["consultantes","למציאת לקוחות"],["pendulo","למטוטלת העברית"]];
+function nueva(id,tit,volver="inicio",vt="תפריט"){const s=document.createElement("section");s.className="vista";s.id="v-"+id;if(tit)s.innerHTML=`<a class="volver" href="#${volver}">› ${vt}</a><h2 class="vt" tabindex="-1">${tit}</h2>`;document.getElementById("aula").appendChild(s);return s}
+// 1/1/2027 (Mari): packs de 5 (-10 %) y 10 (-20 %) protocolos a elección. Lo comparten el aula en castellano y la rusa.
+// Se muestran SOLO cuando los dos links de tarjeta (card) están cargados. La elección va a la planilla y altas.py la lee al cobrar.
+const PACK={ids:["dones","belleza","manifestacion","adicciones","intestino","abundancia","menopausia","acne","tikun","adelgazar","artritis","edema","drenaje","canas","colores","anatomia"],
+ op:{5:{usd:45,ars:"AR$ 62.990",mp:"https://mpago.li/2fpaFMm",card:"https://whop.com/marifitness2-gmail-com/pack-de-5-protocolos-pendulo-hebreo/"},10:{usd:80,ars:"AR$ 111.990",mp:"https://mpago.li/2ACg82f",card:"https://whop.com/marifitness2-gmail-com/pack-de-10-protocolos-pendulo-hebreo/"}}};
+const packActivo=()=>!!(PACK.op[5].card&&PACK.op[10].card);
+function packArmar(sec,ops,tx,enviar){
+  const d=document.createElement("div");d.className="ficha";let n=5;const sel=new Set();
+  d.innerHTML=`<div class="gancho">${tx.gancho}</div><div class="pk-t">${[5,10].filter(x=>ops.length>=x).map(x=>`<button type="button" data-n="${x}">${tx.opcion(x,PACK.op[x])}</button>`).join("")}</div><div class="pk-l">${ops.map(([id,t])=>`<label><input type="checkbox" value="${id}"><span>${t}</span></label>`).join("")}</div><div class="precio" aria-live="polite"></div><div class="pk-p"></div><div class="nota">${tx.nota}</div>`;
+  const $=q=>d.querySelector(q);
+  const pintar=()=>{const o=PACK.op[n],ok=sel.size===n;
+    d.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
+    d.querySelectorAll(".pk-l input").forEach(i=>{i.disabled=!i.checked&&sel.size>=n});
+    $(".precio").textContent=ok?tx.total(o):tx.faltan(n-sel.size,sel.size,n);
+    const a=(l,cl,t)=>`<a class="pagar ${cl}" ${ok?`href="${l}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>${t}</a>`;
+    $(".pk-p").innerHTML=a(o.card,"",tx.tarjeta(o))+(tx.mp?a(o.mp,"mp",tx.mp(o)):"")};
+  d.addEventListener("change",e=>{const i=e.target;i.checked?sel.add(i.value):sel.delete(i.value);pintar()});
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-n]");
+    if(b){n=+b.dataset.n;[...sel].slice(n).forEach(v=>{sel.delete(v);$(`input[value="${v}"]`).checked=false});pintar();return}
+    if(e.target.closest("a.pagar[href]"))enviar(n,[...sel])});
+  pintar();sec.appendChild(d)}
+(()=>{const s=document.createElement("style");s.textContent=".pk-t{display:flex;gap:8px;margin:10px 0}.pk-t button{flex:1;font:inherit;font-weight:700;padding:12px 6px;border-radius:12px;border:2px solid #2b1d5c;background:#fff;color:#2b1d5c}.pk-t button[aria-pressed=true]{background:#2b1d5c;color:#fff}.pk-l label{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid #eee;font-weight:600;line-height:1.3}.pk-l input{width:22px;height:22px;flex:none}.pk-l input:disabled+span{opacity:.4}.ficha .pagar[aria-disabled=true]{opacity:.4}";document.head.appendChild(s)})();
+
 function mostrar(niveles){
   NIV=niveles;TENGO=new Set(niveles.map(n=>n.id));
   document.getElementById("login").style.display="none";document.getElementById("salir").style.display=DEMO?"none":"";document.body.classList.add("dentro");
@@ -269,21 +292,30 @@ function mostrar(niveles){
   const base=niveles.find(n=>n.id==="base"),mias=niveles.filter(n=>n.id!=="base"),bloq=Object.entries((DATOS&&DATOS.vitrina)||{}).filter(([n])=>!TENGO.has(n));
   const tile=(id,t,s,cl="")=>`<a class="tile ${cl}" href="#${id}"><span class="ic">${sv(id)}</span><b>${t}</b><small>${s}</small></a>`;
   const ini=nueva("inicio"),hay=VISTAS.filter(v=>base&&base.items.some(i=>i.sec===v[0]));
-  ini.innerHTML=`<div class="imperio"><small>ברוכים הבאים</small><b>לאימפריה המיסטית</b><i>✦ ✦ ✦</i></div><div class="hola"><b>זה האזור האישי שלך 💜</b><br>לחצי על מה שתרצי לפתוח.</div><div class="menu">`+(mias.length?tile("compras","הרכישות שלך","כל מה שהוספת","ancho"):"")+hay.map((v,i)=>tile(v[0],v[1],v[2],i===hay.length-1&&hay.length%2?"ancho":"")).join("")+(base?tile("preguntas","לשאול שאלה","כתבי בעברית. מארי עונה אישית","preg"):"")+(bloq.length?tile("tienda","חנות","פרוטוקולים ואפליקציות להכשרה שלך","tienda"):"")+`</div><div class="pie">שמרי את הדף הזה בטלפון כדי לחזור אליו מתי שתרצי.</div>`;
+  ini.innerHTML=`<div class="imperio"><small>ברוכים הבאים אל</small><b>האימפריה המיסטית</b><i>✦ ✦ ✦</i></div>${cartel(niveles,TENGO)}<div class="hola"><b>זה האזור האישי שלכם 💜</b><br>לחצו על מה שתרצו לפתוח.</div><div class="menu">`+(mias.length?tile("compras","הרכישות שלכם","כל מה שהוספתם","ancho"):"")+hay.map((v,i)=>tile(v[0],v[1],v[2],i===hay.length-1&&hay.length%2?"ancho":"")).join("")+(base&&BUZON?tile("preguntas","לשאול שאלה","כתבו בעברית. מארי עונה אישית","preg"):"")+(bloq.length?tile("tienda","חנות","פרוטוקולים ואפליקציות שמשלימים את הלימודים","tienda"):"")+`</div><div class="pie">שמרו את הדף בטלפון כדי לחזור אליו מתי שתרצו.</div>`;
   hay.forEach(v=>pintar(nueva(v[0],sv(v[0])+v[1]),base.items.filter(i=>i.sec===v[0])));
-  if(mias.length){const s=nueva("compras",sv("compras")+"הרכישות שלך");mias.forEach(n=>{s.insertAdjacentHTML("beforeend",`<div class="sec">${H(n.titulo)}</div>`);pintar(s,n.items)})}
-  if(base)buzon();
+  if(mias.length){const s=nueva("compras",sv("compras")+"הרכישות שלכם");mias.forEach(n=>{s.insertAdjacentHTML("beforeend",`<div class="sec">${H(n.titulo)}</div>`);pintar(s,n.items)})}
+  if(base&&BUZON)buzon();
   if(bloq.length){const t=nueva("tienda",sv("tienda")+"חנות");CATS.forEach(([c,tit])=>{const x=bloq.filter(([,v])=>v.cat===c);if(x.length)t.insertAdjacentHTML("beforeend",`<div class="sec">${sv(c)}${tit}</div>`+x.map(([n,v])=>`<a class="prod" href="#${n}"><span class="ic">${sv(c)}</span><span class="t">${H(v.titulo)}<div class="s">${H(v.corto)}</div></span><span class="pp">${v.precio?H(v.precio)+"<br>":""}<span>${v.precio?"לצפייה":"בקרוב"}</span></span></a>`).join(""))});
-    bloq.forEach(([n,v])=>nueva(n,H(v.titulo),"tienda","חנות").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">${H(v.gancho)}</div><ul>${v.puntos.map(p=>`<li>${H(p)}</li>`).join("")}</ul>${v.link?`<div class="precio">${H(v.precio)}</div><a class="pagar" href="${H(v.link)}" target="_blank" rel="noopener">לרכישה</a><div class="nota">שלמי עם אותו מייל של האזור האישי שלך. הגישה תיפתח כאן תוך 24 שעות.</div>`:`<div class="nota">בקרוב למכירה.</div>`}</div>`))}
+    const po=bloq.filter(([n])=>PACK.ids.includes(n)).map(([n,v])=>[n,H(v.titulo)]);
+    if(packActivo()&&po.length>=5){
+      packArmar(nueva("pack","🎁 הרכיבו חבילה משלכם","tienda","חנות"),po,{gancho:"בוחרים אילו פרוטוקולים שרוצים ומשלמים פחות",
+        opcion:(n,o)=>`${n} פרוטוקולים<br><small>${o.usd} $ · הנחה ${n===5?10:20} %</small>`,total:o=>`החבילה שלכם: ${o.usd} $`,
+        faltan:(f,t,n)=>`נבחרו ${t} מתוך ${n}`,tarjeta:o=>`לרכישה ב-${o.usd} $`,
+        nota:"שלמו עם אותו מייל של האזור האישי. הפרוטוקולים שבחרתם ייפתחו כאן תוך 24 שעות."},
+        (n,ids)=>{try{fetch("https://script.google.com/macros/s/AKfycbxTUhFcG8-E1N6R5CV5rZnP1bVrb6BoUUhqZgcH_2t9axYM0H7soJaRiqfqFTcLU6Wfug/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({mail:MAIL,accion:"armó pack",sec:"pack"+n,titulo:ids.join(","),tipo:"pack"})})}catch(e){}});
+      t.querySelector("h2").insertAdjacentHTML("afterend",`<a class="prod" href="#pack"><span class="ic">🎁</span><span class="t">הרכיבו חבילה משלכם<div class="s">5 פרוטוקולים ב-10% הנחה או 10 ב-20% הנחה</div></span><span class="pp"><span>בחירה</span></span></a>`)}
+    bloq.forEach(([n,v])=>nueva(n,H(v.titulo),"tienda","חנות").insertAdjacentHTML("beforeend",`<div class="ficha"><div class="gancho">${H(v.gancho)}</div><ul>${v.puntos.map(p=>`<li>${H(p)}</li>`).join("")}</ul>${v.link?`<div class="precio">${H(v.precio)}</div><a class="pagar" href="${H(v.link)}" target="_blank" rel="noopener">לרכישה</a><div class="nota">שלמו עם אותו מייל של האזור האישי. הגישה תיפתח כאן תוך 24 שעות.</div>`:`<div class="nota">בקרוב במכירה.</div>`}</div>`))}
   ir();
 }
-const SUB={pdf:"לחצי כדי לפתוח או להוריד",app:"לחצי כדי לפתוח",audio:"לחצי כדי להאזין",link:"לחצי כדי לפתוח את האפליקציה"};
-function pintar(A,lista){lista.forEach(it=>{const d=document.createElement("button");d.className="it";d.style.cssText="width:100%;border:0;font:inherit;text-align:start";d.innerHTML=`<span class="ic">${sv(it.tipo)}</span><span class="t">${H(it.titulo)}<div class="s">${SUB[it.tipo]}</div></span>`;const z=document.createElement("div");z.className="media";d.onclick=()=>abrir(it,d,z);A.append(d,z)})}
+const SUB={pdf:"לחצו לפתיחה או להורדה",app:"לחצו לפתיחה",audio:"לחצו להאזנה",link:"לחצו לפתיחת האפליקציה"};
+function pintar(A,lista){lista.forEach(it=>{const d=document.createElement("button");d.className="it";d.style.cssText="width:100%;border:0;font:inherit;text-align:left";d.innerHTML=`<span class="ic">${sv(it.tipo)}</span><span class="t">${H(it.titulo)}<div class="s">${SUB[it.tipo]}</div></span>`;const z=document.createElement("div");z.className="media";d.onclick=()=>abrir(it,d,z);A.append(d,z)})}
 async function abrir(it,d,zona){
   const s=d.querySelector(".s"),antes=SUB[it.tipo];s.textContent="פותחים…";
   try{
     if(it.tipo==="link"){s.textContent=antes;window.open(it.url,"_blank");return}
     if(it.tipo==="audio"){let u=DEMO?it.demo:URL.createObjectURL(new Blob([await aes(it.k,it.iv,await bajar(it.f))],{type:"audio/mpeg"}));s.textContent=antes;zona.innerHTML=`<audio controls autoplay src="${u}" style="width:100%;margin:6px 0 12px"></audio>`;return}
+    if(it.ext===".zip"){const u=URL.createObjectURL(new Blob([await aes(it.k,it.iv,await bajar(it.f))],{type:"application/zip"}));s.textContent=antes;zona.innerHTML=`<a class="pagar" href="${u}" download="moi-sait.zip" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">להורדת הערכה (ZIP)</a>`;return}
     const ap=it.tipo==="app",F=document.getElementById("appFrame");
     if(ap){document.getElementById("appTit").textContent=it.titulo.split(":")[0]}
     let url;
@@ -292,32 +324,60 @@ async function abrir(it,d,zona){
     s.textContent=antes;
     if(ap){document.getElementById("app").style.display="flex";return}
     const nom=it.titulo.split(" · ")[0].replace(/[\\/:*?"<>|]/g,"")+".pdf",dentro=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\//i.test(navigator.userAgent);
-    zona.innerHTML=`<a class="pagar" href="${url}" download="${H(nom)}" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">הורדת PDF</a><a href="${url}" target="_blank" style="display:block;text-align:center;font-weight:700;color:var(--verde);padding:8px 0 12px">פתיחה לקריאה ולהדפסה</a>`+(dentro?`<div class="err">פתחת את האזור האישי בתוך אפליקציה אחרת, והיא לא מאפשרת להוריד קבצים. לחצי על שלוש הנקודות למעלה ← <b>פתיחה בדפדפן</b>, היכנסי עם המייל והורידי משם.</div>`:`<div class="nota">באייפון הקובץ ייפתח: לחצי על ״שיתוף״ ← <b>״שמירה בקבצים״</b> או ״הדפסה״.</div>`);
-  }catch(x){console.error(x);s.textContent="לא הצלחנו לפתוח. נסי שוב."}
+    zona.innerHTML=`<a class="pagar" href="${url}" download="${H(nom)}" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">להורדת PDF</a><a href="${url}" target="_blank" style="display:block;text-align:center;font-weight:700;color:var(--verde);padding:8px 0 12px">פתיחה לקריאה ולהדפסה</a>`+(dentro?`<div class="err">פתחתם את האזור האישי בתוך אפליקציה אחרת, והיא לא מאפשרת להוריד קבצים. לחצו על שלוש הנקודות למעלה → <b>פתיחה בדפדפן</b>, היכנסו עם המייל והורידו משם.</div>`:`<div class="nota">באייפון הקובץ ייפתח: לחצו על ״שיתוף״ → <b>״שמירה בקבצים״</b> או ״הדפסה״.</div>`);
+  }catch(x){console.error(x);s.textContent="הפתיחה לא הצליחה. נסו שוב."}
 }
 // ——— לשאול שאלה: כותבים בעברית, מארי קוראת בספרדית והתשובה חוזרת בעברית ———
 async function pedir(o){if(DEMO){await new Promise(r=>setTimeout(r,200));return DEMOB(o)}
   const r=await fetch(BUZON,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...o,...FICHA,mail:MAIL})});const j=await r.json();if(!j.ok)throw new Error(j.error||"?");return j}
-const DEM=[{fecha:"2026-12-10T12:00:00",tema:"מטוטלת עברית",texto:"המטוטלת התחילה להסתובב לכיוון השני באמצע הניקוי. עשיתי משהו לא נכון?",resp:"לא, הכול בסדר. אם הכיוון משתנה, עצרי, שאלי אם הניקוי הסתיים, והמשיכי מהשלב שבו היית."}];
+const DEM=[{fecha:"2026-12-10T12:00:00",tema:"מטוטלת עברית",texto:"המטוטלת התחילה להסתובב לכיוון השני באמצע הניקוי. עשיתי משהו לא נכון?",resp:"לא, הכול בסדר. אם הכיוון משתנה, עצרו, שאלו אם הניקוי הסתיים, והמשיכו מהשלב שבו הייתם."}];
 function DEMOB(o){if(o.accion==="preguntar")DEM.unshift({fecha:new Date().toISOString(),tema:o.tema,texto:o.texto,resp:""});return{ok:true,mias:DEM,otras:[]}}
-const TEMAS=["שאלה כללית","תקשור","טארוט","לנורמנד","רשומות האקאשה","מטוטלת עברית","רפואה סינית","הקליניקה והלקוחות שלי","אפליקציות וגישה"];
+const TEMAS=["שאלה כללית","תקשור","טארוט","לנורמן","רשומות האקאשה","מטוטלת עברית","רפואה סינית","הקליניקה והלקוחות שלי","אפליקציות וגישה"];
 function buzon(){
   const s=nueva("preguntas",sv("preguntas")+"לשאול שאלה"),activo=DEMO||(BUZON&&FICHA);
-  s.insertAdjacentHTML("beforeend",`<div class="hola">כתבי בעברית, במילים שלך. מארי קוראת את השאלה בספרדית, עונה אישית, והתרגום של התשובה שלה מופיע כאן. לכן התשובה לא מגיעה מיד. כשהיא תהיה מוכנה, יגיע אלייך מייל.</div>`+(activo?`<form class="card" id="fp"><label for="ptema" style="margin-top:0">על מה השאלה</label><select id="ptema">${TEMAS.map(t=>`<option>${t}</option>`).join("")}</select><label for="ptxt">השאלה שלך</label><textarea id="ptxt" maxlength="1500" required></textarea><button class="btn" type="submit">שליחת השאלה</button><div id="pmsg" role="status"></div><p class="nota" style="font-size:13px;color:var(--gris);line-height:1.45">אל תכתבי שמות, כתובות או טלפונים של מטופלות. בכל בעיה רפואית יש לפנות לרופא.</p></form>`:`<div class="card">בינתיים אפשר לשאול במייל: פשוט משיבים למייל הברכה שקיבלת אחרי הרכישה, ואני עונה בעברית.</div>`)+`<div id="plista"></div>`);
+  s.insertAdjacentHTML("beforeend",`<div class="hola">כתבו בעברית, במילים שלכם. מארי קוראת את השאלה בספרדית ועונה אישית, וכאן מופיע התרגום של התשובה שלה. לכן זה לוקח קצת זמן. כשהתשובה תהיה מוכנה, יישלח אליכם מייל.</div>`+(activo?`<form class="card" id="fp"><label for="ptema" style="margin-top:0">נושא השאלה</label><select id="ptema">${TEMAS.map(t=>`<option>${t}</option>`).join("")}</select><label for="ptxt">השאלה שלכם</label><textarea id="ptxt" maxlength="1500" required></textarea><button class="btn" type="submit">לשליחת שאלה</button><div id="pmsg" role="status"></div><p class="nota" style="font-size:13px;color:var(--gris);line-height:1.45">בלי שמות, כתובות או טלפונים של מטופלים. בכל בעיה רפואית יש לפנות לרופא.</p></form>`:`<div class="card">המדור ייפתח בקרוב.</div>`)+`<div id="plista"></div>`);
   if(!activo)return;
-  s.querySelector("#fp").onsubmit=async e=>{e.preventDefault();const t=s.querySelector("#ptxt"),b=s.querySelector(".btn"),m=s.querySelector("#pmsg"),v=t.value.trim();m.className="err";if(v.length<5){m.textContent="כתבי את השאלה בקצת יותר פירוט.";return}
-    b.disabled=true;b.textContent="שולחים…";m.textContent="";
+  s.querySelector("#fp").onsubmit=async e=>{e.preventDefault();const t=s.querySelector("#ptxt"),b=s.querySelector(".btn"),m=s.querySelector("#pmsg"),v=t.value.trim();m.className="err";if(v.length<5){m.textContent="אפשר לפרט קצת יותר את השאלה?";return}
+    b.disabled=true;b.textContent="בשליחה…";m.textContent="";
     try{lista(await pedir({accion:"preguntar",tema:s.querySelector("#ptema").value,texto:v}));t.value="";m.className="ok";m.textContent="השאלה נשלחה. התשובה תופיע כאן."}
-    catch(x){console.error(x);m.textContent=x.message==="limite"?"להיום זה מספיק שאלות. אפשר לכתוב שוב מחר.":"לא נשלח. הטקסט שלך נשמר כאן: נסי שוב."}
-    b.disabled=false;b.textContent="שליחת השאלה"};
-  pedir({accion:"lista"}).then(lista).catch(x=>{console.error(x);document.getElementById("plista").innerHTML='<div class="err">לא הצלחנו לטעון את השאלות שלך. רענני את הדף בעוד כמה דקות.</div>'});
+    catch(x){console.error(x);m.textContent=x.message==="limite"?"הגעתם למכסת השאלות להיום. אפשר לכתוב שוב מחר.":"השליחה נכשלה. הטקסט שלכם נשמר, אפשר לנסות שוב."}
+    b.disabled=false;b.textContent="לשליחת שאלה"};
+  pedir({accion:"lista"}).then(lista).catch(x=>{console.error(x);document.getElementById("plista").innerHTML='<div class="err">לא הצלחנו לטעון את השאלות שלכם. כדאי לרענן את הדף בעוד זמן קצר.</div>'});
 }
 function lista(j){const f=d=>{const x=new Date(d);return isNaN(x)?"":x.toLocaleDateString("he-IL",{day:"numeric",month:"long"})};
-  const c=(p,o)=>`<div class="pr"><div class="f">${H(p.tema)}${o?"":" · "+f(p.fecha)}</div><div class="q">${H(p.texto)}</div>${p.resp?`<div class="a"><b>מארי עונה</b>${H(p.resp)}</div>`:`<div class="e">מארי עוד לא ענתה.</div>`}</div>`;
-  document.getElementById("plista").innerHTML=(j.mias.length?`<div class="sec">השאלות שלך</div>`+j.mias.map(p=>c(p)).join(""):"")+(j.otras.length?`<div class="sec">שאלו גם אחרים</div>`+j.otras.map(p=>c(p,1)).join(""):"")}
+  const c=(p,o)=>`<div class="pr"><div class="f">${H(p.tema)}${o?"":" · "+f(p.fecha)}</div><div class="q">${H(p.texto)}</div>${p.resp?`<div class="a"><b>מארי עונה</b>${H(p.resp)}</div>`:`<div class="e">מארי עדיין לא ענתה.</div>`}</div>`;
+  document.getElementById("plista").innerHTML=(j.mias.length?`<div class="sec">השאלות שלכם</div>`+j.mias.map(p=>c(p)).join(""):"")+(j.otras.length?`<div class="sec">שאלות של אחרים</div>`+j.otras.map(p=>c(p,1)).join(""):"")}
+
+// 20/12 (pedido de Mari): novedades, igual que el aula en castellano. Se carga en contenido.py -> CARTEL (viaja dentro del nivel base).
+let CARTEL=null;
+const vistos=()=>{try{return JSON.parse(localStorage.getItem("kita_nov")||"{}")}catch(e){return {}}};
+const yaVio=x=>(vistos()[CARTEL.clave]||[]).includes(x);
+function marcar(x){if(yaVio(x))return;try{localStorage.setItem("kita_nov",JSON.stringify({[CARTEL.clave]:[...(vistos()[CARTEL.clave]||[]),x]}))}catch(e){}}
+const hashDe=x=>x.tipo==="clase"?"clases":x.id;
+const tituloCartel=()=>new Date().toLocaleDateString("sv-SE")<=CARTEL.hasta?"חדש השבוע":"החדשים באזור האישי שלכם";
+function cartel(niveles,tengo){
+  const base=niveles.find(n=>n.id==="base");CARTEL=base&&base.cartel&&(base.cartel.items||[]).length?base.cartel:null;
+  if(!CARTEL)return "";
+  const V=(DATOS&&DATOS.vitrina)||{},et=x=>`<span class="nu">${yaVio(hashDe(x))?"✓ כבר נצפה":"חדש"}</span>`;
+  const tarj=x=>{
+    const cl=`class="nv${yaVio(hashDe(x))?" visto":""}" data-nov="${hashDe(x)}" href="#${hashDe(x)}"`;
+    if(x.tipo==="clase")return `<a ${cl}><span class="pl" aria-hidden="true">🎬</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">לצפייה בשיעור ‹</span></span></a>`;
+    if(x.tipo==="pack")return packActivo()?`<a ${cl}><span class="pl">🎁</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">לבחירה&nbsp;‹</span></span></a>`:"";
+    const v=V[x.id];if(!v)return "";
+    return `<a ${cl}><span class="pl">${v.ic||"✨"}</span><span class="tx">${et(x)}<b>${H(x.tit)}</b><small>${H(x.sub)}</small><span class="va">${tengo.has(x.id)?"כבר שלכם 💜 לפתיחה ‹":`לפרטים נוספים${v.precio?" · "+H(v.precio):""}&nbsp;‹`}</span></span></a>`};
+  const de=t=>CARTEL.items.filter(x=>(x.tipo===t||t==="producto"&&x.tipo==="pack")).map(tarj).join(""),c=de("clase"),p=de("producto");
+  const est=[[2,2,15],[8,9,12],[91,1,17],[86,9,12],[95,25,12],[0,30,12],[50,1,10],[0,63,12],[96,62,12],[94,84,11],[0,86,12]].map(([x,y,t],i)=>`<i style="left:${x}%;top:${y}%;font-size:${t}px;animation-delay:${i*.37}s">✦</i>`).join("");
+  return `<section id="cartel" aria-label="מה חדש"><div class="cie"><div class="est" aria-hidden="true">${est}</div><span class="fugaz" aria-hidden="true"></span><h2>✨ ${tituloCartel()}</h2><div class="ab">לחצו על מה שמעניין אתכם 💜</div>${c?`<div class="gr">🎬 שיעור חדש של מארי</div>${c}`:""}${p?`<div class="gr">🔮 להשלמת ההכשרה</div>${p}`:""}${Object.keys(V).some(n=>!tengo.has(n))?`<a class="irt" href="#tienda">🛍️ לכל החנות</a>`:""}</div></section>`;
+}
+document.getElementById("aula").addEventListener("click",e=>{const a=e.target.closest("a[data-nov]");if(a&&CARTEL){marcar(a.dataset.nov);a.classList.add("visto")}});
 function ir(){if(!document.body.classList.contains("dentro"))return;cerrarApp();let id=location.hash.slice(1)||"inicio";if(!document.getElementById("v-"+id))id=TENGO.has(id)?"compras":"inicio";if(!document.getElementById("v-"+id))id="inicio";
   document.querySelectorAll(".vista").forEach(s=>s.classList.toggle("on",s.id==="v-"+id));
-  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id;a.classList.toggle("on",on&&!a.classList.contains("nt"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});scrollTo(0,0)}
+  document.querySelectorAll("#nav a").forEach(a=>{const on=a.dataset.v===id;a.classList.toggle("on",on&&!a.classList.contains("nt"));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");a.style.display=document.getElementById("v-"+a.dataset.v)?"":"none"});
+  if(CARTEL){const nov=CARTEL.items.map(hashDe),pedido=location.hash.slice(1);if(nov.includes(pedido)&&(id===pedido||id==="compras"))marcar(pedido);
+    document.querySelectorAll("a[data-nov]").forEach(a=>{if(yaVio(a.dataset.nov)){a.classList.add("visto");const n=a.querySelector(".nu");if(n)n.textContent="✓ כבר נצפה"}});
+    const c=document.getElementById("cinta"),f=nov.filter(x=>!yaVio(x)).length;c.textContent=f?`✨ חידושים בשבילכם: ${f} ‹`:`✨ ${tituloCartel()} ‹`;
+    c.classList.toggle("on",id!=="inicio"&&!nov.includes(id)&&!((DATOS&&DATOS.vitrina)||{})[id])}
+  scrollTo(0,0)}
 addEventListener("hashchange",ir);
 function cerrarApp(){document.getElementById("app").style.display="none"}
 function salir(){LS.del("kita_mail");location.hash="";location.reload()}
@@ -361,7 +421,7 @@ if(DEMO){DATOS={vitrina:DEMO.vitrina};mostrar(DEMO.niveles)}else{const g=LS.get(
 #bv .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:10px;background:#b9a2f230;color:#b9a2f2;margin-left:6px;font-weight:600}
 #bv .barra{height:6px;background:#ffffff20;border-radius:6px;margin:0 0 22px;overflow:hidden}
 #bv .barra i{display:block;height:100%;background:#f3dfa8;transition:width .4s}
-#bv .op{display:block;width:100%;text-align:start;min-height:52px;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f4efff;font:inherit;font-size:16px;cursor:pointer}
+#bv .op{display:block;width:100%;text-align:left;min-height:52px;padding:14px 16px;margin:0 0 10px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:#f4efff;font:inherit;font-size:16px;cursor:pointer}
 #bv .op:hover{background:#ffffff1c;border-color:#f3dfa8}
 #bv .res{background:#ffffff10;border:1px solid #f3dfa860;border-radius:20px;padding:20px;margin:6px 0}
 #bv .res h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:#f3dfa8;margin:0 0 8px;line-height:1.05}
@@ -375,49 +435,49 @@ if(DEMO){DATOS={vitrina:DEMO.vitrina};mostrar(DEMO.niveles)}else{const g=LS.get(
 <div id="bv" aria-modal="true" role="dialog"><div class="bvc" id="bvCielo"></div><main>
  <section class="pant on" data-p="1"><div class="luna"></div><div class="mh">השיטה ההוליסטית המשולבת</div>
   <h1>ברוכים הבאים לבית הספר הבינלאומי לטיפול הוליסטי</h1>
-  <p>מה שפתחת עכשיו הוא לא סתם קורס. זה בית ספר שלם, ומהיום הוא שלך.</p>
-  <button class="b1" data-ir="2">תראו לי את כל מה שיש לי</button></section>
- <section class="pant" data-p="2"><h2>זה מה שיש בפנים</h2><div class="cifras">
+  <p>מה שפתחתם עכשיו הוא לא סתם קורס. זה בית ספר שלם, ומהיום הוא שלכם.</p>
+  <button class="b1" data-ir="2">להצגת כל מה שיש לי</button></section>
+ <section class="pant" data-p="2"><h2>מה מחכה בפנים</h2><div class="cifras">
   <div class="cifra"><b data-c="24">0</b><span>תוכניות ופרוטוקולים</span></div>
   <div class="cifra"><b data-c="30">0</b><span>חומרים ב-PDF</span></div>
   <div class="cifra"><b data-c="16">0</b><span>שיעורי וידאו של מארי</span></div>
-  <div class="cifra"><b data-c="13">0</b><span>הקלטות אודיו</span></div>
+  <div class="cifra"><b data-c="13">0</b><span>קובצי שמע</span></div>
   <div class="cifra ancha"><b data-c="2">0</b><span>שפות ותלמידים מכל העולם</span></div></div>
-  <button class="b1" data-ir="3">הלאה</button></section>
- <section class="pant" data-p="3"><h2>הטכניקות של בית הספר שלך</h2><div class="tecs" id="bvTecs"></div><p>ובכל חודש מתווסף משהו חדש.</p>
+  <button class="b1" data-ir="3">המשך</button></section>
+ <section class="pant" data-p="3"><h2>הטכניקות בבית הספר שלכם</h2><div class="tecs" id="bvTecs"></div><p>ובכל חודש מתווסף משהו חדש.</p>
   <button class="b1" data-ir="4">הדרך שלי</button></section>
- <section class="pant" data-p="4"><h2>הדרך שלך כמטפלת</h2><ol class="camino">
-  <li class="aca" data-n="1"><b>למדי <span class="pill">את כאן</span></b><small>הכשרה מלאה של 8 מודולים, בקצב שלך.</small></li>
-  <li data-n="2"><b>תרגלי</b><small>האפליקציות מלוות אותך צעד אחר צעד בכל מפגש עם המטוטלת.</small></li>
-  <li data-n="3"><b>קבלי מטופלות</b><small>כלים מוכנים לחישובים ולרשתות החברתיות.</small></li>
-  <li data-n="4"><b>קבלי תעודת סיום</b><small>תעודת סיום מטעם בית הספר בסוף ההכשרה.</small></li>
-  <li data-n="5"><b>לקוחות מגיעות אלייך <span class="pill">בקרוב</span></b><small>רשימת המטפלות בוגרות בית הספר.</small></li></ol>
-  <button class="b1" data-ir="5">הלאה</button></section>
- <section class="pant" data-p="5"><div class="luna" style="width:80px;height:80px"></div><h2>לפני שמתחילות: איזו מטפלת את?</h2>
-  <p>7 שאלות, 2 דקות. בסוף תגלי מה המתנה שלך ומאיפה הכי כדאי לך להתחיל בבית הספר.</p>
+ <section class="pant" data-p="4"><h2>הדרך שלכם כמטפלים</h2><ol class="camino">
+  <li class="aca" data-n="1"><b>לומדים <span class="pill">אתם כאן</span></b><small>הכשרה מלאה ב-8 מודולים, בקצב שלכם.</small></li>
+  <li data-n="2"><b>מתרגלים</b><small>האפליקציות מלוות אתכם צעד אחר צעד בכל מפגש עם המטוטלת.</small></li>
+  <li data-n="3"><b>מקבלים מטופלים</b><small>כלים מוכנים לחישובים ולרשתות החברתיות.</small></li>
+  <li data-n="4"><b>מקבלים תעודה</b><small>תעודה מטעם בית הספר בסיום ההכשרה.</small></li>
+  <li data-n="5"><b>מטופלים מגיעים אליכם <span class="pill">בקרוב</span></b><small>מאגר המטפלים בעלי תעודת בית הספר.</small></li></ol>
+  <button class="b1" data-ir="5">המשך</button></section>
+ <section class="pant" data-p="5"><div class="luna" style="width:80px;height:80px"></div><h2>לפני שמתחילים: איזה סוג של מטפלים אתם?</h2>
+  <p>7 שאלות, 2 דקות. בסוף תגלו מה המתנה שלכם ומאיפה הכי כדאי להתחיל בבית הספר.</p>
   <button class="b1" id="bvArr">לגלות</button><button class="b2" data-fin="1">לא עכשיו, לאזור האישי שלי</button></section>
  <section class="pant" data-p="t"><div class="barra"><i id="bvProg"></i></div><div class="mh" id="bvNum"></div><h2 id="bvPreg"></h2><div id="bvOps"></div></section>
- <section class="pant" data-p="r"><div class="mh">התוצאה שלך</div><div class="res" id="bvRes"></div>
-  <button class="b1" data-fin="1">לאזור האישי שלי</button><button class="b2" data-tienda="1">לתוספות בחנות</button></section>
+ <section class="pant" data-p="r"><div class="mh">התוצאה שלכם</div><div class="res" id="bvRes"></div>
+  <button class="b1" data-fin="1">לאזור האישי שלי</button><button class="b2" data-tienda="1">לצפייה בתוספות בחנות</button></section>
 </main></div>
 <script>
 (()=>{
-const TECS=["מטוטלת עברית","עבודה עם מטוטלת","ביומגנטיזם","ביומגנטו־פונקטורה","תוויות אנטומיה","ביומטרים","טארוט","נומרולוגיה","פרחי באך","אסטרולוגיה","גאומטריה מקודשת","צ׳אקרות","תוויות פרחים","תיקון","הפעלת המתנות","הגשמת משאלות","שפע","קואצ׳ינג לפי עיצוב אנושי","פרוטוקולי בריאות"];
+const TECS=["מטוטלת עברית","עבודה עם מטוטלת","ביומגנטיזם","ביומגנטופונקטורה","תוויות אנטומיה","ביומטרים","טארוט","נומרולוגיה","פרחי באך","אסטרולוגיה","גיאומטריה מקודשת","צ׳אקרות","תוויות פרחים","תיקון","הפעלת מתנות","הגשמת משאלות","שפע","אימון לפי העיצוב האנושי","פרוטוקולים לאיזון"];
 const PERF={
- pendulo:{n:"מטפלת במטוטלת",c:"אשת המטוטלת",d:"המתנה שלך – למצוא את הסיבה שאף אחד לא רואה. דיוק ואינטואיציה ביחד: המטוטלת היא המשך של היד שלך.",ini:["הכשרה: מודולים על המטוטלת העברית","תוויות וביומטרים להדפסה"],ext:["תוויות אנטומיה","אטלס ביומגנטו־פונקטורה","ביומטר צ׳אקרות וביומטר אחוזים"]},
- oraculo:{n:"מטפלת־אורקל",c:"אורקל",d:"המתנה שלך – לקרוא את מה שמחכה בהמשך הדרך. קלפים, מספרים וסמלים מדברים אלייך, ואת יודעת לתרגם אותם.",ini:["שיעורי הווידאו של מארי","הכשרה: 8 מודולים"],ext:["נומרולוגיה בטארוט","קואצ׳ינג לפי עיצוב אנושי","שלב 2 · פרחי באך ואסטרולוגיה"]},
- abundancia:{n:"אלכימאית השפע",c:"שפע",d:"המתנה שלך – לשחרר חסימות. איפה שיש תקיעות, את פותחת את הדרך לשגשוג – בשבילך ובשביל הלקוחות שלך.",ini:["הכשרה: פרוטוקולי עבודה","תרגולים ומתנות"],ext:["מגנט השפע","פרוטוקול שפע ושגשוג","פרוטוקול תיקון","גאומטריה מקודשת"]},
- cuerpo:{n:"מטפלת לאיזון ורווחה",c:"איזון ורווחה",d:"המתנה שלך – לשמור על הגוף כמו על מקדש. את רואה את התמונה המלאה: מה אדם אוכל, מה הוא מרגיש ועל מה הוא שותק.",ini:["הכשרה: פרוטוקולי בריאות","אפליקציות למפגשים"],ext:["נוסחת הפרחים שלי","פרוטוקולים: מעיים, גיל המעבר, עור נקי, ירידה במשקל","פרוטוקול יופי"]},
- alma:{n:"מלווה הנשמה",c:"נשמה",d:"המתנה שלך – לעזור לשחרר את מה שאנשים סוחבים בתוכם שנים. הרגישות שלך היא הכלי שלך: לידך אנשים מרגישים רגועים.",ini:["הכשרה: צ׳אקרות וניקוי אנרגטי","תרגולים ומתנות"],ext:["הפעלת המתנות","תוויות פרחים","פרוטוקול: שחרור מתלות"]}
+ pendulo:{n:"מטפלים במטוטלת",c:"מומחים למטוטלת",d:"המתנה שלכם היא למצוא את הסיבה שאף אחד לא רואה. דיוק ואינטואיציה ביחד: המטוטלת היא המשך של היד שלכם.",ini:["הכשרה: מודולים על המטוטלת העברית","תוויות וביומטרים להדפסה"],ext:["תוויות אנטומיה","אטלס ביומגנטופונקטורה","ביומטר צ׳אקרות וביומטר אחוזים"]},
+ oraculo:{n:"מטפלים אורקליים",c:"אורקל",d:"המתנה שלכם היא לקרוא את מה שלפניכם. קלפים, מספרים וסמלים מדברים אליכם, ואתם יודעים לתרגם אותם.",ini:["שיעורי הווידאו של מארי","הכשרה: 8 מודולים"],ext:["נומרולוגיה בטארוט","אימון לפי העיצוב האנושי","רמה 2 · פרחי באך ואסטרולוגיה"]},
+ abundancia:{n:"אלכימיה של שפע",c:"שפע",d:"המתנה שלכם: להסיר חסימות. במקום שבו משהו תקוע, אתם פותחים דרך לשגשוג, לעצמכם וללקוחות.",ini:["הכשרה: פרוטוקולים לעבודה","תרגולים ומתנות"],ext:["מגנט שפע","פרוטוקול שפע ושגשוג","פרוטוקול תיקון","גיאומטריה מקודשת"]},
+ cuerpo:{n:"מטפלי רווחה ואיזון",c:"רווחה",d:"המתנה שלכם: לשמור על הגוף כמו על מקדש. אתם רואים את התמונה המלאה: מה אדם אוכל, מה הוא מרגיש ועל מה הוא שותק.",ini:["הכשרה: פרוטוקולים לאיזון הגוף","אפליקציות למפגשים"],ext:["פורמולת הפרחים שלי","פרוטוקולים: מעיים, גיל המעבר, עור נקי, ירידה במשקל","פרוטוקול יופי"]},
+ alma:{n:"מורי דרך לנשמה",c:"נשמה",d:"המתנה שלכם: לעזור לשחרר את מה שאדם נושא בתוכו שנים. הרגישות היא הכלי שלכם, ולידכם אנשים מרגישים רגועים.",ini:["הכשרה: צ׳אקרות וניקוי","תרגולים ומתנות"],ext:["הפעלת מתנות","תוויות פרחים","פרוטוקול: שחרור מהתמכרות"]}
 };
 const Q=[
- ["כשמישהו מספר לך על בעיה, מה את עושה קודם?",[["מחפשת את הסיבה עם המטוטלת","pendulo"],["שולפת קלף","oraculo"],["חושבת על הגוף והתזונה שלו","cuerpo"],["מרגישה את האנרגיה והרגשות שלו","alma"],["שואלת מה הוא רוצה להשיג","abundancia"]]],
- ["מה היית רוצה לשמוע מהלקוחות שלך?",[["מצאת את מה שאף אחד לא מצא","pendulo"],["קראת לי את הנשמה","oraculo"],["שינית לי את התחושה בגוף ואת האנרגיה","cuerpo"],["שחררת אותי ממשהו שסחבתי שנים","alma"],["אחרי המפגש הכול התחיל להסתדר","abundancia"]]],
- ["איזה כלי הכי מושך אותך?",[["מטוטלת","pendulo"],["חפיסת קלפים","oraculo"],["צמחים ופרחים","cuerpo"],["קריסטלים וצבעים","alma"],["נרות וכוונות","abundancia"]]],
- ["יום חופשי. מה את עושה?",[["חוקרת נושא עד הפרט האחרון","pendulo"],["קוראת על סמלים ואסטרולוגיה","oraculo"],["מבשלת אוכל בריא או עושה ספורט","cuerpo"],["עושה מדיטציה בשקט","alma"],["עושה ויזואליזציה ובונה תוכניות","abundancia"]]],
- ["מה מביא אותך לעולם הטיפול?",[["הרצון להבין למה דברים קורים","pendulo"],["לעזור לאחרים לקבל החלטות","oraculo"],["לראות אנשים בריאים ומאוזנים","cuerpo"],["לעזור לאנשים לשחרר פצעים ישנים","alma"],["שלי ולאחרים יהיה טוב יותר","abundancia"]]],
- ["איזה צד בך את רוצה להעיר?",[["דיוק","pendulo"],["אינטואיציה","oraculo"],["היכולת לדאוג לאחרים","cuerpo"],["רגישות","alma"],["הכוח להגשים משאלות","abundancia"]]],
- ["איך את רואה את הקליניקה שלך?",[["שולחן עם לוחות ותוויות","pendulo"],["מפת שולחן, קלפים ונר","oraculo"],["מיטת טיפולים ובקבוקוני תמציות","cuerpo"],["חדר עם קערות שירה ושקט","alma"],["פינת כוונות מלאת אור","abundancia"]]]
+ ["כשמשתפים אתכם בבעיה, מה הדבר הראשון שאתם עושים?",[["לחפש את הסיבה עם המטוטלת","pendulo"],["לשלוף קלף","oraculo"],["לחשוב על הגוף והתזונה","cuerpo"],["להרגיש את האנרגיה והרגשות","alma"],["לשאול לאן רוצים להגיע","abundancia"]]],
+ ["מה הייתם רוצים לשמוע מהלקוחות שלכם?",[["מצאתם את מה שאף אחד לא מצא","pendulo"],["קראתם את הנשמה שלי","oraculo"],["שיניתם לי את הגוף ואת הבריאות","cuerpo"],["שחררתם אותי ממה שסחבתי שנים","alma"],["אחרי המפגש הכול התחיל להסתדר","abundancia"]]],
+ ["איזה כלי הכי מושך אתכם?",[["מטוטלת","pendulo"],["חפיסת קלפים","oraculo"],["צמחים ופרחים","cuerpo"],["קריסטלים וצבעים","alma"],["נרות וכוונות","abundancia"]]],
+ ["יום ראשון של חופש. מה עושים?",[["לחקור נושא עד הפרט האחרון","pendulo"],["לקרוא על סמלים ואסטרולוגיה","oraculo"],["לבשל אוכל בריא או לזוז","cuerpo"],["לעשות מדיטציה בשקט","alma"],["לדמיין ולתכנן","abundancia"]]],
+ ["מה מוביל אתכם לעולם הטיפול?",[["הרצון להבין למה דברים קורים","pendulo"],["לעזור לאחרים לקבל החלטות","oraculo"],["לראות אנשים בריאים","cuerpo"],["לאחות פצעים","alma"],["שיהיה טוב יותר גם לי וגם לאחרים","abundancia"]]],
+ ["איזה צד בעצמכם תרצו לעורר?",[["הדיוק","pendulo"],["האינטואיציה","oraculo"],["היכולת להעניק ולטפח","cuerpo"],["הרגישות","alma"],["הכוח להגשים משאלות","abundancia"]]],
+ ["איך נראית הקליניקה שלכם בדמיון?",[["שולחן עם לוחות ותוויות","pendulo"],["מפה, קלפים ונר","oraculo"],["מיטת טיפולים ובקבוקוני תמציות","cuerpo"],["חדר עם קערות טיבטיות ושקט","alma"],["מזבח כוונות מלא באור","abundancia"]]]
 ];
 const bv=document.getElementById("bv"),$=i=>document.getElementById(i);
 const clave=()=>"kita_bienvenida_"+(MAIL||"");
@@ -432,8 +492,8 @@ function pintar(){const [p,ops]=Q[k];$("bvNum").textContent=`שאלה ${k+1} מ�
  $("bvOps").innerHTML=[...ops].sort(()=>Math.random()-.5).map(([t,v])=>`<button class="op" data-v="${v}">${t}</button>`).join("");}
 function final(){const tot=Object.values(pts).reduce((a,b)=>a+b,0);const orden=Object.keys(PERF).sort((a,b)=>(pts[b]||0)-(pts[a]||0));const g=PERF[orden[0]];
  $("bvRes").innerHTML=`<h3>${g.n}</h3><p>${g.d}</p><div class="mix">${orden.map((o,i)=>{const pc=Math.round((pts[o]||0)/tot*100);return `<div class="${i?"":"top"}"><span>${PERF[o].c}</span><em><i style="width:${pc}%"></i></em><span>${pc} %</span></div>`}).join("")}</div>
- <div class="paso"><b>התחילי מכאן (זה כבר אצלך)</b><ul>${g.ini.map(x=>`<li>${x}</li>`).join("")}</ul></div>
- <div class="paso"><b>מה הכי יפתח את המתנה שלך</b><ul>${g.ext.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ <div class="paso"><b>מתחילים כאן (זה כבר שלכם)</b><ul>${g.ini.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="paso"><b>מה יפתח את המתנה שלכם יותר מכול</b><ul>${g.ext.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  try{localStorage.setItem("kita_perfil",orden[0])}catch(e){}
  try{reg("test terapeuta",{sec:"test",titulo:g.n,tipo:"test"})}catch(e){}
  ir("r");}
