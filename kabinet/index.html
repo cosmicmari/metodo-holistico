@@ -314,6 +314,7 @@ async function abrir(it,d,zona){
   try{
     if(it.tipo==="link"){s.textContent=antes;window.open(it.url,"_blank");return}
     if(it.tipo==="audio"){let u=DEMO?it.demo:URL.createObjectURL(new Blob([await aes(it.k,it.iv,await bajar(it.f))],{type:"audio/mpeg"}));s.textContent=antes;zona.innerHTML=`<audio controls autoplay src="${u}" style="width:100%;margin:6px 0 12px"></audio>`;return}
+    if(it.ext===".zip"){const u=URL.createObjectURL(new Blob([await aes(it.k,it.iv,await bajar(it.f))],{type:"application/zip"}));s.textContent=antes;zona.innerHTML=`<a class="pagar" href="${u}" download="moi-sait.zip" style="display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin:8px 0">Скачать набор (ZIP)</a>`;return}
     const ap=it.tipo==="app",F=document.getElementById("appFrame");
     if(ap){document.getElementById("appTit").textContent=it.titulo.split(":")[0]}
     let url;
